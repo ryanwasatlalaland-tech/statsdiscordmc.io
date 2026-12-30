@@ -505,7 +505,8 @@ function discoveryUrl(value) {
 
 function discoveryCategoryList(server) {
   const values = [...(Array.isArray(server?.categories) ? server.categories : []),
-    ...(Array.isArray(server?.tags) ? server.tags : [])];
+    ...(Array.isArray(server?.tags) ? server.tags : []),
+    ...(Array.isArray(server?.topics) ? server.topics : [])];
   return [...new Set(values.map(value => {
     if (typeof value === "string") return value.trim();
     return String(value?.name || value?.label || "").trim();
