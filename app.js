@@ -736,10 +736,31 @@ async function loadLocalHistory() {
 }
 
 async function load(showSpinner = false) {
+  let refreshError = null;
+
   try {
-    if (showSpinner) byId("refreshButton").textContent = "Refreshing…";
+    if (showSpinner) byId("refreshButton").textContent = "Refreshing API…";
     const apiBase = String(window.DISCORD_STATS_API || "").replace(/\/$/, "");
     if (!apiBase || apiBase.includes("YOUR-WORKER")) throw new Error("Set your Cloudflare Worker URL in config.js first.");
+
+    // A manual refresh should ask the Worker to collect a fresh snapshot
+    // before reading /stats. Background polling only reads /stats.
+    if (showSpinner) {
+      try {
+        const refreshResponse = await fetch(`${apiBase}/refresh`, {
+          method: "GET",
+          cache: "no-store"
+        });
+        if (!refreshResponse.ok) {
+          throw new Error(`Worker refresh endpoint returned HTTP ${refreshResponse.status}.`);
+        }
+      } catch (error) {
+        refreshError = error;
+        console.warn("Worker /refresh request failed; loading the latest available statistics.", error);
+      }
+    }
+
+    if (showSpinner) byId("refreshButton").textContent = "Loading stats…";
 
     const [apiResult, localResult] = await Promise.allSettled([
       fetch(`${apiBase}/stats?cache=${Date.now()}`, {cache:"no-store"})
@@ -762,9 +783,17 @@ async function load(showSpinner = false) {
     payload.history = mergeHistory(localData?.history || [], payload.history);
     render(payload);
 
+    const warnings = [];
     if (apiError) {
       byId("apiStatus").textContent = "Backup data";
-      byId("errorBox").textContent = `Live Worker API unavailable. Showing the latest GitHub Actions backup instead. ${apiError.message || apiError}`;
+      warnings.push(`Live Worker API unavailable. Showing the latest GitHub Actions backup instead. ${apiError.message || apiError}`);
+    }
+    if (refreshError) {
+      warnings.push(`The Worker /refresh endpoint could not be reached: ${refreshError.message || refreshError}`);
+    }
+
+    if (warnings.length) {
+      byId("errorBox").textContent = warnings.join(" ");
       byId("errorBox").classList.remove("hidden");
     } else {
       byId("errorBox").classList.add("hidden");
@@ -779,7 +808,7 @@ async function load(showSpinner = false) {
     byId("errorBox").classList.remove("hidden");
     console.error(error);
   } finally {
-    byId("refreshButton").textContent = "Refresh";
+    byId("refreshButton").textContent = "Refresh data";
   }
 }
 
