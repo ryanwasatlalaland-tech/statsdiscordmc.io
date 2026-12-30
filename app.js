@@ -146,21 +146,11 @@ applyChartTheme();
 
 function chartPaletteForCanvas(canvas){
   const lightTheme = document.documentElement.dataset.theme === "light";
-  const parchment = Boolean(canvas?.closest(".map-panel, .book-panel"));
-  if(parchment){
-    return {
-      text:"#211a11",
-      muted:"#4d412f",
-      grid:"rgba(55,40,22,.26)",
-      tooltipBg:"#2d251a",
-      tooltipText:"#fff8e7"
-    };
-  }
   return {
-    text:lightTheme ? "#244f45" : "#e8fff5",
-    muted:lightTheme ? "#335f54" : "#cde9dc",
-    grid:lightTheme ? "rgba(36,105,92,.20)" : "rgba(154,224,206,.22)",
-    tooltipBg:lightTheme ? "#173c35" : "#071714",
+    text:lightTheme ? "#244f45" : "#edf6ee",
+    muted:lightTheme ? "#335f54" : "#c8d8cc",
+    grid:lightTheme ? "rgba(36,105,92,.20)" : "rgba(205,226,210,.18)",
+    tooltipBg:lightTheme ? "#173c35" : "#101b17",
     tooltipText:"#effff8"
   };
 }
