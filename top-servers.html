@@ -252,7 +252,7 @@
         <div>
           <p class="eyebrow">Discord directory</p>
           <h2>Browse more servers</h2>
-          <p>Explore the rest of Discord Discovery without adding them to the main Top 10.</p>
+          <p>Browse public Discord communities, compare their live directory statistics and explore the public topics Discord makes available.</p>
         </div>
         <span id="discoveryCount">Waiting for Discovery…</span>
       </div>
@@ -263,9 +263,16 @@
           <input id="discoverySearch" type="search" placeholder="Filter this page…" autocomplete="off">
         </label>
         <div class="sort-control">
+          <label for="discoveryCategory">Category</label>
+          <select id="discoveryCategory">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="sort-control">
           <label for="discoverySort">Sort page</label>
           <select id="discoverySort">
             <option value="discovery">Discovery order</option>
+            <option value="recent">Recently added</option>
             <option value="members">Members</option>
             <option value="online">Online</option>
             <option value="onlineRate">Online share</option>
@@ -285,7 +292,7 @@
       </nav>
 
       <p class="discovery-note">
-        Discord states that Discovery member totals may be up to one week old and online totals may be up to six hours old.
+        Directory counts are approximate and may be delayed. Public channel summaries are shown only when Discord publishes them and the Worker supplies them; private channels and non-public content are never collected here.
       </p>
     </section>
 
