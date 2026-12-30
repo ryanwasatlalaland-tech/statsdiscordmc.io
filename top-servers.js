@@ -548,7 +548,7 @@ function discoveryIntelHtml(server) {
       <p>${escapeDiscoveryHtml(summary)}</p>
     </article>`;
   }).join("");
-  const webPage = discoveryUrl(server?.webPageUrl || server?.serverPageUrl || server?.landingPageUrl);
+  const webPage = discoveryUrl(server?.serverWebPageUrl || server?.webPageUrl || server?.serverPageUrl || server?.landingPageUrl);
   if (!topicMarkup && !summaryMarkup && !webPage) return "";
   return `<section class="discovery-intel" aria-label="Public server topics">
     ${topicMarkup ? `<div class="discovery-topics">${topicMarkup}</div>` : ""}
