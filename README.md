@@ -4,6 +4,10 @@
 Minecraft Changelogs are now also pulled 
 
 
+# REMOVED FEATURES
+
+The Top Servers section has been removed from the website because it was broken and was not working reliably. Its related pages, scripts, styles, and navigation links have also been removed. The core Minecraft Analytics dashboard and Changelogs remain available.
+
 # The Dashboard
 
 WIP dashboard to track Minecraft Discord Joins/Leaves and Message activity mostly for my own curiosity but who knows what it will morph into 
