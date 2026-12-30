@@ -488,20 +488,101 @@ async function load(force=false) {
 let discoveryPayload = null;
 let discoveryPage = 1;
 
+function escapeDiscoveryHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[character]);
+}
+
+function discoveryUrl(value) {
+  try {
+    const url = new URL(String(value || ""));
+    return url.protocol === "https:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function discoveryCategoryList(server) {
+  const values = [...(Array.isArray(server?.categories) ? server.categories : []),
+    ...(Array.isArray(server?.tags) ? server.tags : [])];
+  return [...new Set(values.map(value => {
+    if (typeof value === "string") return value.trim();
+    return String(value?.name || value?.label || "").trim();
+  }).filter(Boolean))];
+}
+
+function renderDiscoveryCategoryOptions() {
+  const select = byId("discoveryCategory");
+  if (!select) return;
+  const selected = select.value;
+  const categories = [...new Set((discoveryPayload?.servers || []).flatMap(discoveryCategoryList))]
+    .sort((a,b)=>a.localeCompare(b));
+  select.innerHTML = '<option value="">All categories</option>' +
+    categories.map(category => `<option value="${escapeDiscoveryHtml(category)}">${escapeDiscoveryHtml(category)}</option>`).join("");
+  select.value = categories.includes(selected) ? selected : "";
+}
+
+function discoverySummaries(server) {
+  const webPresence = server?.webPresence || {};
+  const summaries = server?.channelSummaries || server?.publicChannelSummaries ||
+    webPresence.channelSummaries || [];
+  return Array.isArray(summaries) ? summaries.filter(item =>
+    item && typeof (item.summary || item.text || item.content) === "string"
+  ).slice(0,3) : [];
+}
+
+function discoveryIntelHtml(server) {
+  const summaries = discoverySummaries(server);
+  const topics = Array.isArray(server?.topics) ? server.topics :
+    Array.isArray(server?.tags) ? server.tags : [];
+  const topicMarkup = topics.slice(0,5).map(topic => {
+    const label = typeof topic === "string" ? topic : topic?.name || topic?.label;
+    return label ? `<span class="discovery-topic">${escapeDiscoveryHtml(label)}</span>` : "";
+  }).join("");
+  const summaryMarkup = summaries.map(item => {
+    const channel = item.channelName || item.channel || item.name || "Public channel";
+    const summary = item.summary || item.text || item.content;
+    return `<article class="discovery-summary">
+      <span>${escapeDiscoveryHtml(channel)}</span>
+      <p>${escapeDiscoveryHtml(summary)}</p>
+    </article>`;
+  }).join("");
+  const webPage = discoveryUrl(server?.webPageUrl || server?.serverPageUrl || server?.landingPageUrl);
+  if (!topicMarkup && !summaryMarkup && !webPage) return "";
+  return `<section class="discovery-intel" aria-label="Public server topics">
+    ${topicMarkup ? `<div class="discovery-topics">${topicMarkup}</div>` : ""}
+    ${summaryMarkup ? `<div class="discovery-summaries"><h4>Public channel summaries</h4>${summaryMarkup}</div>` : ""}
+    ${webPage ? `<a class="discovery-webpage-link" href="${webPage}" target="_blank" rel="noopener noreferrer">Open server web page ↗</a>` : ""}
+  </section>`;
+}
+
 function discoverySorted(servers) {
   const mode = byId("discoverySort")?.value || "discovery";
   const query = (byId("discoverySearch")?.value || "").trim().toLowerCase();
-  const filtered = servers.filter(server =>
-    !query ||
-    String(server.name || "").toLowerCase().includes(query) ||
-    String(server.description || "").toLowerCase().includes(query)
-  );
+  const category = (byId("discoveryCategory")?.value || "").toLowerCase();
+  const filtered = servers.filter(server => {
+    const categories = discoveryCategoryList(server);
+    const searchable = [
+      server.name, server.description, server.code,
+      ...categories,
+      ...(Array.isArray(server.topics) ? server.topics.map(item => typeof item === "string" ? item : item?.name || "") : []),
+      ...discoverySummaries(server).map(item => item.summary || item.text || item.content || "")
+    ].join(" ").toLowerCase();
+    return (!query || searchable.includes(query)) &&
+      (!category || categories.some(item => item.toLowerCase() === category));
+  });
 
   const copy = [...filtered];
-  if(mode === "members") copy.sort((a,b)=>b.members-a.members);
-  if(mode === "online") copy.sort((a,b)=>b.online-a.online);
+  if(mode === "members") copy.sort((a,b)=>Number(b.members || 0)-Number(a.members || 0));
+  if(mode === "online") copy.sort((a,b)=>Number(b.online || 0)-Number(a.online || 0));
   if(mode === "onlineRate") copy.sort((a,b)=>pct(b.online,b.members)-pct(a.online,a.members));
-  if(mode === "name") copy.sort((a,b)=>a.name.localeCompare(b.name));
+  if(mode === "name") copy.sort((a,b)=>String(a.name || "").localeCompare(String(b.name || "")));
+  if(mode === "recent") copy.sort((a,b)=>{
+    const dateA = new Date(a.firstSeenAt || a.discoveredAt || a.addedAt || a.createdAt || 0).getTime();
+    const dateB = new Date(b.firstSeenAt || b.discoveredAt || b.addedAt || b.createdAt || 0).getTime();
+    return dateB - dateA;
+  });
   return copy;
 }
 
@@ -509,34 +590,48 @@ function discoveryBadge(server) {
   const badges = [];
   if(server.verified) badges.push('<span class="mini-badge verified">✓ Verified</span>');
   if(server.partnered) badges.push('<span class="mini-badge partnered">◆ Partnered</span>');
-  if(!badges.length) badges.push('<span class="mini-badge discoverable">⌕ Discovery</span>');
+  if(server.discoverable !== false && !badges.length) badges.push('<span class="mini-badge discoverable">⌕ Discovery</span>');
   return badges.join("");
 }
 
 function renderDiscoveryCards() {
   if(!discoveryPayload) return;
   const servers = discoverySorted(discoveryPayload.servers || []);
-  byId("discoveryCards").innerHTML = servers.length ? servers.map(server => `
+  byId("discoveryCards").innerHTML = servers.length ? servers.map(server => {
+    const name = escapeDiscoveryHtml(server.name || "Unnamed server");
+    const description = escapeDiscoveryHtml(server.description || "Public Discord Discovery community.");
+    const iconUrl = discoveryUrl(server.iconUrl);
+    const bannerUrl = discoveryUrl(server.bannerUrl);
+    const pageUrl = discoveryUrl(server.discoveryUrl);
+    const key = escapeDiscoveryHtml(stableServerKey(server));
+    const categories = discoveryCategoryList(server).slice(0,3).map(category =>
+      `<span class="discovery-topic">${escapeDiscoveryHtml(category)}</span>`).join("");
+    return `
     <article class="discovery-card">
-      <div class="discovery-card-banner" style="${server.bannerUrl ? `background-image:url('${server.bannerUrl}')` : ""}"></div>
+      <div class="discovery-card-banner" style="${bannerUrl ? `background-image:url(&quot;${bannerUrl}&quot;)` : ""}"></div>
       <div class="discovery-card-content">
         <div class="discovery-title">
-          <img src="${server.iconUrl || ""}" alt="">
+          ${iconUrl ? `<img src="${iconUrl}" alt="">` : '<span class="discovery-icon-fallback">◆</span>'}
           <div>
-            <h3>${server.name}</h3>
+            <h3>${name}</h3>
             <div class="card-badges">${discoveryBadge(server)}</div>
           </div>
         </div>
-        <p>${server.description || "Public Discord Discovery community."}</p>
+        <p>${description}</p>
+        ${categories ? `<div class="discovery-topics" aria-label="Server categories">${categories}</div>` : ""}
         <div class="discovery-stats">
           <div><span>Members</span><strong>${fmt(server.members)}</strong></div>
           <div><span>Online</span><strong>${fmt(server.online)}</strong></div>
           <div><span>Online share</span><strong>${pct(server.online,server.members).toFixed(1)}%</strong></div>
         </div>
-        <a class="secondary discovery-open" href="${server.discoveryUrl}" target="_blank" rel="noopener noreferrer">View on Discord ↗</a>
+        ${discoveryIntelHtml(server)}
+        <div class="discovery-actions">
+          ${pageUrl ? `<a class="secondary discovery-open" href="${pageUrl}" target="_blank" rel="noopener noreferrer">View on Discord ↗</a>` : '<span class="discovery-open-unavailable">Discord page unavailable</span>'}
+          <button type="button" class="discovery-compare-button" data-compare-key="${key}">+ Compare</button>
+        </div>
       </div>
-    </article>
-  `).join("") : '<p class="empty">No servers on this page match your filter.</p>';
+    </article>`;
+  }).join("") : '<p class="empty">No servers on this page match your filters.</p>';
 }
 
 function renderDiscoveryPagination() {
@@ -570,6 +665,7 @@ async function loadDiscovery(page = 1,force = false) {
     const data = await response.json();
     if(!response.ok) throw new Error(data.error || `Discovery returned ${response.status}`);
     discoveryPayload = data;
+    renderDiscoveryCategoryOptions();
     byId("discoveryCount").textContent = data.totalResults
       ? `${fmt(data.totalResults)} servers · page ${discoveryPage} of ${fmt(data.totalPages)}`
       : `Page ${discoveryPage}`;
@@ -623,6 +719,7 @@ document.addEventListener("keydown",event=>{
 
 byId("discoverySearch")?.addEventListener("input", renderDiscoveryCards);
 byId("discoverySort")?.addEventListener("change", renderDiscoveryCards);
+byId("discoveryCategory")?.addEventListener("change", renderDiscoveryCards);
 
 byId("discoveryPrevious")?.addEventListener("click", () => {
   if (discoveryPage > 1) loadDiscovery(discoveryPage - 1);
@@ -666,9 +763,10 @@ function customMetricConfig(metric) {
 function compareServersAvailable() {
   const featured = payload?.featuredServer ? [payload.featuredServer] : [];
   const ranked = Array.isArray(payload?.servers) ? payload.servers : [];
+  const discovered = Array.isArray(discoveryPayload?.servers) ? discoveryPayload.servers : [];
   const seen = new Set();
 
-  return [...featured, ...ranked].filter(server => {
+  return [...featured, ...ranked, ...discovered].filter(server => {
     const key = stableServerKey(server);
     if(!key || seen.has(key)) return false;
     seen.add(key);
@@ -873,21 +971,6 @@ function injectComparisonButtons(){
     th.textContent = "Compare";
     headRow.appendChild(th);
   }
-
-  document.querySelectorAll(".discovery-card").forEach((card,index)=>{
-    const server = discoveryServers?.[index];
-    if(!server || card.querySelector(".discovery-compare-button")) return;
-    const key = stableServerKey(server);
-    const controls = card.querySelector(".discovery-open");
-    if(controls){
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "discovery-compare-button";
-      button.dataset.compareKey = key;
-      button.textContent = "+ Compare";
-      controls.appendChild(button);
-    }
-  });
 
   syncCompareUI();
 }
