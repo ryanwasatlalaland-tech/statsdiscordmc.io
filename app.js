@@ -719,14 +719,20 @@ function mergeHistory(...sources) {
 }
 
 async function loadLocalHistory() {
-  try {
-    const response = await fetch(`data.json?cache=${Date.now()}`, {cache:"no-store"});
-    if (!response.ok) return [];
-    const data = await response.json();
-    return Array.isArray(data) ? data : (data.history || []);
-  } catch {
-    return [];
+  // The scheduled collector writes to data/data.json. Keep the root-level
+  // data.json as a legacy fallback for older deployments.
+  for (const file of ["data/data.json", "data.json"]) {
+    try {
+      const response = await fetch(`${file}?cache=${Date.now()}`, {cache:"no-store"});
+      if (!response.ok) continue;
+      const data = await response.json();
+      if (Array.isArray(data)) return {history:data};
+      if (Array.isArray(data?.history) && data.history.length) return data;
+    } catch (error) {
+      console.warn(`Could not load local history from ${file}:`, error);
+    }
   }
+  return null;
 }
 
 async function load(showSpinner = false) {
@@ -735,18 +741,34 @@ async function load(showSpinner = false) {
     const apiBase = String(window.DISCORD_STATS_API || "").replace(/\/$/, "");
     if (!apiBase || apiBase.includes("YOUR-WORKER")) throw new Error("Set your Cloudflare Worker URL in config.js first.");
 
-    const [response, localHistory] = await Promise.all([
-      fetch(`${apiBase}/stats?cache=${Date.now()}`, {cache:"no-store"}),
+    const [apiResult, localResult] = await Promise.allSettled([
+      fetch(`${apiBase}/stats?cache=${Date.now()}`, {cache:"no-store"})
+        .then(response => {
+          if (!response.ok) throw new Error(`Could not load Worker statistics (${response.status}).`);
+          return response.json();
+        }),
       loadLocalHistory()
     ]);
 
-    if (!response.ok) throw new Error(`Could not load Worker statistics (${response.status}).`);
+    const localData = localResult.status === "fulfilled" ? localResult.value : null;
+    let payload = apiResult.status === "fulfilled" ? apiResult.value : null;
+    const apiError = apiResult.status === "rejected" ? apiResult.reason : null;
 
-    const payload = await response.json();
-    payload.history = mergeHistory(localHistory, payload.history);
+    // If the Worker is unavailable, keep the dashboard useful by showing
+    // the most recent snapshot collected by the GitHub Actions backup.
+    if (!payload && localData?.history?.length) payload = localData;
+    if (!payload) throw apiError || new Error("No statistics are available from the Worker or local backup.");
 
+    payload.history = mergeHistory(localData?.history || [], payload.history);
     render(payload);
-    byId("errorBox").classList.add("hidden");
+
+    if (apiError) {
+      byId("apiStatus").textContent = "Backup data";
+      byId("errorBox").textContent = `Live Worker API unavailable. Showing the latest GitHub Actions backup instead. ${apiError.message || apiError}`;
+      byId("errorBox").classList.remove("hidden");
+    } else {
+      byId("errorBox").classList.add("hidden");
+    }
   } catch (error) {
     byId("trackerStatus").textContent = "Unavailable";
     byId("apiStatus").textContent = "Offline";
