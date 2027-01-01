@@ -290,9 +290,11 @@
   }
 
   function updateDayNight() {
-    const hour=new Date().getHours();
+    const now=new Date(),hour=now.getHours()+now.getMinutes()/60;
     const cycle=hour>=6&&hour<18?"day":"night";
+    const phase=hour>=5&&hour<7.5?"dawn":hour>=7.5&&hour<17?"day":hour>=17&&hour<20?"sunset":"night";
     document.body.dataset.cycle=cycle;
+    document.body.dataset.phase=phase;
     const label=byId("raceCycleLabel");if(label)label.textContent=cycle==="day"?"OVERWORLD · DAYTIME":"OVERWORLD · NIGHTTIME";
   }
   function updateAchievements() {
