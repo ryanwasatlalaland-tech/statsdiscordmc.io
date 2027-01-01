@@ -55,13 +55,13 @@ for (const feature of ["race-page.css", "race-page.js", "rivalry-race.css", "riv
 for (const feature of ["rivalryRace", "rivalryMinecraftLogo", "rivalryMarvelLogo", "rivalryTrackFill", "rivalryOurCount", "rivalryTheirCount"]) {
   assert.ok(racePage.includes(feature), `Missing standalone race element: ${feature}`);
 }
-for (const feature of ["DISCORD_STATS_API", "./data/data.json", "discord-member-count-updated", "discord-rival-count-updated", "navigator.clipboard", "refreshRaceData", "raceHistoryChart", "raceAchievements", "raceActivityFeed", "raceForecast", "raceShareCardButton", "raceSoundButton", "raceVictoryBanner", "HISTORY_KEY", "RECORDS_KEY", "downloadShareCard", "updateDayNight"]) {
+for (const feature of ["DISCORD_STATS_API", "./data/data.json", "discord-member-count-updated", "discord-rival-count-updated", "navigator.clipboard", "refreshRaceData", "raceHistoryChart", "raceAchievements", "raceActivityFeed", "raceForecast", "raceShareCardButton", "raceSoundButton", "raceVictoryBanner", "HISTORY_KEY", "RECORDS_KEY", "downloadShareCard", "updateDayNight", "setWeather", "triggerSecretInteraction", "raceWeatherLayer", "raceSecretToast"]) {
   assert.ok(raceScript.includes(feature), `Missing standalone race behavior: ${feature}`);
 }
 assert.ok(index.includes("Open shareable live race"), "The sidebar must link to the shareable race page.");
 for (const feature of ["raceGapValue", "raceProgressBar", "raceRecordPeak", "raceRecordLead", "raceRecordClosest", "raceRecordFirst", "raceHistoryChart", "raceAchievements", "raceActivityFeed", "raceForecast", "raceShareCardButton", "raceSoundButton"]) {
   assert.ok(racePage.includes(feature), `Missing standalone race feature: ${feature}`);
 }
-for (const feature of ["race-feature-grid", "race-achievement", "race-victory-pop", "race-burst", "data-cycle", "race-activity-feed"]) {
+for (const feature of ["race-feature-grid", "race-achievement", "race-victory-pop", "race-burst", "data-cycle", "race-activity-feed", "race-portal-link", "race-weather-layer", "race-secret-toast", "race-secret-bounce"]) {
   assert.ok(read("race-page.css").includes(feature), `Missing race feature styling: ${feature}`);
 }
