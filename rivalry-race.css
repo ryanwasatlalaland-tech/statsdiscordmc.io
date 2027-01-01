@@ -1,0 +1,59 @@
+/* Compact Minecraft-themed member race in the analytics sidebar */
+.rivalry-race{
+  position:relative;overflow:hidden;padding:13px 12px 11px;
+  border:2px solid #18251b;border-radius:3px;
+  background:linear-gradient(145deg,rgba(82,137,55,.24),rgba(18,29,23,.96) 58%),#18231c;
+  box-shadow:inset 0 2px rgba(255,255,255,.07),3px 4px 0 rgba(0,0,0,.22);
+}
+.rivalry-race:before{
+  content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,#70c34c,#d6b14a,#b51f32);
+}
+.rivalry-race-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.race-kicker{color:#a9d28e;font-size:8px;font-weight:1000;letter-spacing:.13em}
+.race-live-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#79d65c;box-shadow:0 0 8px #79d65c;animation:race-pulse 1.8s ease-in-out infinite}
+.rivalry-race-title{margin:5px 0 12px;color:#f1f5e9;font-size:12px;font-weight:900;letter-spacing:-.02em}
+.rivalry-track{
+  position:relative;height:23px;margin:0 2px 9px;
+  border:2px solid #101a13;border-radius:2px;
+  background:repeating-linear-gradient(90deg,#25362a 0 8px,#1d2b22 8px 16px);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.55);
+}
+.rivalry-track-fill{
+  position:absolute;left:0;top:0;bottom:0;width:0;
+  background:repeating-linear-gradient(90deg,#4d9b37 0 8px,#65b84b 8px 16px);
+  transition:width .7s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 0 9px rgba(111,205,76,.35);
+}
+.rivalry-creeper{
+  position:absolute;z-index:2;left:0;top:50%;width:27px;height:27px;
+  display:block;transform:translate(-50%,-55%);
+  filter:drop-shadow(2px 3px 0 rgba(0,0,0,.45));
+  transition:left .7s cubic-bezier(.2,.8,.2,1);
+}
+.rivalry-creeper svg{display:block;width:100%;height:100%;image-rendering:pixelated}
+.rivalry-target{
+  position:absolute;z-index:3;right:-1px;top:50%;display:grid;place-items:center;
+  min-width:49px;min-height:27px;padding:2px 3px;
+  transform:translateY(-50%);text-decoration:none;
+  background:#17212b;border:1px solid #52606a;
+  box-shadow:0 2px 0 rgba(0,0,0,.4);
+}
+.rivalry-marvel-wordmark{display:grid;justify-items:center;line-height:.85}
+.rivalry-marvel-wordmark b{padding:2px 3px;background:#e62429;color:#fff;font-size:7px;font-weight:1000;letter-spacing:.02em}
+.rivalry-marvel-wordmark strong{margin-top:3px;color:#fff;font-size:7px;font-weight:1000;font-style:italic;letter-spacing:.02em}
+.rivalry-race-status{min-height:29px;color:#e2ebdf;font-size:10px;font-weight:850;line-height:1.45}
+.rivalry-race-status.is-winning{color:#c7f58e;text-shadow:0 0 10px rgba(152,232,91,.25)}
+.rivalry-counts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.rivalry-counts>div{min-width:0;padding:6px 7px;background:rgba(0,0,0,.19);border:1px solid rgba(178,208,170,.13)}
+.rivalry-counts span,.rivalry-counts strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rivalry-counts span{color:#aabaaa;font-size:8px;font-weight:750}
+.rivalry-counts strong{margin-top:3px;color:#f2f7ed;font-size:13px;font-weight:950;font-variant-numeric:tabular-nums}
+.rivalry-race-foot{margin-top:8px;color:#8fa394;font-size:8px;line-height:1.4}
+.rivalry-race.is-winning{border-color:#6eaa45;box-shadow:inset 0 0 0 1px rgba(183,240,125,.12),0 0 13px rgba(119,197,71,.15),3px 4px 0 rgba(0,0,0,.22)}
+.rivalry-race.is-winning .rivalry-track-fill{background:repeating-linear-gradient(90deg,#78bd42 0 8px,#b0df59 8px 16px)}
+@keyframes race-pulse{50%{opacity:.45;transform:scale(.78)}}
+html[data-theme="light"] .rivalry-race{background:linear-gradient(145deg,rgba(82,137,55,.28),rgba(28,46,34,.98) 58%),#1c2e22}
+@media(max-width:1100px) and (min-width:761px){.rivalry-race{padding:11px 9px}.rivalry-race-title{font-size:11px}}
+@media(max-width:760px){.rivalry-race{display:none}}
+@media(prefers-reduced-motion:reduce){.race-live-dot{animation:none}.rivalry-track-fill,.rivalry-creeper{transition:none}}
