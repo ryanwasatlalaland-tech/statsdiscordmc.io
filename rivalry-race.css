@@ -162,3 +162,10 @@ html[data-theme="light"] .rivalry-race{background:linear-gradient(145deg,rgba(82
 @media(prefers-reduced-motion:reduce){
   .unified-sidebar .rivalry-race *{transition:none!important}
 }
+
+
+/* Keep the race panel anchored directly above the sidebar live indicator. */
+@media(min-width:921px){
+  .unified-sidebar .rivalry-race{margin-top:auto;flex-shrink:0}
+  .unified-sidebar .sidebar-bottom{margin-top:0}
+}
