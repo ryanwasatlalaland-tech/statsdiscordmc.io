@@ -20,17 +20,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./rivalry-race.css?v=20270101-single-icon">
-  <link rel="stylesheet" href="./race-page.css?v=20270101-sky-clouds-moon5">
+  <link rel="stylesheet" href="./race-page.css?v=20270101-weather-portal-secret1">
   <script src="./config.js" defer></script>
   <script src="./rivalry-race.js?v=20270101-racefeatures1" defer></script>
-  <script src="./race-page.js?v=20270101-sun-moon1" defer></script>
+  <script src="./race-page.js?v=20270101-weather-portal-secret1" defer></script>
 </head>
 <body class="race-page">
-  <div class="race-sky-decor" aria-hidden="true"><span class="race-sun"><i></i></span><span class="race-moon"><i></i></span><div class="race-cloud-layer"><span class="race-cloud race-cloud-one"></span><span class="race-cloud race-cloud-two"></span><span class="race-cloud race-cloud-three"></span><span class="race-cloud race-cloud-four"></span></div></div><div class="race-biome-horizon"><i class="race-biome-tree tree-a"></i><i class="race-biome-tree tree-b"></i><i class="race-biome-tree tree-c"></i><i class="race-biome-tree tree-d"></i></div><div class="race-blossom-drift"></div>
+  <div class="race-sky-decor" aria-hidden="true"><span class="race-sun"><i></i></span><span class="race-moon"><i></i></span><div class="race-cloud-layer"><span class="race-cloud race-cloud-one"></span><span class="race-cloud race-cloud-two"></span><span class="race-cloud race-cloud-three"></span><span class="race-cloud race-cloud-four"></span></div></div><div class="race-biome-horizon"><i class="race-biome-tree tree-a"></i><i class="race-biome-tree tree-b"></i><i class="race-biome-tree tree-c"></i><i class="race-biome-tree tree-d"></i></div><div class="race-blossom-drift"></div><div class="race-weather-layer" id="raceWeatherLayer" aria-hidden="true"></div>
   <main class="race-page-shell">
     <header class="race-page-header">
-      <a class="race-back-link" href="./index.html">← Minecraft Analytics</a>
-      <span class="race-page-live"><i></i> LIVE COMMUNITY RACE</span>
+      <a class="race-back-link race-portal-link" href="./index.html"><span class="race-portal-glyph" aria-hidden="true">↗</span><span>← Minecraft Analytics</span></a>
+      <div class="race-header-status"><span class="race-weather-label" id="raceWeatherLabel">☀ CLEAR SKIES</span><span class="race-page-live"><i></i> LIVE COMMUNITY RACE</span></div>
     </header>
     <section class="race-page-hero">
       <p class="race-page-kicker"><span></span> THE OVERWORLD SHOWDOWN <span></span></p>
@@ -45,9 +45,9 @@
         <section class="rivalry-race race-page-race" id="rivalryRace" aria-label="Live member race between Minecraft and Marvel Rivals">
           <div class="rivalry-race-heading"><span class="race-kicker">🏁 THE BIG RACE</span><span class="race-live-dot" aria-hidden="true"></span></div>
           <div class="rivalry-race-title" id="racePageLiveTitle">Minecraft is chasing the finish line</div>
-          <div class="rivalry-track" role="img" aria-label="Minecraft Discord server icon progressing toward the Marvel Rivals Discord server">
+          <div class="rivalry-track" aria-label="Minecraft Discord server progressing toward the Marvel Rivals Discord server">
             <span class="rivalry-track-fill" id="rivalryTrackFill"></span>
-            <span class="rivalry-creeper" id="rivalryCreeper" aria-hidden="true"><img id="rivalryMinecraftLogo" alt="" hidden></span>
+            <button class="rivalry-creeper" id="rivalryCreeper" type="button" aria-label="Secret interaction: tap the Minecraft icon five times"><img id="rivalryMinecraftLogo" alt="" hidden></button>
             <a class="rivalry-target" href="https://discord.com/invite/marvelrivals" target="_blank" rel="noopener noreferrer" aria-label="Open Marvel Rivals Discord invite">
               <img id="rivalryMarvelLogo" alt="Marvel Rivals Discord server icon" hidden>
               <span class="rivalry-marvel-wordmark" id="rivalryMarvelWordmark"><b>MARVEL</b><strong>RIVALS</strong></span>
@@ -108,8 +108,8 @@
       </div>
       <p class="race-page-footnote">Counts are estimates supplied by Discord's public invite data and the Minecraft community statistics feed. The page refreshes automatically every five minutes.</p>
     </section>
-    <footer class="race-page-footer"><span>Built for the Minecraft community · Unofficial fan project, not affiliated with or endorsed by Mojang or Microsoft. Background screenshot: © Mojang AB / Microsoft, <a href="https://www.minecraft.net/en-us/article/around-block--cherry-grove" target="_blank" rel="noopener noreferrer">Minecraft Cherry Grove</a>.</span><a href="./index.html">Explore the full statistics dashboard ↗</a></footer>
+    <footer class="race-page-footer"><span>Built for the Minecraft community · Unofficial fan project, not affiliated with or endorsed by Mojang or Microsoft. Background screenshot: © Mojang AB / Microsoft, <a href="https://www.minecraft.net/en-us/article/around-block--cherry-grove" target="_blank" rel="noopener noreferrer">Minecraft Cherry Grove</a>.</span><a class="race-portal-link race-portal-link-footer" href="./index.html"><span class="race-portal-glyph" aria-hidden="true">↗</span><span>Explore the full statistics dashboard</span></a></footer>
   </main>
-  <img id="serverIcon" class="race-page-source-icon" alt="" aria-hidden="true">
+  <div class="race-secret-toast" id="raceSecretToast" role="status" aria-live="polite" hidden>✦ EASTER EGG UNLOCKED — CREEPER APPROVES! ✦</div><img id="serverIcon" class="race-page-source-icon" alt="" aria-hidden="true">
 </body>
 </html>
