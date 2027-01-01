@@ -956,7 +956,7 @@ async function load(showSpinner = false) {
     }
 
     const apiBase = String(window.DISCORD_STATS_API || "").trim().replace(/\/+$/, "");
-    const apiBaseValid = Boolean(apiBase && /^https:\\/\\//i.test(apiBase) && !apiBase.includes("YOUR-WORKER"));
+    const apiBaseValid = Boolean(apiBase && apiBase.toLowerCase().startsWith("https://") && !apiBase.includes("YOUR-WORKER"));
     const apiConfigError = new Error("The API URL is missing or invalid. Check config.js and set window.DISCORD_STATS_API to your Cloudflare Worker HTTPS URL.");
 
     // Render the committed same-origin snapshot first. Do not wait for the
