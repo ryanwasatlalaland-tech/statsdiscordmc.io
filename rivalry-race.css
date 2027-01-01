@@ -337,3 +337,74 @@ html[data-theme="light"] .rivalry-race{background:linear-gradient(145deg,rgba(82
   .unified-sidebar .rivalry-race.is-sprinting .rivalry-creeper,.unified-sidebar .rivalry-race.is-exploding .rivalry-creeper{animation:none}
   .unified-sidebar .rivalry-extra,.unified-sidebar .rivalry-toast{animation:none}
 }
+
+/* Mini Overworld sky for the sidebar race — decorative and clipped to the card. */
+.unified-sidebar .rivalry-race{
+  isolation:isolate;
+  background:
+    linear-gradient(180deg,rgba(24,48,48,.08) 0%,rgba(31,54,38,.2) 33%,#2e422d 58%,#24372a 100%);
+}
+.unified-sidebar .rivalry-sky{
+  position:absolute;z-index:0;inset:0 0 auto;height:154px;overflow:hidden;
+  pointer-events:none;opacity:1;
+  background-image:
+    linear-gradient(180deg,rgba(25,67,91,.05) 0%,rgba(34,71,76,.12) 45%,rgba(40,59,40,.96) 100%),
+    url("https://images.ctfassets.net/8y6ykjruobr4/4TbGiwmx9qMD6gzC3z6Wc/a6bde24f3614bdba062ba080ed09431c/1_20_cherry1.jpg");
+  background-size:cover;background-position:center 38%;background-repeat:no-repeat;
+  transition:filter .8s ease;
+}
+.unified-sidebar .rivalry-sky:before{
+  content:"";position:absolute;inset:0 0 auto;height:100%;
+  opacity:0;transition:opacity .7s ease;
+  background-image:
+    radial-gradient(2px 2px at 8% 16%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 18% 31%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 29% 11%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 43% 23%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 57% 9%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 69% 27%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 81% 13%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 93% 34%,#fff 98%,transparent);
+  animation:sidebar-star-twinkle 4s ease-in-out infinite alternate;
+}
+.unified-sidebar .rivalry-sky-sun,.unified-sidebar .rivalry-sky-moon{
+  position:absolute;z-index:2;top:13px;right:17px;width:25px;height:25px;
+  opacity:0;transform:translateY(5px) scale(.8);
+  transition:opacity .7s ease,transform .7s ease;
+  image-rendering:pixelated;
+}
+.unified-sidebar .rivalry-sky-sun{
+  background:#ffe66b;
+  clip-path:polygon(25% 0,75% 0,75% 12%,88% 12%,88% 25%,100% 25%,100% 75%,88% 75%,88% 88%,75% 88%,75% 100%,25% 100%,25% 88%,12% 88%,12% 75%,0 75%,0 25%,12% 25%,12% 12%,25% 12%);
+  filter:drop-shadow(0 0 7px rgba(255,213,74,.8));
+}
+.unified-sidebar .rivalry-sky-moon{
+  width:27px;height:27px;
+  background:linear-gradient(135deg,#fff,#c5d8f5);
+  clip-path:polygon(38% 0,75% 0,75% 12%,88% 12%,88% 25%,100% 25%,100% 75%,88% 75%,88% 88%,75% 88%,75% 100%,38% 100%,38% 88%,50% 88%,50% 75%,62% 75%,62% 62%,75% 62%,75% 38%,62% 38%,62% 25%,50% 25%,50% 12%,38% 12%);
+  filter:drop-shadow(0 0 7px rgba(210,228,255,.9));
+}
+.unified-sidebar .rivalry-sky-cloud{
+  position:absolute;z-index:1;left:-90px;top:35px;width:78px;height:25px;
+  opacity:.82;animation:sidebar-cloud-drift 34s linear infinite;
+  background:linear-gradient(180deg,#fff 0%,#e5efeb 55%,#b8cbc5 100%);
+  clip-path:polygon(0 42%,17% 42%,17% 15%,38% 15%,38% 0,70% 0,70% 18%,87% 18%,87% 43%,100% 43%,100% 100%,0 100%);
+  filter:drop-shadow(0 3px 0 rgba(31,53,50,.18));
+}
+.unified-sidebar .rivalry-sky-cloud.cloud-b{top:66px;width:59px;height:20px;opacity:.55;animation-duration:43s;animation-delay:-17s}
+.unified-sidebar .rivalry-sky-cloud.cloud-c{top:91px;width:70px;height:22px;opacity:.45;animation-duration:39s;animation-delay:-28s}
+.unified-sidebar .rivalry-race>*:not(.rivalry-sky){position:relative;z-index:2}
+.unified-sidebar .rivalry-race[data-cycle="day"] .rivalry-sky-sun,
+.unified-sidebar .rivalry-race[data-cycle="night"] .rivalry-sky-moon{opacity:1;transform:translateY(0) scale(1)}
+.unified-sidebar .rivalry-race[data-cycle="night"] .rivalry-sky{
+  filter:brightness(.62) saturate(.8);
+  background-image:linear-gradient(180deg,rgba(8,15,42,.55) 0%,rgba(14,23,53,.58) 48%,rgba(31,48,42,.98) 100%),url("https://images.ctfassets.net/8y6ykjruobr4/4TbGiwmx9qMD6gzC3z6Wc/a6bde24f3614bdba062ba080ed09431c/1_20_cherry1.jpg");
+}
+.unified-sidebar .rivalry-race[data-cycle="night"] .rivalry-sky:before{opacity:.95}
+.unified-sidebar .rivalry-race[data-cycle="night"] .rivalry-sky-cloud{opacity:.25;filter:brightness(.75)}
+@keyframes sidebar-cloud-drift{from{translate:0 0}to{translate:calc(100vw + 240px) 0}}
+@keyframes sidebar-star-twinkle{from{filter:brightness(.65)}to{filter:brightness(1.35)}}
+@media(prefers-reduced-motion:reduce){
+ .unified-sidebar .rivalry-sky-cloud{animation:none;display:none}
+ .unified-sidebar .rivalry-sky:before,.unified-sidebar .rivalry-sky-sun,.unified-sidebar .rivalry-sky-moon{animation:none;transition:none}
+}
