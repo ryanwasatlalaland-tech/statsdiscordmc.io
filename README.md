@@ -8,7 +8,9 @@ The project is built around two main areas: **Minecraft Analytics** and **Minecr
 
 ## Overview
 
-The site collects publicly available statistics from a configured Discord invite and presents them as historical charts, summaries, and downloadable data. A separate changelog page brings Minecraft release information together in one place.
+The site collects publicly available statistics from a configured Discord invite and presents them as live summaries, historical charts, growth insights, and downloadable data. A separate changelog page brings Minecraft release information together in one place.
+
+The interface uses a Minecraft-inspired command-centre design, with dark and light themes, responsive layouts, clearer chart labels, and improved contrast for readable statistics and release notes.
 
 > **Project status:** The dashboard is an ongoing personal project. Features and presentation may change over time.
 
@@ -18,18 +20,35 @@ The site collects publicly available statistics from a configured Discord invite
 
 The analytics dashboard provides an overview of the monitored Discord community, including:
 
-- Current member and online counts.
-- Member growth over selected time periods.
-- Changes over one hour, 24 hours, and across the available history.
+- Current member and online counts, with server and invite details.
+- Member growth over selectable time periods: **1 hour, 6 hours, 24 hours, 7 days, 30 days, and all available history**.
+- Changes over one hour, 24 hours, and across the complete stored history.
 - Average hourly member change.
-- Daily online peaks and lows.
-- Online share and activity trends.
-- A weekday/hour activity heatmap.
-- Recent historical readings and collection diagnostics.
-- A message activity score when that data is supplied by the source. This is a relative activity score, **not a literal count of messages**.
-- Manual data refresh and CSV or JSON export.
+- Daily online peaks and lows, online share, and activity trends.
+- A weekday/hour activity heatmap and member movement grouped by local hour.
+- Recent historical readings, collection coverage, missing intervals, and Worker diagnostics.
+- A message activity score when supplied by the source. This is a relative activity score, **not a literal count of messages**.
+- Manual API refresh and CSV or JSON data export.
+- Dark and light themes, responsive navigation, and a Minecraft-inspired visual design.
 
-Available chart ranges include **1 hour, 6 hours, 24 hours, 7 days, 30 days, and all available history**.
+#### Growth insights and advanced analytics
+
+Additional panels make it easier to understand longer-term trends and unusual changes:
+
+- **24-hour, 7-day, and 30-day growth summaries**, including comparisons with the preceding equivalent period.
+- Historical coverage, stored snapshot counts, highest recorded member count, and online peaks and lows.
+- Busiest local hours based on the available history.
+- **Lifetime member growth chart**, built from historical readings and showing daily recorded member totals. Hovering a point reveals the count and change from the previous recorded day.
+- **Daily member gains and losses**, highlighting net movement across each day.
+- **Growth acceleration**, comparing recent 7-day and 30-day growth with the previous equivalent periods.
+- **Anomaly detection** for unusually large member changes, sharp online-count drops, and long gaps between collected readings.
+- **Custom date-range comparison**, allowing historical periods to be selected and compared.
+- **Milestone tracking**, with progress towards member targets up to **6 million**.
+- **PNG chart export** for saving chart visuals.
+
+The top status banner also shows progress towards the next member milestone. When a new milestone is crossed, the dashboard can display a Minecraft-style celebration with a glowing banner, pixel particles, and an animated notification. The previous count is stored locally in the browser to avoid replaying the same celebration on every refresh. Reduced-motion preferences are respected.
+
+Advanced insights are calculated from the history available to the dashboard. Their coverage and accuracy therefore depend on the completeness of the stored readings.
 
 ### Minecraft Changelogs
 
@@ -41,7 +60,14 @@ The changelog page collects Minecraft update information and makes it easier to 
 - Search across release notes, fixes, features, and bug IDs.
 - Filters for update type and edition.
 - A hotfix-only filter.
-- Expand and collapse controls for changelog entries.
+- Expand and collapse controls for individual entries, plus expand-all and collapse-all actions.
+- A **Latest entry** shortcut that takes you directly to the newest changelog.
+- Save and unsave individual entries, with a saved-only filter. Saved entries are stored locally in the browser.
+- **Version comparison**, allowing two entries to be selected and their additions and removals compared.
+- Recently added entry indicators.
+- Improved expanded-entry readability, clearer text contrast, and a Minecraft-inspired parchment and block styling.
+
+Changelog article content is sanitised before it is displayed, with unsafe elements and attributes removed and links restricted to safe HTTPS destinations.
 
 The listed source sections are hosted by [Minecraft Feedback](https://feedback.minecraft.net/hc/en-us/sections/360001186971-Release-Changelogs) and [Minecraft Beta & Preview Information](https://feedback.minecraft.net/hc/en-us/sections/360001185332-Beta-and-Preview-Information-and-Changelogs).
 
@@ -57,7 +83,9 @@ Discord invite statistics are collected by a **Cloudflare Worker** rather than G
 
 The five-minute interval is an expectation, not a guarantee. Collection can be delayed if the source invite cannot be reached, the upstream service fails, or the Worker encounters an issue. The dashboard includes status and diagnostic information to help identify stale or missing readings.
 
-Historical readings are used to build the charts and calculate changes over time. Gaps in collection are represented as missing data rather than being presented as continuous measurements.
+Historical readings are stored by the Cloudflare-backed service and used to build charts and calculate changes over time. The website reads from the existing API and does not replace or reset its historical data. Gaps in collection are represented as missing data rather than being presented as continuous measurements.
+
+The front-end refresh action retrieves the latest available data from the configured API. The GitHub Actions workflows validate the website code; they are separate from the Cloudflare statistics collection process.
 
 ## Data exports
 
@@ -65,6 +93,7 @@ The dashboard provides downloads of the collected statistics in:
 
 - **CSV** — useful for spreadsheets and further analysis.
 - **JSON** — useful for scripts, tools, and other data processing.
+- **PNG chart images** — available from supported analytics charts.
 
 Exports contain the statistics available to the dashboard; they do not provide access to private Discord data.
 
@@ -75,6 +104,8 @@ Exports contain the statistics available to the dashboard; they do not provide a
 The dashboard uses information made available through the configured Discord invite and its statistics source. It is not a Discord self-bot and does not require a user account to be monitored.
 
 Message activity data, when available, is displayed as a relative score supplied by the data source. It should not be interpreted as the contents or a count of members' private messages.
+
+Some interface preferences and changelog bookmarks are stored locally in the visitor's browser. The milestone celebration also uses a local browser value to remember the last displayed member count; these local values are not a replacement for the server-side historical statistics.
 
 ## Removed features
 
@@ -92,17 +123,22 @@ The repository is a static website with a separate data-collection API.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Main Minecraft Analytics dashboard |
-| `app.js` | Dashboard rendering, charts, statistics, refresh, and exports |
+| `index.html` | Main Minecraft Analytics dashboard and page structure |
+| `app.js` | Dashboard rendering, charts, statistics, API refresh, milestone progress, and standard exports |
+| `analytics-plus.js` | Extended growth analytics, daily gains/losses, acceleration, anomaly detection, date comparison, milestone insights, and chart image export |
 | `config.js` | API endpoint configuration |
-| `styles.css` | Shared dashboard styling |
+| `styles.css` | Core dashboard styling |
 | `minecraft-theme.css` | Minecraft dashboard theme |
-| `unified-theme.css` | Shared visual theme |
+| `unified-theme.css` | Shared visual theme and layout |
+| `analytics-enhancements.css` | Analytics refinements, advanced panels, responsive styling, and milestone animations |
 | `changelogs.html` | Minecraft Changelogs page |
-| `changelogs.js` | Changelog page behaviour and rendering |
-| `changelogs.css` | Changelog-specific styling |
+| `changelogs.js` | Changelog loading, filtering, saved entries, version comparison, and safe content rendering |
+| `changelogs.css` | Changelog-specific styling and readability improvements |
+| `scripts/validate-site.mjs` | Checks expected site files, features, and API wiring |
+| `.github/workflows/validate-site.yml` | Automated JavaScript and website-structure validation |
+| `.github/workflows/update-stats.yml` | Scheduled statistics workflow configuration, if used by the repository |
 
-The Cloudflare Worker that supplies the statistics API is hosted separately from this website repository.
+The Cloudflare Worker that supplies the statistics API is hosted separately from this website repository. Historical data remains managed by that service.
 
 ## Configuration
 
@@ -112,7 +148,7 @@ The dashboard's API base URL is configured in `config.js`:
 window.DISCORD_STATS_API = "https://statsdiscordmc-api.discordstatsmc.workers.dev";
 ```
 
-If you deploy your own compatible API, update this value to point to its base URL. The API must provide the data structure expected by the dashboard scripts.
+If you deploy your own compatible API, update this value to point to its base URL. The API must provide the data structure expected by the dashboard scripts, including historical readings for the long-term analytics features.
 
 ## Running locally
 
@@ -127,6 +163,12 @@ python -m http.server 8000
 Then open [http://localhost:8000](http://localhost:8000) in your browser.
 
 The dashboard's live statistics still depend on the configured Cloudflare Worker API being available.
+
+## Validation
+
+The repository includes a GitHub Actions workflow that runs on pushes and pull requests to the `main` branch, as well as manual runs.
+
+It checks JavaScript syntax for the main dashboard, extended analytics, changelog scripts, and statistics script, then runs the site-structure and API-wiring validation script. This helps catch broken scripts or missing key features before changes are considered complete.
 
 ---
 
