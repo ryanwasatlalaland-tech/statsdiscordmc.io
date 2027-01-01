@@ -714,6 +714,9 @@ function render(payload) {
           const spark = document.createElement("i");
           spark.className = "milestone-spark";
           spark.style.setProperty("--spark", String(i));
+          const angle = (i / 14) * Math.PI * 2;
+          spark.style.setProperty("--dx", `${Math.round(Math.cos(angle) * 76)}px`);
+          spark.style.setProperty("--dy", `${Math.round(Math.sin(angle) * 48 - 20)}px`);
           celebration.append(spark);
         }
         banner.append(celebration);
