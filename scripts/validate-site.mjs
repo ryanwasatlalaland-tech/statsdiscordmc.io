@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 
 const read = path => fs.readFileSync(path, "utf8");
 const index = read("index.html");
+const racePage = read("race.html");
+const raceScript = read("race-page.js");
 const archivePage = read("changelogs.html");
 const app = read("app.js");
 const archive = read("changelogs.js");
@@ -46,3 +48,14 @@ assert.ok(app.includes("discord-member-count-updated"), "The live member count m
 assert.ok(!index.includes("rivalryCreeperFallback") && !index.includes("<svg id=\"rivalryCreeperFallback\""), "The race must use only the Minecraft Discord server icon, not a second Creeper graphic.");
 assert.ok(!read("rivalry-race.js").includes("rivalryCreeperFallback"), "The race script must not restore a Creeper fallback graphic.");
 console.log("Website validation passed.");
+
+for (const feature of ["race-page.css", "race-page.js", "rivalry-race.css", "rivalry-race.js"]) {
+  assert.ok(racePage.includes(feature), `Missing standalone race asset: ${feature}`);
+}
+for (const feature of ["rivalryRace", "rivalryMinecraftLogo", "rivalryMarvelLogo", "rivalryTrackFill", "rivalryOurCount", "rivalryTheirCount"]) {
+  assert.ok(racePage.includes(feature), `Missing standalone race element: ${feature}`);
+}
+for (const feature of ["DISCORD_STATS_API", "./data/data.json", "discord-member-count-updated", "navigator.clipboard", "refreshRaceData"]) {
+  assert.ok(raceScript.includes(feature), `Missing standalone race behavior: ${feature}`);
+}
+assert.ok(index.includes("Open shareable live race"), "The sidebar must link to the shareable race page.");
