@@ -121,6 +121,22 @@ function makeArticle(article,index){
   return details;
 }
 
+function renderArchiveOverview(data = {}) {
+  const articles = state.articles;
+  const java = articles.filter(article => article.edition === "java");
+  const bedrock = articles.filter(article => article.edition === "bedrock");
+  const latest = [...articles].sort((a,b) =>
+    new Date(b.createdAt || b.updatedAt || 0) - new Date(a.createdAt || a.updatedAt || 0)
+  )[0];
+  byId("statTotal").textContent = articles.length.toLocaleString("en-GB");
+  byId("statJava").textContent = java.length.toLocaleString("en-GB");
+  byId("statBedrock").textContent = bedrock.length.toLocaleString("en-GB");
+  byId("statLatest").textContent = latest?.title || "No entries yet";
+  byId("statLatestDate").textContent = latest
+    ? `Added ${articleDate(latest)} · ${latest.edition === "java" ? "Java" : latest.edition === "bedrock" ? "Bedrock" : "Minecraft"}`
+    : "Waiting for archive data";
+}
+
 function render(){
   const list = byId("changelogList");
   const empty = byId("emptyState");
@@ -149,6 +165,7 @@ async function load(){
     ].filter(Boolean).join(" · ");
     byId("changelogMeta").textContent =
       `Checked ${data.checkedAt ? new Date(data.checkedAt).toLocaleString("en-GB") : "recently"}${countText ? ` · ${countText}` : ""}`;
+    renderArchiveOverview(data);
     render();
   }catch(error){
     errorBox.textContent = error.message || "Unable to load changelogs.";
