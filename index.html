@@ -67,11 +67,23 @@
         </a>
       </div>
       <div class="rivalry-race-status" id="rivalryRaceStatus" aria-live="polite">Waiting for member counts…</div>
+      <div class="rivalry-progress-copy"><strong id="rivalryProgressPercent">—</strong><span id="rivalryGapLabel">Loading the gap…</span></div>
       <div class="rivalry-counts">
         <div><span>Minecraft members</span><strong id="rivalryOurCount">—</strong></div>
         <div><span>Marvel Rivals</span><strong id="rivalryTheirCount">—</strong></div>
       </div>
       <div class="rivalry-race-foot" id="rivalryRaceFreshness">Fetching public invite estimate…</div>
+      <button class="rivalry-expand-toggle" id="rivalryExpandToggle" type="button" aria-expanded="false" aria-controls="rivalryExtra">＋ Race details</button>
+      <div class="rivalry-extra" id="rivalryExtra" hidden>
+        <div class="rivalry-extra-row"><span>Catch-up estimate</span><strong id="rivalryCatchup">Collecting readings…</strong></div>
+        <div class="rivalry-extra-row"><span>Race achievement</span><strong id="rivalryAchievement">First steps</strong></div>
+        <div class="rivalry-extra-row"><span>Latest update</span><strong id="rivalryBothFreshness">Waiting for both counts</strong></div>
+        <div class="rivalry-extra-actions">
+          <button id="rivalrySoundToggle" type="button" aria-pressed="false">♫ Sound: off</button>
+          <span id="rivalryDayNight">Overworld · Day</span>
+        </div>
+      </div>
+      <div class="rivalry-toast" id="rivalryToast" role="status" aria-live="polite" hidden></div>
       <a class="rivalry-share-link" href="./race.html">Open shareable live race ↗</a>
     </section>
     <div class="sidebar-bottom">
