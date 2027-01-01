@@ -25,7 +25,7 @@ assert.doesNotMatch(app, /renderGrowthInsights|growthInsights|insightPeriods/);
 assert.doesNotMatch(extras, /Community insights|qualityScore|growthForecast|weeklyReportDownload|shareCardButton/);
 assert.doesNotMatch(extras, /buildDashboard|loadSavedSnapshot|renderInsights|updateSiteExtras/);
 assert.match(app, /const combinedHistory = mergeHistory\(localHistory, apiHistory\)/);
-assert.ok(app.indexOf("const localData = await loadLocalHistory()") < app.indexOf("fetchApiJson(\u0060\\$\{apiBase\\}\\/stats"), "Saved history must load before the live API request");
+assert.ok(app.indexOf("const localData = await loadLocalHistory()") < app.indexOf("payload = await fetchApiJson(`${apiBase}/stats?cache="), "Saved history must load before the live API request");
 assert.match(app, /fetchApiJson\(.*8000\)/s);
 assert.match(app, /apiBaseValid \? fetchApiJson/);
 assert.match(app, /Always load the committed snapshot/);
