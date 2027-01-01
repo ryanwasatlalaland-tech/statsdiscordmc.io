@@ -222,7 +222,25 @@ function init(){
  addStyleLink();buildSearch();buildDashboard();observeChangelogs();registerAnnotationPlugin();
  const main=document.querySelector(".analytics-page main");if(main){main.setAttribute("aria-busy","true");const skip=document.createElement("a");skip.className="site-skip-link";skip.href="#overview";skip.textContent="Skip to main content";document.body.prepend(skip)}
  document.querySelectorAll("canvas").forEach(c=>{if(!c.hasAttribute("aria-label"))c.setAttribute("aria-label",(c.closest(".panel")?.querySelector("h2")?.textContent||"Statistics")+" chart")});
- const base=window.render;if(typeof base==="function")window.render=function(payload){let result;try{result=base(payload)}finally{document.querySelector(".analytics-page main")?.setAttribute("aria-busy","false")}try{const rows=(payload.history||[]).map(p=>({time:date(p.time||p.timestamp||p.date||p.createdAt),members:Number(p.members??p.memberCount),online:Number(p.online??p.onlineCount??0)})).filter(p=>p.time&&Number.isFinite(p.members)&&Number.isFinite(p.online)).sort((a,b)=>a.time-b.time);renderDashboard(rows);buildDashboardToggles()}catch(e){console.warn("Realm intelligence panels could not update",e)}return result};
+ const enhancePayload=payload=>{
+  if(!payload)return;
+  try{
+   const history=Array.isArray(payload.history)?payload.history:Array.isArray(payload)?payload:[];
+   const rows=history.map(p=>({time:date(p.time||p.timestamp||p.date||p.createdAt),members:Number(p.members??p.memberCount),online:Number(p.online??p.onlineCount??0)}))
+    .filter(p=>p.time&&Number.isFinite(p.members)&&Number.isFinite(p.online)).sort((a,b)=>a.time-b.time);
+   if(rows.length){renderDashboard(rows);buildDashboardToggles()}
+  }catch(error){console.warn("Realm intelligence panels could not update",error)}
+ };
+ window.addEventListener("discord-stats-updated",event=>enhancePayload(event.detail));
+ const base=window.render;
+ if(typeof base==="function")window.render=function(payload){
+  let result;
+  try{result=base(payload)}finally{document.querySelector(".analytics-page main")?.setAttribute("aria-busy","false")}
+  enhancePayload(payload);
+  return result;
+ };
+ // The API may have responded before this enhancement script finished initialising.
+ if(window.__discordStatsPayload)enhancePayload(window.__discordStatsPayload);
  const originalSearch=$("changelogSearch");originalSearch?.addEventListener("input",()=>setTimeout(highlightSearchMatches,0));
  document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement?.tagName||"")){e.preventDefault();if($("globalSearchDialog")&&!$("globalSearchDialog").open)$("globalSearchDialog").showModal();$("globalSearchInput")?.focus()}});
 }
