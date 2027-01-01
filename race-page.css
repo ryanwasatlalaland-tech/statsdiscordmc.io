@@ -583,3 +583,46 @@ body.race-secret-found .race-page-card{animation:race-secret-flash .65s ease}
 @keyframes race-secret-flash{0%,100%{filter:none}35%{filter:brightness(1.22) drop-shadow(0 0 18px rgba(173,136,255,.6))}}
 @media(max-width:650px){.race-header-status{gap:6px}.race-weather-label{font-size:8px;padding:6px 7px}.race-page-header{align-items:flex-start}.race-page-live{padding:7px 9px}}
 @media(prefers-reduced-motion:reduce){.race-portal-glyph,.race-portal-glyph:before,.race-weather-drop,.race-weather-layer:after,.race-page-race .rivalry-track button.rivalry-creeper.secret-bounce{animation:none!important}.race-weather-drop{display:none}}
+
+
+/* Soft Overworld ambient lighting: dawn, golden hour and fireflies. */
+.race-ambient-light{
+ position:fixed;z-index:0;inset:0;pointer-events:none;opacity:.24;
+ background:radial-gradient(ellipse at 50% 12%,rgba(255,232,170,.12),transparent 48%);
+ mix-blend-mode:screen;transition:background 2.8s ease,opacity 2.8s ease;
+}
+body.race-page[data-phase="dawn"] .race-ambient-light{
+ opacity:.58;
+ background:
+  radial-gradient(ellipse at 50% 58%,rgba(255,190,123,.25),transparent 54%),
+  linear-gradient(180deg,rgba(255,198,133,.10),transparent 68%);
+}
+body.race-page[data-phase="sunset"] .race-ambient-light{
+ opacity:.66;
+ background:
+  radial-gradient(ellipse at 50% 65%,rgba(255,143,92,.28),transparent 56%),
+  linear-gradient(180deg,rgba(255,174,112,.12),rgba(165,91,110,.08) 58%,transparent 88%);
+}
+body.race-page[data-phase="night"] .race-ambient-light{
+ opacity:.28;
+ background:radial-gradient(ellipse at 50% 12%,rgba(118,151,255,.17),transparent 54%);
+}
+.race-firefly-layer{position:fixed;z-index:0;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 2s ease}
+.race-firefly-layer i{
+ position:absolute;left:var(--fly-x);top:var(--fly-y);width:4px;height:4px;border-radius:50%;
+ background:#dfff9a;opacity:.0;box-shadow:0 0 7px 2px rgba(213,255,133,.48),0 0 17px 4px rgba(174,240,107,.2);
+ animation:race-firefly-drift var(--fly-duration,8s) ease-in-out var(--fly-delay,0s) infinite alternate;
+}
+.race-firefly-layer i:nth-child(2n){width:3px;height:3px}
+.race-firefly-layer i:nth-child(3n){background:#ffeaa2;box-shadow:0 0 8px 2px rgba(255,231,143,.45),0 0 17px 4px rgba(255,202,105,.18)}
+body.race-page[data-phase="night"] .race-firefly-layer{opacity:.82}
+@keyframes race-firefly-drift{
+ 0%{opacity:.08;transform:translate3d(0,8px,0) scale(.65)}
+ 35%{opacity:.82}
+ 65%{opacity:.42;transform:translate3d(12px,-13px,0) scale(1.15)}
+ 100%{opacity:.12;transform:translate3d(-7px,-25px,0) scale(.7)}
+}
+@media(prefers-reduced-motion:reduce){
+ .race-ambient-light,.race-firefly-layer{transition:none}
+ .race-firefly-layer i{animation:none;opacity:.28}
+}
