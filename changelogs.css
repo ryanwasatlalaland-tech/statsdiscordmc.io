@@ -736,3 +736,21 @@ html[data-theme="light"] .changelog-page .changelog-card:not([open]){
 .changelog-page .changelog-card:not([open])[data-track="snapshot"] .chevron{
   color:#fff8e8!important;
 }
+
+/* Saved entries, recent updates and version comparison */
+.changelog-page .recent-badge,.changelog-page .save-article{display:inline-flex;align-items:center;min-height:24px;padding:3px 8px;border:1px solid #7b9d59;border-radius:3px;background:#345a32;color:#fff;font-size:10px;font-weight:850}
+.changelog-page .save-article{cursor:pointer;background:#76583a;border-color:#342516}
+.changelog-page .save-article[aria-pressed="true"]{background:#477d36}
+.changelog-page .saved-filter{min-height:38px;padding:0 11px;border:2px solid #17201e;background:#354347;color:#fff;font-size:11px;font-weight:850;cursor:pointer}
+.changelog-page .saved-filter.active{background:#477d36}
+.changelog-page .changelog-compare{margin:0 0 18px;padding:18px}
+.changelog-page .compare-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.changelog-page .compare-controls label{display:grid;gap:6px;color:var(--muted);font-size:11px;font-weight:800}
+.changelog-page .compare-controls select,.changelog-page #versionCompareRun{min-height:40px;padding:7px 10px;border:2px solid #17201e;border-radius:3px;background:#263235;color:#fff}
+.changelog-page #versionCompareRun{background:#477d36;font-weight:850;cursor:pointer}
+.changelog-page #versionCompareResult{margin-top:14px;color:var(--text);font-size:12px;line-height:1.6}
+.changelog-page .diff-section{margin-top:12px;padding:12px;border:1px solid var(--line);background:var(--panel-2)}
+.changelog-page .diff-section h3{margin:0 0 8px;font-size:13px}
+.changelog-page .diff-section ul{margin:0;padding-left:20px}
+.changelog-page .diff-added{border-left:4px solid #4baf61}.changelog-page .diff-removed{border-left:4px solid #d16a5d}
+@media(max-width:760px){.changelog-page .compare-controls{grid-template-columns:1fr}.changelog-page .compare-controls button{width:100%}}
