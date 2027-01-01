@@ -177,6 +177,28 @@ function addSavedFilter(){
   button.addEventListener("click",()=>{state.savedOnly=!state.savedOnly;button.classList.toggle("active",state.savedOnly);button.textContent=state.savedOnly?"★ Saved only":"☆ Saved only";render()});actions.prepend(button);
 }
 
+function addVersionCompare(){
+ const toolbar=document.querySelector(".changelog-toolbar");if(!toolbar||byId("versionCompare"))return;
+ const panel=document.createElement("section");panel.id="versionCompare";panel.className="changelog-compare panel";
+ panel.innerHTML='<div class="panel-head"><div><h2>Compare versions</h2><p>Compare the release-note sections in two collected updates.</p></div></div><div class="compare-controls"><label>Older version<select id="versionOlder"></select></label><label>Newer version<select id="versionNewer"></select></label><button id="versionCompareRun" type="button">Compare updates</button></div><div id="versionCompareResult" aria-live="polite">Choose two versions to compare.</div>';
+ toolbar.insertAdjacentElement("afterend",panel);byId("versionCompareRun").addEventListener("click",runVersionCompare);
+}
+function populateVersionCompare(){
+ const a=byId("versionOlder"),b=byId("versionNewer");if(!a||!b)return;
+ const items=[...state.articles].sort((x,y)=>new Date(x.createdAt||x.updatedAt||0)-new Date(y.createdAt||y.updatedAt||0));
+ [a,b].forEach(sel=>{sel.replaceChildren();items.forEach(item=>{const o=document.createElement("option");o.value=String(item.id);o.textContent=item.title+" · "+articleDate(item);sel.append(o)})});
+ if(items.length>1){a.selectedIndex=0;b.selectedIndex=items.length-1}
+}
+function runVersionCompare(){
+ const old=state.articles.find(x=>String(x.id)===byId("versionOlder").value),fresh=state.articles.find(x=>String(x.id)===byId("versionNewer").value),out=byId("versionCompareResult");
+ if(!old||!fresh||old===fresh){out.textContent="Choose two different updates.";return}
+ const lines=x=>{const d=new DOMParser().parseFromString(String(x.body||""),"text/html");return [...d.body.querySelectorAll("h1,h2,h3,h4,p,li")].map(n=>n.textContent.trim()).filter(Boolean)};
+ const before=lines(old),after=lines(fresh),bs=new Set(before),as=new Set(after),added=after.filter(x=>!bs.has(x)),removed=before.filter(x=>!as.has(x));out.replaceChildren();
+ const h=document.createElement("p");h.textContent=old.title+" → "+fresh.title;out.append(h);
+ [["Added",added,"diff-added"],["Removed",removed,"diff-removed"]].forEach(item=>{const sec=document.createElement("section");sec.className="diff-section "+item[2];const title=document.createElement("h3");title.textContent=item[0]+" ("+item[1].length+")";sec.append(title);const ul=document.createElement("ul");item[1].slice(0,100).forEach(line=>{const li=document.createElement("li");li.textContent=line;ul.append(li)});sec.append(ul);out.append(sec)});
+ if(!added.length&&!removed.length)out.append(document.createTextNode("No text differences found in headings, paragraphs or lists."));
+}
+
 async function load(){
   const errorBox = byId("changelogError");
   try{
@@ -198,6 +220,7 @@ async function load(){
       `Checked ${data.checkedAt ? new Date(data.checkedAt).toLocaleString("en-GB") : "recently"}${countText ? ` · ${countText}` : ""}`;
     renderArchiveOverview(data);
     addSavedFilter();
+    addVersionCompare();populateVersionCompare();
     render();
   }catch(error){
     errorBox.textContent = error.message || "Unable to load changelogs.";
