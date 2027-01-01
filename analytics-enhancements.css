@@ -124,3 +124,18 @@ html[data-theme="light"] .analytics-page .hour-row{color:#e2ece3}
 .analytics-page .chart-export{float:right}
 html[data-theme="light"] .analytics-page .plus-controls{background:#263235}
 @media(max-width:800px){.analytics-page .plus-grid{grid-template-columns:1fr}.analytics-page .plus-kpis{grid-template-columns:1fr}.analytics-page .plus-controls{align-items:stretch;flex-direction:column}.analytics-page .plus-controls label,.analytics-page .plus-controls input{width:100%}}
+
+
+/* Prominent live member milestone in the top status banner */
+.analytics-page .status-banner{display:grid;grid-template-columns:auto minmax(240px,1fr) auto;align-items:center;gap:18px}
+.analytics-page .status-banner .status-live{display:flex;align-items:center;gap:10px;min-width:max-content}
+.analytics-page .status-banner .status-milestone{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.72fr);align-items:center;gap:13px;min-width:0;padding:8px 13px;border:1px solid rgba(151,205,112,.28);border-radius:4px;background:linear-gradient(100deg,rgba(81,145,54,.2),rgba(81,145,54,.06))}
+.analytics-page .status-milestone-copy{display:grid;gap:3px;min-width:0}
+.analytics-page .status-banner .milestone-kicker{color:#b6d89f;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.analytics-page .status-banner #bannerMilestoneText{overflow:hidden;color:#f2f8ee;font-size:12px;font-weight:900;text-overflow:ellipsis;white-space:nowrap}
+.analytics-page .status-milestone-track{height:9px;overflow:hidden;border:1px solid #59734c;background:#111a15;box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}
+.analytics-page .status-milestone-track>span{display:block;width:0;height:100%;background:linear-gradient(90deg,#4d9b37,#b8e66a);box-shadow:0 0 10px rgba(147,218,87,.35);transition:width .45s ease}
+.analytics-page .status-banner .status-age{justify-self:end;white-space:nowrap}
+@media(max-width:760px){.analytics-page .status-banner{grid-template-columns:1fr auto;gap:10px}.analytics-page .status-banner .status-milestone{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,1fr) minmax(90px,.6fr)}.analytics-page .status-banner .status-age{grid-column:2;grid-row:1}}
+@media(max-width:420px){.analytics-page .status-banner .status-milestone{grid-template-columns:1fr;gap:8px}.analytics-page .status-banner #bannerMilestoneText{white-space:normal}.analytics-page .status-banner .status-age{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.analytics-page .status-milestone-track>span{transition:none}}
