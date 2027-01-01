@@ -502,3 +502,203 @@ html[data-theme="light"] .changelog-page .changelog-body td{background:#202a2d!i
   opacity:.55;pointer-events:none;
 }
 html[data-theme="light"] .changelog-page .latest-open-hint{color:#39752d}
+
+
+/* =========================================================
+   CHANGELOG PAGE — cohesive Minecraft archive layout pass
+   ========================================================= */
+.changelog-page .changelog-main{
+  max-width:1600px;
+  padding-top:clamp(26px,3.2vw,48px);
+}
+.changelog-page .changelog-heading{
+  position:relative;
+  align-items:flex-end;
+  padding:0 0 23px;
+  margin-bottom:22px;
+  border-bottom:2px solid rgba(128,207,89,.28);
+}
+.changelog-page .changelog-heading:after{
+  content:"";
+  position:absolute;left:0;bottom:-2px;width:104px;height:3px;
+  background:linear-gradient(90deg,#80cf59,#426f32);
+}
+.changelog-page .changelog-heading h1{
+  max-width:850px;
+  font-size:clamp(34px,4vw,52px)!important;
+  line-height:1.04!important;
+  letter-spacing:-.045em!important;
+}
+.changelog-page .changelog-heading .title-small{
+  display:block;margin-bottom:7px;
+  color:#91c879;font-size:12px;font-weight:900;
+  letter-spacing:.17em;text-transform:uppercase;
+}
+.changelog-page .changelog-heading>div:first-child>p:last-child{
+  max-width:650px;margin-top:12px;
+  color:#c8d6cb!important;font-size:14px!important;
+}
+.changelog-page .source-links{gap:9px}
+.changelog-page .source-links .source-button{
+  min-height:42px;padding:0 14px;
+  border:2px solid #17201e;border-radius:3px;
+  box-shadow:2px 3px 0 rgba(0,0,0,.22);
+  font-size:11px;font-weight:900;letter-spacing:.025em;
+  transition:transform .16s ease,filter .16s ease;
+}
+.changelog-page .source-links .source-button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.changelog-page .changelog-overview{gap:14px;margin-bottom:24px}
+.changelog-page .archive-intro{
+  min-height:88px;padding:18px 21px;
+  background:
+    linear-gradient(105deg,rgba(105,169,67,.19),transparent 58%),
+    repeating-linear-gradient(135deg,transparent 0 15px,rgba(255,255,255,.012) 15px 16px),
+    #202a2d;
+}
+.changelog-page .archive-stats{gap:13px}
+.changelog-page .archive-stat{
+  min-height:126px;align-content:space-between;
+  padding:16px 17px;
+  border-radius:3px;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.changelog-page .archive-stat:not(.latest-stat):hover{
+  transform:translateY(-2px);border-color:#647c55;
+  box-shadow:4px 6px 0 rgba(0,0,0,.25);
+}
+.changelog-page .archive-guide{
+  border-radius:3px;overflow:hidden;
+}
+.changelog-page .archive-guide>div{
+  min-height:66px;padding:13px 15px;
+}
+.changelog-page .archive-guide b{font-size:11px;letter-spacing:.045em}
+.changelog-page .archive-guide span{font-size:12px}
+.changelog-page .changelog-toolbar{
+  top:10px;
+  grid-template-columns:minmax(230px,1.2fr) minmax(210px,1fr) minmax(155px,.75fr) auto;
+  gap:13px;
+  padding:14px;
+  border:2px solid #17201e;
+  border-radius:4px;
+  background:rgba(31,43,45,.96);
+  box-shadow:4px 5px 0 rgba(0,0,0,.22),0 12px 30px rgba(0,0,0,.16);
+  backdrop-filter:blur(14px);
+}
+.changelog-page .changelog-search span,
+.changelog-page .filter-label{
+  color:#b9d3bc!important;
+  font-size:10px;letter-spacing:.11em;
+}
+.changelog-page .changelog-search input{
+  min-height:44px;border:2px solid #17201e;border-radius:3px;
+  background:#e8dfc5;color:#29271e!important;
+  font-size:13px;font-weight:600;
+}
+.changelog-page .changelog-search input::placeholder{color:#746b57}
+.changelog-page .filter-row{gap:6px}
+.changelog-page .filter-row button,
+.changelog-page .hotfix-toggle{
+  min-height:38px;padding:0 11px;
+  border:2px solid #17201e;border-radius:3px;
+  background:#354347;color:#e6eee6!important;
+  font-size:11px;font-weight:850;
+  transition:background .15s ease,transform .15s ease;
+}
+.changelog-page .filter-row button:hover,
+.changelog-page .hotfix-toggle:hover{background:#465b4c;transform:translateY(-1px)}
+.changelog-page .filter-row button.active{
+  background:#477d36!important;border-color:#172719!important;color:#fff!important;
+  box-shadow:inset 0 -3px rgba(0,0,0,.16);
+}
+.changelog-page .collapse-actions{gap:7px}
+.changelog-page .collapse-actions button{
+  min-height:38px;padding:0 12px;border:2px solid #17201e;border-radius:3px;
+  background:#76583a;color:#fff8e8;font-size:11px;font-weight:900;
+}
+.changelog-page .collapse-actions button:hover{background:#906d46}
+.changelog-page .changelog-status{
+  margin:0 0 14px;padding:13px 16px;
+  border:1px solid rgba(128,207,89,.25);border-radius:3px;
+  background:linear-gradient(90deg,rgba(70,119,52,.16),transparent 60%),#202a2d;
+}
+.changelog-page .changelog-status strong{color:#eff7ed;font-size:13px}
+.changelog-page .changelog-status span{color:#c1cec5!important}
+.changelog-page .changelog-list{gap:13px}
+.changelog-page .changelog-card{
+  position:relative;border:2px solid #17201e;border-radius:3px;
+  box-shadow:3px 4px 0 rgba(0,0,0,.20);
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.changelog-page .changelog-card:not([open]):hover{
+  transform:translateY(-2px);border-color:#63834f;
+  box-shadow:5px 6px 0 rgba(0,0,0,.24);
+}
+.changelog-page .changelog-card>summary{
+  min-height:132px;padding:20px 22px;
+  background:linear-gradient(110deg,rgba(255,255,255,.045),transparent 55%);
+}
+.changelog-page .changelog-card h2{font-size:clamp(18px,1.8vw,22px);line-height:1.3}
+.changelog-page .changelog-card summary p{
+  max-width:1000px;margin-top:9px;
+  color:#c9d7cd!important;font-size:13px;line-height:1.65;
+}
+.changelog-page .changelog-summary-meta{
+  align-self:start;padding-top:4px;color:#d1ddcf;font-weight:700;
+}
+.changelog-page .changelog-badges{gap:7px;margin-bottom:10px}
+.changelog-page .edition-badge,
+.changelog-page .track-badge,
+.changelog-page .hotfix-badge{min-height:25px;padding:4px 9px;border-radius:2px}
+.changelog-page .chevron{
+  width:34px;height:34px;border-radius:2px;
+  background:#76583a;color:#fff;border:2px solid #342516;
+  box-shadow:2px 2px 0 rgba(0,0,0,.25);
+}
+.changelog-page .empty-state{
+  margin-top:12px;border:2px dashed rgba(128,207,89,.35);
+  background:rgba(38,50,53,.7);color:#d4e1d5;
+}
+.changelog-page footer{
+  margin-top:34px;padding:20px 0 8px;
+  border-top:1px solid rgba(200,220,204,.16);
+  color:#9eafa2;font-size:11px;letter-spacing:.04em;
+}
+.changelog-page :is(button,a,input,summary):focus-visible{
+  outline:3px solid #a6dc7c!important;outline-offset:3px;
+}
+html[data-theme="light"] .changelog-page .changelog-heading{
+  border-bottom-color:rgba(64,120,49,.25);
+}
+html[data-theme="light"] .changelog-page .changelog-heading>div:first-child>p:last-child{
+  color:#4d624e!important;
+}
+html[data-theme="light"] .changelog-page .changelog-toolbar{
+  background:rgba(38,52,43,.97);
+}
+html[data-theme="light"] .changelog-page .changelog-status{
+  background:linear-gradient(90deg,rgba(70,119,52,.12),transparent 60%),#263235;
+}
+html[data-theme="light"] .changelog-page .changelog-card:not([open]){
+  background:#263235!important;
+}
+@media(max-width:1180px){
+ .changelog-page .changelog-toolbar{grid-template-columns:minmax(220px,1fr) minmax(220px,1fr)}
+ .changelog-page .collapse-actions{grid-column:1/-1;justify-content:flex-end}
+}
+@media(max-width:760px){
+ .changelog-page .changelog-main{padding-top:22px}
+ .changelog-page .changelog-heading{align-items:start;padding-bottom:18px}
+ .changelog-page .source-links{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .changelog-page .source-links .source-button{width:100%;justify-content:center;white-space:normal;text-align:center}
+ .changelog-page .archive-intro{min-height:0}
+ .changelog-page .changelog-toolbar{top:6px;grid-template-columns:1fr 1fr;gap:10px}
+ .changelog-page .changelog-toolbar .filter-stack{min-width:0}
+ .changelog-page .changelog-toolbar .filter-row button{font-size:10px;padding:0 8px}
+ .changelog-page .changelog-card>summary{min-height:0}
+ .changelog-page .changelog-summary-meta{align-items:center}
+}
+@media(prefers-reduced-motion:reduce){
+ .changelog-page .changelog-card,.changelog-page .archive-stat,
+ .changelog-page .source-links .source-button,.changelog-page .filter-row button{transition:none!important}
+}
