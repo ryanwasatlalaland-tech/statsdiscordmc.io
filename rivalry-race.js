@@ -41,16 +41,17 @@
   function syncMinecraftServerIcon() {
     const source = byId("serverIcon");
     const raceIcon = byId("rivalryMinecraftLogo");
-    const fallback = byId("rivalryCreeperFallback");
-    if (!source || !raceIcon || !fallback) return;
+    const runner = byId("rivalryCreeper");
+    if (!source || !raceIcon || !runner) return;
     const sourceUrl = source.getAttribute("src");
-    if (sourceUrl && source.style.display !== "none") {
-      raceIcon.src = sourceUrl;
+    const available = Boolean(sourceUrl && source.style.display !== "none" && source.complete && source.naturalWidth > 0);
+    if (available) {
+      if (raceIcon.getAttribute("src") !== sourceUrl) raceIcon.src = sourceUrl;
       raceIcon.hidden = false;
-      fallback.hidden = true;
+      runner.hidden = false;
     } else {
       raceIcon.hidden = true;
-      fallback.hidden = false;
+      runner.hidden = true;
     }
   }
 
