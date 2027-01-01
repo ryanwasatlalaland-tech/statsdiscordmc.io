@@ -600,7 +600,7 @@ function renderLifetimeGrowthChart(history){
         const previous=points.slice(0,index).reverse().find(p=>p.record);
         return previous?`Change since previous recorded day: ${signed(points[index].members-previous.members)}`:"First recorded day";
       }
-    }}},scales:{x:{type:"linear",grid:{display:false},ticks:{maxTicksLimit:9,callback:value=>new Date(value).toLocaleDateString(undefined,{month:"short",year:"2-digit",timeZone:"UTC"})},y:{beginAtZero:false,ticks:{callback:value=>Number(value).toLocaleString()},title:{display:true,text:"Total members"}}}}
+    }}},scales:{x:{type:"linear",grid:{display:false},ticks:{maxTicksLimit:9,callback:value=>new Date(value).toLocaleDateString(undefined,{month:"short",year:"2-digit",timeZone:"UTC"})}},y:{beginAtZero:false,ticks:{callback:value=>Number(value).toLocaleString()},title:{display:true,text:"Total members"}}}}
   });
 }
 
