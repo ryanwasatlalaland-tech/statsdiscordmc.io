@@ -19,7 +19,6 @@
   let records = readStore(RECORDS_KEY, {});
   let soundEnabled = false;
   let lastMilestone = 0;
-  let lastVictoryState = false;
 
   function readStore(key, fallback) {
     try { const value = JSON.parse(localStorage.getItem(key) || "null"); return value == null ? fallback : value; }
@@ -111,8 +110,14 @@
       addFeed("Achievement unlocked: first recorded lead over Marvel Rivals!", "achievement");
       saveStore(RECORDS_KEY,records);
     }
-    const leadSamples = samples.filter(x => x.ours > x.rivals);
-    if (leadSamples.length && Date.now() - leadSamples[0].at >= 7 * 86400000 && latest.ours > latest.rivals && !records.sevenDayLead) {
+    let leadStart = null;
+    if (latest.ours > latest.rivals) {
+      for (let i = samples.length - 1; i >= 0; i--) {
+        if (samples[i].ours <= samples[i].rivals) break;
+        leadStart = samples[i].at;
+      }
+    }
+    if (leadStart && Date.now() - leadStart >= 7 * 86400000 && !records.sevenDayLead) {
       records.sevenDayLead = Date.now();
       addFeed("Achievement unlocked: held the lead for seven days!", "achievement");
       saveStore(RECORDS_KEY,records);
@@ -203,9 +208,13 @@
     }
     const title=byId("racePageLiveTitle");
     if(title)title.textContent=ourMembers>rivalMembers?"MINECRAFT HAS TAKEN THE LEAD":ourMembers===rivalMembers?"THE RACE IS TIED":"MINECRAFT IS CHASING THE FINISH LINE";
-    const nowWinning=ourMembers>rivalMembers;
-    if(nowWinning && !lastVictoryState){celebrateVictory();addFeed("MINECRAFT HAS OVERTAKEN MARVEL RIVALS!", "event");}
-    lastVictoryState=nowWinning;
+    const currentLeader=ourMembers>rivalMembers?"Minecraft":ourMembers<rivalMembers?"Marvel Rivals":"Tie";
+    if(currentLeader==="Minecraft" && records.lastCelebratedLeader!=="Minecraft"){
+      celebrateVictory();
+      addFeed("MINECRAFT HAS OVERTAKEN MARVEL RIVALS!", "event");
+    }
+    records.lastCelebratedLeader=currentLeader;
+    saveStore(RECORDS_KEY,records);
   }
   function celebrateVictory() {
     const banner=byId("raceVictoryBanner");
