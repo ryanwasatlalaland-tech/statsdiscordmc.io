@@ -38,7 +38,24 @@
     return `Saved estimate · ${Math.floor(hours / 24)}d ago`;
   }
 
+  function syncMinecraftServerIcon() {
+    const source = byId("serverIcon");
+    const raceIcon = byId("rivalryMinecraftLogo");
+    const fallback = byId("rivalryCreeperFallback");
+    if (!source || !raceIcon || !fallback) return;
+    const sourceUrl = source.getAttribute("src");
+    if (sourceUrl && source.style.display !== "none") {
+      raceIcon.src = sourceUrl;
+      raceIcon.hidden = false;
+      fallback.hidden = true;
+    } else {
+      raceIcon.hidden = true;
+      fallback.hidden = false;
+    }
+  }
+
   function render() {
+    syncMinecraftServerIcon();
     const status = byId("rivalryRaceStatus");
     const ourCount = byId("rivalryOurCount");
     const theirCount = byId("rivalryTheirCount");
@@ -146,6 +163,13 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     readCachedMarvelCount();
+    const serverIcon = byId("serverIcon");
+    if (serverIcon) {
+      new MutationObserver(syncMinecraftServerIcon).observe(serverIcon, {attributes:true, attributeFilter:["src","style"]});
+      serverIcon.addEventListener("load", syncMinecraftServerIcon);
+      serverIcon.addEventListener("error", syncMinecraftServerIcon);
+    }
+    syncMinecraftServerIcon();
     render();
     refreshMarvelCount(true);
     window.setInterval(() => refreshMarvelCount(), REFRESH_MS);
