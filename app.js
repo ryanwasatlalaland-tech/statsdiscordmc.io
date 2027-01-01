@@ -670,6 +670,26 @@ function render(payload) {
   const missing = countMissingIntervals(allHistory);
   renderGrowthInsights(allHistory);
 
+  // Keep the headline milestone visible in the top status banner.
+  const milestoneTargets = [1000,2500,5000,10000,25000,50000,100000,250000,500000,750000,1000000,1500000,2000000,3000000,4000000,5000000,6000000];
+  const currentMembers = Number(latest.members);
+  const nextMilestone = milestoneTargets.find(target => target > currentMembers);
+  const previousMilestone = [...milestoneTargets].reverse().find(target => target <= currentMembers) || 0;
+  const milestoneText = byId("bannerMilestoneText");
+  const milestoneFill = byId("bannerMilestoneFill");
+  const milestoneProgress = byId("bannerMilestoneProgress");
+  if (milestoneText && milestoneFill && milestoneProgress) {
+    const reachedFinalMilestone = !nextMilestone;
+    const target = nextMilestone || 6000000;
+    const progress = reachedFinalMilestone ? 100 : Math.max(0, Math.min(100, (currentMembers - previousMilestone) / (target - previousMilestone) * 100));
+    milestoneText.textContent = reachedFinalMilestone
+      ? "6,000,000 members reached!"
+      : `${fmt(currentMembers)} / ${fmt(target)} · ${fmt(target - currentMembers)} to go`;
+    milestoneFill.style.width = `${progress}%`;
+    milestoneProgress.setAttribute("aria-valuenow", String(Math.round(progress)));
+    milestoneProgress.setAttribute("aria-valuetext", `${progress.toFixed(1)}% complete`);
+  }
+
   byId("totalMembers").textContent = fmt(latest.members);
   byId("heroMembers").textContent = fmt(latest.members);
   byId("heroOnline").textContent = fmt(latest.online);
