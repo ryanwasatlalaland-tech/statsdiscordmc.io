@@ -103,3 +103,24 @@ html[data-theme="light"] .analytics-page .insight-row>span,
 html[data-theme="light"] .analytics-page .hour-row{color:#e2ece3}
 @media(max-width:1050px){.analytics-page .insight-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-page .milestone-panel{grid-column:1/-1}}
 @media(max-width:650px){.analytics-page .insights-heading{align-items:flex-start;flex-direction:column}.analytics-page .insights-data-note{text-align:left}.analytics-page .insight-period-grid{grid-template-columns:1fr}.analytics-page .insight-period{min-height:100px}.analytics-page .insight-detail-grid{grid-template-columns:1fr}.analytics-page .milestone-panel{grid-column:auto}.analytics-page .comparison-panel{padding:14px!important}}
+
+/* Extended analytics panels */
+.analytics-page .plus-analytics{display:grid;gap:14px;margin:20px 0 24px}
+.analytics-page .plus-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.analytics-page .plus-controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;padding:14px;border:2px solid #172719;background:#202a2d}
+.analytics-page .plus-controls label{display:grid;gap:5px;color:#c9d9c9;font-size:11px;font-weight:800}
+.analytics-page .plus-controls input{min-height:38px;padding:6px 9px;border:1px solid #586b58;background:#111a17;color:#f2f7ed}
+.analytics-page .plus-controls button,.analytics-page .chart-export{min-height:38px;padding:0 12px;border:2px solid #172719;background:#477d36;color:#fff;font-weight:850;cursor:pointer}
+.analytics-page .plus-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.analytics-page .plus-kpi{min-width:0;padding:13px;border:2px solid #172719;background:#202a2d}
+.analytics-page .plus-kpi span,.analytics-page .plus-kpi strong,.analytics-page .plus-kpi small{display:block}
+.analytics-page .plus-kpi span{color:#b9cbbb;font-size:10px;font-weight:850;text-transform:uppercase}
+.analytics-page .plus-kpi strong{margin:7px 0;color:#f4f8ed;font-size:22px;font-weight:900}
+.analytics-page .plus-kpi small,.analytics-page .date-share-note{color:#b8c8ba;font-size:10px}
+.analytics-page .anomaly-list{display:grid;gap:8px}
+.analytics-page .anomaly-item{margin:0;padding:11px 12px;border-left:4px solid #d39a42;background:rgba(211,154,66,.10);color:#e9eee5;font-size:12px;line-height:1.55}
+.analytics-page .milestone-progress{height:10px;overflow:hidden;margin:9px 0 4px;background:#111a17;border:1px solid #5b7255}
+.analytics-page .milestone-progress span{display:block;height:100%;background:linear-gradient(90deg,#4d9b37,#b0df67)}
+.analytics-page .chart-export{float:right}
+html[data-theme="light"] .analytics-page .plus-controls{background:#263235}
+@media(max-width:800px){.analytics-page .plus-grid{grid-template-columns:1fr}.analytics-page .plus-kpis{grid-template-columns:1fr}.analytics-page .plus-controls{align-items:stretch;flex-direction:column}.analytics-page .plus-controls label,.analytics-page .plus-controls input{width:100%}}
