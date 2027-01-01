@@ -236,6 +236,59 @@
       setTimeout(()=>audio.close(),1100);
     }catch(error){console.warn("Victory sound unavailable.",error);}
   }
+
+  let weatherTimer = null;
+  let secretClickCount = 0;
+  let secretClickTimer = null;
+  let secretCooldown = false;
+
+  function setWeather() {
+    const layer=byId("raceWeatherLayer"),label=byId("raceWeatherLabel");
+    if(!layer||!label)return;
+    const roll=Math.random();
+    const weather=roll<.72?"clear":roll<.96?"rain":"storm";
+    document.body.classList.remove("race-weather-rain","race-weather-storm");
+    layer.replaceChildren();
+    if(weather!=="clear"){
+      document.body.classList.add(weather==="storm"?"race-weather-storm":"race-weather-rain");
+      const amount=weather==="storm"?48:34;
+      for(let i=0;i<amount;i++){
+        const drop=document.createElement("i");
+        drop.className="race-weather-drop";
+        drop.style.setProperty("--rain-x",(Math.random()*100).toFixed(2)+"vw");
+        drop.style.setProperty("--rain-delay",(-Math.random()*2.4).toFixed(2)+"s");
+        drop.style.setProperty("--rain-duration",(0.75+Math.random()*.8).toFixed(2)+"s");
+        drop.style.setProperty("--rain-size",(28+Math.random()*32).toFixed(0)+"px");
+        drop.style.setProperty("--rain-opacity",(0.25+Math.random()*.35).toFixed(2));
+        layer.append(drop);
+      }
+    }
+    label.textContent=weather==="clear"?"☀ CLEAR SKIES":weather==="rain"?"☂ LIGHT RAIN":"ϟ THUNDERSTORM";
+    label.title=weather==="clear"?"A peaceful day in the Cherry Grove":weather==="rain"?"A passing Overworld shower":"A rare Overworld thunderstorm";
+  }
+
+  function triggerSecretInteraction() {
+    if(secretCooldown)return;
+    const mascot=byId("rivalryCreeper"),toast=byId("raceSecretToast");
+    if(!mascot||!toast)return;
+    secretClickCount++;
+    mascot.classList.remove("secret-bounce");
+    if(secretClickTimer)clearTimeout(secretClickTimer);
+    secretClickTimer=setTimeout(()=>{secretClickCount=0;},2600);
+    if(secretClickCount<5)return;
+    secretClickCount=0;
+    secretCooldown=true;
+    clearTimeout(secretClickTimer);
+    mascot.classList.remove("secret-bounce");
+    void mascot.offsetWidth;
+    mascot.classList.add("secret-bounce");
+    document.body.classList.add("race-secret-found");
+    toast.hidden=false;
+    addFeed("Secret discovered: the Creeper approves of your dedication.", "achievement");
+    setTimeout(()=>{toast.hidden=true;document.body.classList.remove("race-secret-found");},3600);
+    setTimeout(()=>{secretCooldown=false;mascot.classList.remove("secret-bounce");},4200);
+  }
+
   function updateDayNight() {
     const hour=new Date().getHours();
     const cycle=hour>=6&&hour<18?"day":"night";
@@ -417,6 +470,9 @@
   }
   function init() {
     loadMarvelPageIcon();
+    setWeather();
+    weatherTimer=setInterval(setWeather,12*60*1000);
+    byId("rivalryCreeper")?.addEventListener("click",triggerSecretInteraction);
     byId("raceShareButton")?.addEventListener("click",copyRaceLink);
     byId("raceRefreshButton")?.addEventListener("click",()=>refreshRaceData(true));
     byId("raceShareCardButton")?.addEventListener("click",downloadShareCard);
