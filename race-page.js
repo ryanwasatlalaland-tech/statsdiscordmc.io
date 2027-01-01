@@ -246,10 +246,10 @@
     const layer=byId("raceWeatherLayer"),label=byId("raceWeatherLabel");
     if(!layer||!label)return;
     const roll=Math.random();
-    const weather=roll<.72?"clear":roll<.96?"rain":"storm";
-    document.body.classList.remove("race-weather-rain","race-weather-storm");
+    const weather=roll<.58?"clear":roll<.78?"rain":roll<.82?"storm":"snow";
+    document.body.classList.remove("race-weather-rain","race-weather-storm","race-weather-snow");
     layer.replaceChildren();
-    if(weather!=="clear"){
+    if(weather==="rain"||weather==="storm"){
       document.body.classList.add(weather==="storm"?"race-weather-storm":"race-weather-rain");
       const amount=weather==="storm"?48:34;
       for(let i=0;i<amount;i++){
@@ -262,9 +262,22 @@
         drop.style.setProperty("--rain-opacity",(0.25+Math.random()*.35).toFixed(2));
         layer.append(drop);
       }
+    }else if(weather==="snow"){
+      document.body.classList.add("race-weather-snow");
+      for(let i=0;i<42;i++){
+        const flake=document.createElement("i");
+        flake.className="race-weather-snowflake";
+        flake.style.setProperty("--snow-x",(Math.random()*100).toFixed(2)+"vw");
+        flake.style.setProperty("--snow-delay",(-Math.random()*12).toFixed(2)+"s");
+        flake.style.setProperty("--snow-duration",(8+Math.random()*9).toFixed(2)+"s");
+        flake.style.setProperty("--snow-size",(3+Math.random()*5).toFixed(1)+"px");
+        flake.style.setProperty("--snow-drift",(-35+Math.random()*70).toFixed(0)+"px");
+        flake.style.setProperty("--snow-opacity",(0.48+Math.random()*.45).toFixed(2));
+        layer.append(flake);
+      }
     }
-    label.textContent=weather==="clear"?"☀ CLEAR SKIES":weather==="rain"?"☂ LIGHT RAIN":"ϟ THUNDERSTORM";
-    label.title=weather==="clear"?"A peaceful day in the Cherry Grove":weather==="rain"?"A passing Overworld shower":"A rare Overworld thunderstorm";
+    label.textContent=weather==="clear"?"☀ CLEAR SKIES":weather==="rain"?"☂ LIGHT RAIN":weather==="storm"?"ϟ THUNDERSTORM":"❄ SNOWFALL";
+    label.title=weather==="clear"?"A peaceful day in the Cherry Grove":weather==="rain"?"A passing Overworld shower":weather==="storm"?"A rare Overworld thunderstorm":"A quiet snowfall across the Overworld";
   }
 
   function triggerSecretInteraction() {
