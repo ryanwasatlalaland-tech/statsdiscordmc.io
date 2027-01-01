@@ -950,13 +950,12 @@ async function load(showSpinner = false) {
     }
 
     const apiBase = String(window.DISCORD_STATS_API || "").trim().replace(/\/+$/, "");
-    if (!apiBase || !/^https:\/\//i.test(apiBase) || apiBase.includes("YOUR-WORKER")) {
-      throw new Error("The API URL is missing or invalid. Check config.js and set window.DISCORD_STATS_API to your Cloudflare Worker HTTPS URL.");
-    }
+    const apiBaseValid = Boolean(apiBase && /^https:\/\//i.test(apiBase) && !apiBase.includes("YOUR-WORKER"));
+    const apiConfigError = new Error("The API URL is missing or invalid. Check config.js and set window.DISCORD_STATS_API to your Cloudflare Worker HTTPS URL.");
 
-    // A manual refresh asks the Worker to collect a fresh snapshot first.
-    // Scheduled/background loads read /stats without triggering a collection.
-    if (showSpinner) {
+    // Always load the committed snapshot, even when config.js is missing or
+    // the Worker cannot be reached. A failed API must never block saved data.
+    if (showSpinner && apiBaseValid) {
       try {
         if (apiStatus) apiStatus.textContent = "Refreshing…";
         if (byId("refreshButton")) byId("refreshButton").textContent = "Refreshing API…";
@@ -965,13 +964,15 @@ async function load(showSpinner = false) {
         refreshError = error;
         console.warn("Worker /refresh request failed; trying /stats anyway.", error);
       }
+    } else if (showSpinner && !apiBaseValid) {
+      refreshError = apiConfigError;
     }
 
     if (showSpinner && byId("refreshButton")) byId("refreshButton").textContent = "Loading stats…";
-    if (apiStatus) apiStatus.textContent = "Loading live data…";
+    if (apiStatus) apiStatus.textContent = apiBaseValid ? "Loading live data…" : "Loading saved history…";
 
     const [apiResult, localResult] = await Promise.allSettled([
-      fetchApiJson(`${apiBase}/stats?cache=${Date.now()}`),
+      apiBaseValid ? fetchApiJson(`${apiBase}/stats?cache=${Date.now()}`) : Promise.reject(apiConfigError),
       loadLocalHistory()
     ]);
 
@@ -1000,10 +1001,6 @@ async function load(showSpinner = false) {
     // renderer has accepted it, then let optional panels consume the same data.
     render(payload);
     window.__discordStatsPayload = payload;
-    // Call the extension directly when it is already loaded; retain the event
-    // and cached payload for compatibility and for scripts that load later.
-    if (typeof window.updateSiteExtras === "function") window.updateSiteExtras(payload);
-    window.dispatchEvent(new CustomEvent("discord-stats-updated", {detail: payload}));
 
     const warnings = [];
     if (apiError) {
@@ -1015,6 +1012,11 @@ async function load(showSpinner = false) {
     if (refreshError) {
       warnings.push(`The Worker /refresh endpoint could not be reached: ${refreshError.message || refreshError}`);
     }
+
+    // Publish only after the live/backup status is known so the insights
+    // panel can accurately label the source currently being displayed.
+    if (typeof window.updateSiteExtras === "function") window.updateSiteExtras(payload);
+    window.dispatchEvent(new CustomEvent("discord-stats-updated", {detail: payload}));
 
     if (warnings.length && errorBox) {
       errorBox.textContent = warnings.join(" ");
