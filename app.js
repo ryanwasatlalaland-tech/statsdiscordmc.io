@@ -995,6 +995,9 @@ async function load(showSpinner = false) {
     // renderer has accepted it, then let optional panels consume the same data.
     render(payload);
     window.__discordStatsPayload = payload;
+    // Call the extension directly when it is already loaded; retain the event
+    // and cached payload for compatibility and for scripts that load later.
+    if (typeof window.updateSiteExtras === "function") window.updateSiteExtras(payload);
     window.dispatchEvent(new CustomEvent("discord-stats-updated", {detail: payload}));
 
     const warnings = [];
@@ -1023,6 +1026,7 @@ async function load(showSpinner = false) {
       errorBox.classList.remove("hidden");
     }
     console.error("Statistics API load failed:", error);
+    window.dispatchEvent(new CustomEvent("discord-stats-load-failed", {detail:{message:error.message||String(error)}}));
   } finally {
     if (byId("refreshButton")) byId("refreshButton").textContent = "Refresh data";
   }
