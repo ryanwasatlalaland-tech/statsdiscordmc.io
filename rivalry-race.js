@@ -63,7 +63,7 @@
     const difference = Math.abs(ourMembers - marvelMembers);
 
     if (ourMembers > marvelMembers) {
-      status.textContent = `WE OVERTook THEM! ${number(difference)} members ahead 🎉`;
+      status.textContent = `WE'VE OVERTAKEN THEM! ${number(difference)} members ahead 🎉`;
       status.classList.add("is-winning");
       byId("rivalryRace")?.classList.add("is-winning");
     } else if (ourMembers === marvelMembers) {
