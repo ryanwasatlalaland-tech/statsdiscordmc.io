@@ -27,7 +27,7 @@ assert.equal((extras.match(/function makeShareCard\(\)/g) || []).length, 1, "Sha
 assert.match(extras, /member_count/);
 assert.match(extras, /online_count/);
 assert.match(extras, /window\.updateSiteExtras = payload/);
-assert.match(extras, /payload\.data\?\.history/);
+assert.match(extras, /source\.data\?\.history/);
 assert.match(extras, /discord-stats-load-failed/);
 assert.match(extras, /The dashboard responded, but no usable member-history rows/);
 assert.match(app, /window\.__discordStatsPayload = payload/);
