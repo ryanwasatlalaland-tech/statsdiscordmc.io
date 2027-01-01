@@ -955,7 +955,7 @@ async function load(showSpinner = false) {
       errorBox.classList.add("hidden");
     }
 
-    const apiBase = String(window.DISCORD_STATS_API || "").trim().replace(/\\/+$/, "");
+    const apiBase = String(window.DISCORD_STATS_API || "").trim().replace(/\/+$/, "");
     const apiBaseValid = Boolean(apiBase && /^https:\\/\\//i.test(apiBase) && !apiBase.includes("YOUR-WORKER"));
     const apiConfigError = new Error("The API URL is missing or invalid. Check config.js and set window.DISCORD_STATS_API to your Cloudflare Worker HTTPS URL.");
 
