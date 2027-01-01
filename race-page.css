@@ -626,3 +626,31 @@ body.race-page[data-phase="night"] .race-firefly-layer{opacity:.82}
  .race-ambient-light,.race-firefly-layer{transition:none}
  .race-firefly-layer i{animation:none;opacity:.28}
 }
+
+
+/* Pixel-sized snow: crisp block flakes drifting through the Overworld. */
+.race-weather-snow .race-weather-layer{opacity:1}
+.race-weather-snowflake{
+ position:absolute;top:-8vh;left:var(--snow-x);width:var(--snow-size);height:var(--snow-size);
+ opacity:var(--snow-opacity,.75);background:#f3fbff;
+ image-rendering:pixelated;
+ box-shadow:0 0 0 1px rgba(222,242,255,.28),0 0 8px rgba(197,228,255,.62);
+ animation:race-snow-fall var(--snow-duration,12s) linear var(--snow-delay,0s) infinite;
+}
+.race-weather-snowflake:before,.race-weather-snowflake:after{
+ content:"";position:absolute;background:rgba(232,246,255,.9);image-rendering:pixelated;
+}
+.race-weather-snowflake:before{width:calc(var(--snow-size)*1.8);height:calc(var(--snow-size)*.55);left:calc(var(--snow-size)*-.4);top:calc(var(--snow-size)*.22)}
+.race-weather-snowflake:after{width:calc(var(--snow-size)*.55);height:calc(var(--snow-size)*1.8);left:calc(var(--snow-size)*.22);top:calc(var(--snow-size)*-.4)}
+@keyframes race-snow-fall{
+ 0%{transform:translate3d(0,-4vh,0) rotate(0deg)}
+ 50%{transform:translate3d(var(--snow-drift,24px),52vh,0) rotate(90deg)}
+ 100%{transform:translate3d(calc(var(--snow-drift,24px)*-.55),112vh,0) rotate(180deg)}
+}
+body.race-weather-snow .race-weather-label{
+ color:#f0f8ff;border-color:rgba(190,222,255,.62);
+ background:rgba(25,48,68,.78);box-shadow:0 0 12px rgba(166,211,255,.14);
+}
+@media(prefers-reduced-motion:reduce){
+ .race-weather-snowflake{animation:none!important;display:none}
+}
