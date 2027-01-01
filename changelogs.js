@@ -5,7 +5,9 @@ const state = {
   query:"",
   edition:"all",
   track:"all",
-  hotfixOnly:false
+  hotfixOnly:false,
+  savedOnly:false,
+  saved:new Set((()=>{try{return JSON.parse(localStorage.getItem("minecraft-changelog-saved")||"[]")}catch{return []}})())
 };
 
 const byId = id => document.getElementById(id);
@@ -21,6 +23,17 @@ function setTheme(theme){
   button?.setAttribute("aria-pressed",String(theme === "dark"));
   const label = button?.querySelector("span");
   if(label) label.textContent = theme === "dark" ? "Dark mode" : "Light mode";
+}
+
+function safeArticleUrl(value){
+  try{const url=new URL(String(value||""),"https://feedback.minecraft.net");return url.protocol==="https:"?url.href:""}catch{return ""}
+}
+function sanitiseArticleHtml(html){
+  const doc=new DOMParser().parseFromString(String(html||""),"text/html");
+  const allowed=new Set(["P","DIV","SPAN","BR","HR","H1","H2","H3","H4","H5","UL","OL","LI","STRONG","B","EM","I","U","S","A","IMG","FIGURE","FIGCAPTION","BLOCKQUOTE","PRE","CODE","TABLE","THEAD","TBODY","TR","TH","TD"]);
+  const blocked=new Set(["SCRIPT","STYLE","IFRAME","OBJECT","EMBED","FORM","INPUT","BUTTON","SVG","MATH","VIDEO","AUDIO","SOURCE","LINK","META","BASE"]);
+  function clean(node){for(const child of [...node.childNodes]){if(child.nodeType!==1)continue;if(blocked.has(child.tagName)){child.remove();continue}if(!allowed.has(child.tagName)){clean(child);child.replaceWith(...child.childNodes);continue}const tag=child.tagName,href=child.getAttribute("href"),src=child.getAttribute("src"),alt=child.getAttribute("alt"),cls=child.getAttribute("class")||"";for(const attr of [...child.attributes])child.removeAttribute(attr.name);if(tag==="A"){const safe=safeArticleUrl(href);if(safe){child.setAttribute("href",safe);child.setAttribute("target","_blank");child.setAttribute("rel","noopener noreferrer")}}if(tag==="IMG"){const safe=safeArticleUrl(src);if(!safe){child.remove();continue}child.setAttribute("src",safe);child.setAttribute("loading","lazy");child.setAttribute("decoding","async");if(alt)child.setAttribute("alt",alt)}if(tag==="CODE"){const match=cls.match(/language-[a-z0-9_-]+/i);if(match)child.setAttribute("class",match[0])}clean(child)}}
+  clean(doc.body);return doc.body.innerHTML;
 }
 
 function articleDate(article){
@@ -40,6 +53,7 @@ function filteredArticles(){
     if(state.edition !== "all" && article.edition !== state.edition) return false;
     if(state.track !== "all" && article.track !== state.track) return false;
     if(state.hotfixOnly && !article.hotfix) return false;
+    if(state.savedOnly && !state.saved.has(String(article.id))) return false;
     if(!state.query) return true;
     const haystack = normaliseSearch(`${article.title} ${article.summary} ${article.body}`);
     return haystack.includes(state.query);
@@ -72,10 +86,13 @@ function makeArticle(article,index){
   details.dataset.edition = article.edition;
   details.dataset.track = article.track || "release";
   details.dataset.hotfix = String(Boolean(article.hotfix));
-  details.id = `changelog-${article.id}`;
+  const safeId=String(article.id??index).replace(/[^a-zA-Z0-9_-]/g,"-");
+  details.id = `changelog-${safeId}`;
 
   const badge = article.edition === "java" ? "Java" :
     article.edition === "bedrock" ? "Bedrock" : "Minecraft";
+  const addedAt=new Date(article.createdAt||article.updatedAt||0).getTime();
+  const recentlyAdded=Number.isFinite(addedAt)&&Date.now()-addedAt<14*86400000;
   const trackBadge = article.track === "beta_preview"
     ? '<span class="track-badge beta-preview">Beta / Preview</span>'
     : article.track === "snapshot"
@@ -89,6 +106,8 @@ function makeArticle(article,index){
           <span class="edition-badge ${escapeHtml(article.edition)}">${badge}</span>
           ${trackBadge}
           ${article.hotfix ? '<span class="hotfix-badge">Hotfix</span>' : ""}
+          ${recentlyAdded ? '<span class="recent-badge">Recently added</span>' : ""}
+          <button class="save-article" type="button" data-save-id="${escapeHtml(article.id)}" aria-pressed="${state.saved.has(String(article.id))}">${state.saved.has(String(article.id))?"★ Saved":"☆ Save"}</button>
         </div>
         <h2>${escapeHtml(article.title)}</h2>
         <p>${escapeHtml(article.summary || "Open to read the full release notes.")}</p>
@@ -99,10 +118,10 @@ function makeArticle(article,index){
       </div>
     </summary>
     <div class="changelog-body-wrap">
-      <div class="changelog-body">${article.body || "<p>No article content was returned.</p>"}</div>
+      <div class="changelog-body">${sanitiseArticleHtml(article.body || "<p>No article content was returned.</p>")}</div>
       <div class="article-footer">
         <span>Automatically collected from Minecraft Feedback</span>
-        <a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer">Open original article ↗</a>
+        ${safeArticleUrl(article.url) ? `<a href="${escapeHtml(safeArticleUrl(article.url))}" target="_blank" rel="noopener noreferrer">Open original article ↗</a>` : ""}
       </div>
     </div>`;
 
@@ -146,10 +165,16 @@ function renderArchiveOverview(data = {}) {
 function render(){
   const list = byId("changelogList");
   const empty = byId("emptyState");
-  const articles = filteredArticles();
+  const articles = filteredArticles().sort((a,b)=>new Date(b.createdAt||b.updatedAt||0)-new Date(a.createdAt||a.updatedAt||0));
   list.replaceChildren(...articles.map(makeArticle));
   empty.classList.toggle("hidden",articles.length > 0);
   byId("pageStatus").textContent = `${articles.length} changelog${articles.length === 1 ? "" : "s"} shown`;
+}
+
+function addSavedFilter(){
+  const actions=document.querySelector(".collapse-actions");if(!actions||byId("savedOnly"))return;
+  const button=document.createElement("button");button.id="savedOnly";button.type="button";button.className="saved-filter";button.textContent="☆ Saved only";
+  button.addEventListener("click",()=>{state.savedOnly=!state.savedOnly;button.classList.toggle("active",state.savedOnly);button.textContent=state.savedOnly?"★ Saved only":"☆ Saved only";render()});actions.prepend(button);
 }
 
 async function load(){
@@ -172,6 +197,7 @@ async function load(){
     byId("changelogMeta").textContent =
       `Checked ${data.checkedAt ? new Date(data.checkedAt).toLocaleString("en-GB") : "recently"}${countText ? ` · ${countText}` : ""}`;
     renderArchiveOverview(data);
+    addSavedFilter();
     render();
   }catch(error){
     errorBox.textContent = error.message || "Unable to load changelogs.";
@@ -188,9 +214,10 @@ byId("latestEntryLink").addEventListener("click",event=>{
   )[0];
   if(!latest){ event.preventDefault(); return; }
   // Clear active filters so the latest article is always present in the list.
-  state.query = ""; state.edition = "all"; state.track = "all"; state.hotfixOnly = false;
+  state.query = ""; state.edition = "all"; state.track = "all"; state.hotfixOnly = false; state.savedOnly=false;
   byId("changelogSearch").value = "";
   byId("hotfixOnly").checked = false;
+  byId("savedOnly")?.classList.remove("active");
   byId("editionFilters").querySelectorAll("button").forEach(button=>button.classList.toggle("active",button.dataset.edition === "all"));
   byId("trackFilters").querySelectorAll("button").forEach(button=>button.classList.toggle("active",button.dataset.track === "all"));
   render();
@@ -201,6 +228,14 @@ byId("latestEntryLink").addEventListener("click",event=>{
     history.replaceState(null,"",`#${card.id}`);
     card.scrollIntoView({behavior:"smooth",block:"start"});
   }
+});
+
+byId("changelogList").addEventListener("click",event=>{
+  const button=event.target.closest("[data-save-id]");if(!button)return;
+  event.preventDefault();event.stopPropagation();const id=String(button.dataset.saveId);
+  if(state.saved.has(id))state.saved.delete(id);else state.saved.add(id);
+  try{localStorage.setItem("minecraft-changelog-saved",JSON.stringify([...state.saved]));}catch{}
+  render();
 });
 
 byId("changelogSearch").addEventListener("input",event=>{
