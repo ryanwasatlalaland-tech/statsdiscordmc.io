@@ -863,40 +863,42 @@ function normaliseHistoryPoint(point) {
   };
 }
 
+function extractHistory(source) {
+  if (Array.isArray(source)) return source;
+  if (!source || typeof source !== "object") return [];
+  const candidates = [
+    source.history, source.data?.history, source.result?.history,
+    source.stats?.history, source.data, source.result
+  ];
+  return candidates.find(Array.isArray) || [];
+}
+
 function mergeHistory(...sources) {
   const byTimestamp = new Map();
-
   for (const source of sources) {
-    const history = Array.isArray(source)
-      ? source
-      : Array.isArray(source?.history)
-        ? source.history
-        : [];
-
-    for (const rawPoint of history) {
+    for (const rawPoint of extractHistory(source)) {
       const point = normaliseHistoryPoint(rawPoint);
       if (!point) continue;
-      byTimestamp.set(point.time, point);
+      const previous = byTimestamp.get(point.time);
+      // Keep the most complete version of a timestamp, regardless of source order.
+      if (!previous || (point.online > 0 && previous.online === 0)) byTimestamp.set(point.time, point);
     }
   }
-
-  return [...byTimestamp.values()].sort(
-    (a, b) => new Date(a.time) - new Date(b.time)
-  );
+  return [...byTimestamp.values()].sort((a,b)=>new Date(a.time)-new Date(b.time));
 }
 
 async function loadLocalHistory() {
-  // The scheduled collector writes to data/data.json. Keep the root-level
-  // data.json as a legacy fallback for older deployments.
-  for (const file of ["data/data.json", "data.json"]) {
+  // The committed collector snapshot is a first-class data source, not merely
+  // an emergency fallback. It is merged with API data on every request.
+  for (const file of ["./data/data.json", "./data.json"]) {
     try {
-      const response = await fetch(`${file}?cache=${Date.now()}`, {cache:"no-store"});
+      const response = await fetch(`${file}?v=${Date.now()}`, {cache:"no-store"});
       if (!response.ok) continue;
       const data = await response.json();
-      if (Array.isArray(data)) return {history:data};
-      if (Array.isArray(data?.history) && data.history.length) return data;
+      const history = extractHistory(data);
+      if (history.length) return {...(Array.isArray(data)?{}:data), history};
     } catch (error) {
-      console.warn(`Could not load local history from ${file}:`, error);
+      console.warn(`Could not load committed history from ${file}:`, error);
     }
   }
   return null;
@@ -977,17 +979,20 @@ async function load(showSpinner = false) {
     let payload = apiResult.status === "fulfilled" ? apiResult.value : null;
     const apiError = apiResult.status === "rejected" ? apiResult.reason : null;
 
-    // Accept both {history:[...]} and a bare history array from the Worker.
-    if (Array.isArray(payload)) payload = {history: payload};
+    // Merge the committed GitHub Pages snapshot with every API response.
+    // This preserves all existing readings when the Worker is stale, partial,
+    // empty, wrapped in another object, or temporarily unavailable.
+    const apiHistory = extractHistory(payload);
+    const localHistory = extractHistory(localData);
+    const combinedHistory = mergeHistory(localHistory, apiHistory);
     if (payload && typeof payload === "object" && !Array.isArray(payload)) {
-      payload.history = mergeHistory(localData?.history || [], payload.history);
+      payload = {...payload, history:combinedHistory};
+    } else {
+      payload = {history:combinedHistory};
     }
-
-    // Keep the dashboard usable if the live Worker is unavailable.
-    if (!payload?.history?.length && localData?.history?.length) {
-      payload = {...(payload || {}), ...localData, history: mergeHistory(localData.history)};
-    }
-    if (!payload?.history?.length) {
+    if (localData?.server && !payload.server) payload.server = localData.server;
+    if (localData?.updatedAt && !payload.updatedAt) payload.updatedAt = localData.updatedAt;
+    if (!payload.history.length) {
       throw apiError || new Error("The API responded, but no usable history was returned and no local backup is available.");
     }
 
