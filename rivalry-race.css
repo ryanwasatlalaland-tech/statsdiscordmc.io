@@ -169,3 +169,51 @@ html[data-theme="light"] .rivalry-race{background:linear-gradient(145deg,rgba(82
   .unified-sidebar .rivalry-race{margin-top:auto;flex-shrink:0}
   .unified-sidebar .sidebar-bottom{margin-top:0}
 }
+
+
+/* Make the two compact member totals easy to scan at sidebar width. */
+.unified-sidebar .rivalry-counts{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:7px;
+  margin-top:9px;
+}
+.unified-sidebar .rivalry-counts>div{
+  min-width:0;
+  min-height:67px;
+  padding:8px 7px 7px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:linear-gradient(180deg,#304a32,#223728);
+  border:2px solid #9b8758;
+  box-shadow:0 3px 0 #17271b,inset 0 0 0 1px rgba(255,245,212,.08);
+}
+.unified-sidebar .rivalry-counts span{
+  color:#f1e5b9;
+  font-family:"Silkscreen",monospace;
+  font-size:10px;
+  font-weight:700;
+  line-height:1.2;
+  letter-spacing:0;
+  white-space:normal;
+  overflow-wrap:normal;
+  text-overflow:clip;
+}
+.unified-sidebar .rivalry-counts strong{
+  display:block;
+  margin-top:7px;
+  color:#fff;
+  font-family:"DM Sans",sans-serif;
+  font-size:clamp(18px,1.35vw,22px);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  text-shadow:2px 2px #172719;
+}
+@media(max-width:1100px) and (min-width:921px){
+  .unified-sidebar .rivalry-counts>div{min-height:64px;padding:7px 5px}
+  .unified-sidebar .rivalry-counts span{font-size:9px}
+  .unified-sidebar .rivalry-counts strong{font-size:17px}
+}
