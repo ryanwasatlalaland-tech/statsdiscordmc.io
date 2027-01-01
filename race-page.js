@@ -95,6 +95,74 @@
     records.lastLeader = latest.ours > latest.rivals ? "Minecraft" : latest.ours < latest.rivals ? "Marvel Rivals" : "Tie";
     saveStore(RECORDS_KEY,records);
   }
+
+  function updateMoonPhase() {
+    const moon=byId("raceMoon");
+    if(!moon)return;
+    const synodicMonth=29.530588853;
+    const knownNewMoon=Date.UTC(2000,0,6,18,14);
+    const age=((Date.now()-knownNewMoon)/86400000%synodicMonth+synodicMonth)%synodicMonth;
+    const phase=age/synodicMonth;
+    const names=["new moon","waxing crescent","first quarter","waxing gibbous","full moon","waning gibbous","last quarter","waning crescent"];
+    const index=Math.floor((phase*8+.5)%8);
+    const name=names[index];
+    const clips=[
+      "inset(0 0 0 0)","inset(0 16% 0 0)","inset(0 50% 0 0)","inset(0 82% 0 0)",
+      "inset(0 100% 0 0)","inset(0 0 0 82%)","inset(0 0 0 50%)","inset(0 0 0 16%)"
+    ];
+    moon.style.setProperty("--moon-shadow-clip",clips[index]);
+    moon.dataset.phase=name.replaceAll(" ","-");
+    moon.title="Overworld moon · "+name;
+    document.body.dataset.moonPhase=moon.dataset.phase;
+  }
+
+  function updateSnowCover() {
+    if(currentWeather==="snow")snowDepth=Math.min(58,snowDepth+1.15);
+    else snowDepth=Math.max(0,snowDepth-(currentWeather==="storm"?1.1:.42));
+    document.body.style.setProperty("--snow-depth",snowDepth.toFixed(1)+"px");
+    document.body.classList.toggle("race-snow-grounded",snowDepth>1);
+  }
+
+  const mobNames=["fox","bee","bat","enderman"];
+  function showAmbientMob() {
+    const layer=byId("raceMobLayer");
+    if(!layer)return;
+    if(Math.random()<.42) {
+      const night=document.body.dataset.cycle==="night";
+      const choices=night?["bat","enderman","fox"]:["fox","bee"];
+      const kind=choices[Math.floor(Math.random()*choices.length)];
+      const mob=document.createElement("span");
+      mob.className="race-ambient-mob mob-"+kind;
+      mob.setAttribute("aria-hidden","true");
+      mob.title="A wild "+kind+" appeared!";
+      mob.style.setProperty("--mob-side",Math.random()<.5?"-8%":"108%");
+      mob.style.setProperty("--mob-direction",mob.style.getPropertyValue("--mob-side")==="-8%"?"1":"-1");
+      mob.style.setProperty("--mob-y",(Math.random()*24+8).toFixed(1)+"vh");
+      mob.textContent=kind==="fox"?"🦊":kind==="bee"?"🐝":kind==="bat"?"🦇":"";
+      if(kind==="enderman"){
+        const eyes=document.createElement("i");eyes.setAttribute("aria-hidden","true");mob.append(eyes);
+      }
+      layer.append(mob);
+      setTimeout(()=>mob.remove(),10500);
+    }
+    mobTimer=setTimeout(showAmbientMob,70000+Math.random()*80000);
+  }
+
+  function scheduleShootingStar() {
+    const layer=byId("raceShootingStarLayer");
+    if(!layer)return;
+    if(document.body.dataset.cycle==="night"&&Math.random()<.48) {
+      const star=document.createElement("i");
+      star.className="race-shooting-star";
+      star.style.setProperty("--star-top",(8+Math.random()*68).toFixed(1)+"%");
+      star.style.setProperty("--star-left",(48+Math.random()*44).toFixed(1)+"%");
+      star.style.setProperty("--star-duration",(1.1+Math.random()*.65).toFixed(2)+"s");
+      layer.append(star);
+      setTimeout(()=>star.remove(),2200);
+    }
+    shootingStarTimer=setTimeout(scheduleShootingStar,14000+Math.random()*22000);
+  }
+
   function updateAchievements() {
     const latest = samples[samples.length - 1];
     if (!latest) return;
@@ -238,6 +306,10 @@
   }
 
   let weatherTimer = null;
+  let currentWeather = "clear";
+  let snowDepth = 0;
+  let mobTimer = null;
+  let shootingStarTimer = null;
   let secretClickCount = 0;
   let secretClickTimer = null;
   let secretCooldown = false;
@@ -247,6 +319,8 @@
     if(!layer||!label)return;
     const roll=Math.random();
     const weather=roll<.58?"clear":roll<.78?"rain":roll<.82?"storm":"snow";
+    currentWeather=weather;
+    updateSnowCover();
     document.body.classList.remove("race-weather-rain","race-weather-storm","race-weather-snow");
     layer.replaceChildren();
     if(weather==="rain"||weather==="storm"){
@@ -500,10 +574,14 @@
       const count=Number(event.detail&&event.detail.members);
       if(Number.isFinite(count)&&count>0){rivalMembers=count;rivalUpdatedAt=Number(event.detail.updatedAt)||Date.now();addSample();updateProgress();updateAchievements();renderForecast();}
     });
-    renderRecords();renderFeed();drawChart();renderForecast();updateDayNight();updateAchievements();
+    renderRecords();renderFeed();drawChart();renderForecast();updateDayNight();updateMoonPhase();updateAchievements();
     refreshRaceData(true);
     setInterval(()=>refreshRaceData(false),REFRESH_INTERVAL);
     setInterval(updateDayNight,60000);
+    setInterval(updateMoonPhase,60*60*1000);
+    setInterval(updateSnowCover,60000);
+    mobTimer=setTimeout(showAmbientMob,35000);
+    shootingStarTimer=setTimeout(scheduleShootingStar,9000);
     window.addEventListener("resize",drawChart);
   }
   window.refreshRaceData=refreshRaceData;
