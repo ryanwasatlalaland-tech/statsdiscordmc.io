@@ -71,7 +71,10 @@
     }
 
     const ratio = ourMembers / marvelMembers;
-    const progress = clamp(ratio * 87, 0, 87);
+    const progress = clamp(ratio * 82, 0, 82);
+    const race = byId("rivalryRace");
+    race?.classList.toggle("is-close", ratio >= 0.9 && ratio <= 1.1);
+    race?.classList.toggle("is-winning", ourMembers > marvelMembers);
     fill.style.width = `${progress}%`;
     creeper.style.left = `${progress}%`;
     const difference = Math.abs(ourMembers - marvelMembers);
