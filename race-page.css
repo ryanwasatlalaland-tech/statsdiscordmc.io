@@ -483,3 +483,56 @@ body.race-page[data-cycle="night"] .race-sky-decor{
 @media(prefers-reduced-motion:reduce){
  .race-sky-decor{animation:none;background-position:center center,center center}
 }
+
+
+/* Keep the voxel clouds in the upper sky only, not over the race content. */
+.race-sky-decor .race-cloud-layer{
+ inset:0 0 auto;
+ height:clamp(170px,27vh,290px);
+ overflow:hidden;
+ opacity:.9;
+}
+.race-sky-decor .race-cloud-one{top:5%}
+.race-sky-decor .race-cloud-two{top:25%}
+.race-sky-decor .race-cloud-three{top:43%}
+.race-sky-decor .race-cloud-four{top:61%}
+@media(max-width:560px){
+ .race-sky-decor .race-cloud-layer{height:clamp(145px,24vh,220px)}
+ .race-sky-decor .race-cloud{opacity:.48}
+}
+
+/* A cleaner pixel-art crescent with a cool glow and subtle crater details. */
+.race-moon{
+ width:66px;
+ height:66px;
+ background:linear-gradient(135deg,#ffffff 0%,#eaf2ff 42%,#c5d8f5 100%);
+ clip-path:polygon(38% 0,75% 0,75% 12%,88% 12%,88% 25%,100% 25%,100% 75%,88% 75%,88% 88%,75% 88%,75% 100%,38% 100%,38% 88%,50% 88%,50% 75%,62% 75%,62% 62%,75% 62%,75% 38%,62% 38%,62% 25%,50% 25%,50% 12%,38% 12%);
+ filter:drop-shadow(0 0 9px rgba(210,228,255,.9)) drop-shadow(0 0 24px rgba(143,181,255,.55));
+}
+.race-moon:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ top:auto;right:auto;
+ width:9px;height:9px;
+ background:#b7c9e7;
+ transform:none;
+ clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+ box-shadow:17px 16px 0 -2px #c6d5ed,31px 35px 0 -3px #afc3e4;
+ opacity:.8;
+}
+.race-moon i{
+ position:absolute;
+ z-index:1;
+ left:16px;top:16px;
+ width:5px;height:5px;
+ background:#b6c9e8;
+ box-shadow:12px 18px 0 -1px #c1d1eb,22px 31px 0 -2px #aebfe0;
+ opacity:.85;
+}
+@media(max-width:650px){
+ .race-sun,.race-moon{top:90px}
+ .race-moon{width:48px;height:48px}
+ .race-moon:after{width:7px;height:7px;box-shadow:12px 12px 0 -2px #c6d5ed,23px 25px 0 -3px #afc3e4}
+ .race-moon i{left:12px;top:12px;box-shadow:9px 13px 0 -1px #c1d1eb,17px 24px 0 -2px #aebfe0}
+}
