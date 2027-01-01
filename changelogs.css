@@ -266,3 +266,38 @@ html[data-theme="dark"] .changelog-body pre code{
     flex:1 1 calc(50% - 7px);
   }
 }
+
+
+/* Archive overview — Minecraft field guide / crafted inventory panels */
+.changelog-page .changelog-overview{display:grid;gap:13px;margin:0 0 20px}
+.changelog-page .archive-intro{
+ display:flex;align-items:center;gap:15px;padding:17px 19px;
+ border:2px solid #17201e;border-left:7px solid #69a943;border-radius:3px;
+ background:linear-gradient(110deg,rgba(91,145,57,.20),transparent 65%),#202a2d;
+ box-shadow:4px 5px 0 rgba(0,0,0,.25)
+}
+.archive-icon{display:grid;place-items:center;flex:0 0 48px;height:48px;background:#76583a;border:3px solid #392a1c;box-shadow:inset 0 0 0 2px #b58a52;font-size:23px}
+.archive-intro strong{display:block;color:#f4f7ef;font:800 16px Manrope,system-ui}
+.archive-intro p{margin:5px 0 0;color:#c7d4cb;font-size:13px;line-height:1.6}
+.archive-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.archive-stat{min-width:0;display:grid;gap:8px;padding:16px;border:2px solid #17201e;border-radius:3px;background:linear-gradient(145deg,rgba(255,255,255,.035),transparent 60%),#263235;box-shadow:3px 4px 0 rgba(0,0,0,.25)}
+.archive-stat>span{color:#c7d4cb;font-size:11px;font-weight:900;letter-spacing:.045em;text-transform:uppercase}
+.archive-stat strong{overflow:hidden;color:#f5f8ef;font:800 clamp(22px,2.3vw,30px) Manrope,system-ui;text-overflow:ellipsis;white-space:nowrap}
+.archive-stat small{color:#aebeb2;font-size:11px;line-height:1.4}
+.archive-stat.latest-stat strong{font-size:clamp(15px,1.6vw,20px)}
+.archive-guide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:2px solid #17201e;background:#17201e;box-shadow:3px 4px 0 rgba(0,0,0,.2)}
+.archive-guide>div{display:grid;gap:5px;padding:12px;background:#303b3e}
+.archive-guide b{color:#f3f7ef;font-size:11px}
+.archive-guide span{color:#c1cec5;font-size:11px;line-height:1.45}
+html[data-theme="light"] .changelog-page .archive-intro{background:#e5efdc;border-color:#a9b99f}
+html[data-theme="light"] .archive-intro strong{color:#203020}
+html[data-theme="light"] .archive-intro p{color:#435743}
+html[data-theme="light"] .archive-stat{background:#f4ecd8;border-color:#a18a60}
+html[data-theme="light"] .archive-stat>span{color:#53624b}
+html[data-theme="light"] .archive-stat strong{color:#263525}
+html[data-theme="light"] .archive-stat small{color:#5b6a58}
+html[data-theme="light"] .archive-guide>div{background:#f4ecd8}
+html[data-theme="light"] .archive-guide b{color:#293a28}
+html[data-theme="light"] .archive-guide span{color:#596a55}
+@media(max-width:950px){.archive-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.archive-guide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.archive-stats{grid-template-columns:1fr 1fr;gap:8px}.archive-stat{padding:12px}.archive-guide{grid-template-columns:1fr 1fr}.archive-intro{align-items:flex-start;padding:14px}.archive-icon{flex-basis:40px;height:40px}}
