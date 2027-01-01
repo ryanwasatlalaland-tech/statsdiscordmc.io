@@ -49,6 +49,22 @@
     return true;
   }
 
+  async function loadMinecraftInvite() {
+    const invite = await getJson("https://discord.com/api/v10/invites/minecraft?with_counts=true");
+    const guild = invite?.guild || {};
+    const guildId = String(guild.id || "302094807046684672");
+    const iconHash = String(guild.icon || "");
+    if (/^\\d+$/.test(guildId) && /^(?:a_)?[a-f0-9]+$/i.test(iconHash)) {
+      const iconUrl = `https://cdn.discordapp.com/icons/${guildId}/${iconHash}.${iconHash.startsWith("a_") ? "gif" : "png"}?size=128`;
+      byId("serverIcon").src = iconUrl;
+      byId("racePageMinecraftIcon").src = iconUrl;
+      byId("racePageMinecraftIcon").hidden = false;
+      byId("racePageMinecraftFallback").hidden = true;
+    }
+    const count = Number(invite?.approximate_member_count);
+    return Number.isFinite(count) && count > 0 ? count : null;
+  }
+
   async function loadSaved() {
     const data = await getJson(`./data/data.json?v=${Date.now()}`);
     if (!applyPayload(data,"saved site history")) throw new Error("The saved statistics file contains no usable member count.");
@@ -70,8 +86,10 @@
         }
         const base = String(window.DISCORD_STATS_API || "").trim().replace(/\/+$/,"");
         if (!base.startsWith("https://")) throw new Error("The statistics API is not configured.");
+        const invitePromise = loadMinecraftInvite().catch(error => { console.warn("Minecraft invite details unavailable.",error); return null; });
         const live = await getJson(`${base}/stats?cache=${Date.now()}`);
         if (!applyPayload(live,"live API")) throw new Error("The live API returned no usable member history.");
+        await invitePromise;
         status.textContent = "Live Minecraft statistics connected · " + new Date().toLocaleTimeString();
       } catch (error) {
         if (!lastPayload) {
@@ -80,6 +98,13 @@
         } else {
           status.textContent = "Showing last available Minecraft reading · live API unavailable.";
         }
+        try {
+          const inviteCount = await loadMinecraftInvite();
+          if (inviteCount) {
+            window.dispatchEvent(new CustomEvent("discord-member-count-updated",{detail:{members:inviteCount,updatedAt:new Date().toISOString()}}));
+            status.textContent = "Showing live Discord invite count · statistics API unavailable.";
+          }
+        } catch (inviteError) { console.warn("Minecraft invite fallback unavailable.",inviteError); }
         console.warn("Standalone race refresh failed; retaining saved data.",error);
       } finally {
         if (button) button.disabled = false;
