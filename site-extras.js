@@ -44,19 +44,79 @@ function movePanel(id,dir){const prefs=store.get("minecraft-stats-layout",{}),id
 function applyDashboardLayout(){const prefs=store.get("minecraft-stats-layout",{});Object.entries(prefs||{}).forEach(([id,show])=>{if(id==="order")return;const el=id==="stats"?document.querySelector(".stats"):$(id);if(el)el.classList.toggle("user-hidden",show===false)});document.querySelectorAll("#dashboardToggles input").forEach(c=>c.checked=prefs[c.dataset.panel]!==false);const main=document.querySelector(".analytics-page main");if(main){const nodes=[...document.querySelectorAll("#dashboardToggles input")].map(c=>c.dataset.panel==="stats"?document.querySelector(".stats"):$(c.dataset.panel)).filter(el=>el&&el.parentElement===main),slots=[...main.children].map((el,i)=>nodes.includes(el)?i:-1).filter(i=>i>=0),order=Array.isArray(prefs.order)?prefs.order:[];nodes.sort((a,b)=>{const ka=a.classList.contains("stats")?"stats":a.id,kb=b.classList.contains("stats")?"stats":b.id,ia=order.indexOf(ka),ib=order.indexOf(kb);return (ia<0?999:ia)-(ib<0?999:ib)});const children=[...main.children];slots.forEach((slot,i)=>children[slot]=nodes[i]);children.forEach(el=>main.append(el))}}
 function addRow(host,label,value,note=""){const row=document.createElement("div");row.className="site-record";const a=document.createElement("span"),b=document.createElement("strong"),c=document.createElement("small");a.textContent=label;b.textContent=value;c.textContent=note;row.append(a,b);if(note)row.append(c);host.append(row)}
 function dailyMap(rows){const m=new Map();rows.forEach(p=>{const k=p.time.toISOString().slice(0,10),old=m.get(k);if(!old||p.time>old.time)m.set(k,p)});return m}
-function updateMilestones(latest){
- const old=Number(store.get("minecraft-stats-last-members",null)),history=store.get("minecraft-stats-milestone-history",[]);
- if(Number.isFinite(old)&&old>0&&latest.members>old){MILESTONES.filter(n=>n>old&&n<=latest.members).forEach(n=>{if(!history.some(x=>x.target===n))history.push({target:n,date:latest.time.toISOString(),members:latest.members})})}
- store.set("minecraft-stats-last-members",latest.members);store.set("minecraft-stats-milestone-history",history.slice(-50));
- const host=$("milestoneHistory");host.replaceChildren();if(!history.length){addRow(host,"Tracking started","No milestones logged","Future milestone crossings will appear here; earlier dates are not inferred.");return}
- history.slice().reverse().forEach(x=>addRow(host,fmt(x.target)+" members",date(x.date)?.toLocaleDateString("en-GB")||"Date unavailable","Observed at "+fmt(x.members)+" members"));
+function updateMilestones(rows){
+ const history=store.get("minecraft-stats-milestone-history",[]);
+ const seen=new Set(history.map(item=>Number(item.target)));
+ // Reconstruct crossings from the stored snapshots, so milestones collected
+ // before this browser first opened the dashboard are not lost.
+ for(let i=0;i<rows.length;i++){
+  const point=rows[i],previous=rows[i-1];
+  MILESTONES.forEach(target=>{
+   if(!seen.has(target)&&point.members>=target&&(!previous||previous.members<target)){
+    history.push({target,date:point.time.toISOString(),members:point.members});
+    seen.add(target);
+   }
+  });
+ }
+ history.sort((a,b)=>new Date(a.date)-new Date(b.date));
+ store.set("minecraft-stats-milestone-history",history.slice(-100));
+ store.set("minecraft-stats-last-members",rows.at(-1)?.members??null);
+ const host=$("milestoneHistory");if(!host)return;host.replaceChildren();
+ if(!history.length){addRow(host,"No milestones recorded yet","—","Milestones will appear when stored readings reach a target.");return}
+ history.slice().reverse().forEach(item=>addRow(host,fmt(item.target)+" members",date(item.date)?.toLocaleDateString("en-GB")||"Date unavailable","First observed at "+fmt(item.members)+" members"));
 }
 function makeReport(rows){
- const end=rows.at(-1);if(!end)return null;const start=end.time.getTime()-7*86400000,priorStart=start-7*86400000,now=rows.filter(p=>p.time.getTime()>=start),before=rows.filter(p=>p.time.getTime()>=priorStart&&p.time.getTime()<start),delta=a=>a.length>1?a.at(-1).members-a[0].members:null,peak=now.reduce((a,p)=>!a||p.online>a.online?p:a,null);
- return {latest:end,week:delta(now),previous:delta(before),peak,readings:now.length};
+ const end=rows.at(-1);if(!end)return null;
+ const startTime=end.time.getTime()-7*86400000,priorStart=startTime-7*86400000;
+ const now=rows.filter(p=>p.time.getTime()>=startTime),before=rows.filter(p=>p.time.getTime()>=priorStart&&p.time.getTime()<startTime);
+ const delta=a=>a.length>1?Math.round(a.at(-1).members-a[0].members):null;
+ const peak=now.reduce((a,p)=>!a||p.online>a.online?p:a,null);
+ const low=now.reduce((a,p)=>!a||p.online<a.online?p:a,null);
+ const average=now.length?now.reduce((sum,p)=>sum+p.online,0)/now.length:null;
+ return {latest:end,week:delta(now),previous:delta(before),peak,low,average,readings:now.length,first:now[0]||null};
 }
-let currentReport=null,currentRows=[];
-function downloadWeeklyReport(){if(!currentReport)return;const r=currentReport,txt=["Minecraft Discord Stats — Weekly realm report","Generated: "+new Date().toLocaleString("en-GB"),"Latest members: "+fmt(r.latest.members),"Latest online: "+fmt(r.latest.online),"Last 7 days net change: "+(r.week===null?"Insufficient data":(r.week>0?"+":"")+fmt(r.week)),"Previous 7 days net change: "+(r.previous===null?"Insufficient data":(r.previous>0?"+":"")+fmt(r.previous)),"Highest online this week: "+(r.peak?fmt(r.peak.online)+" on "+r.peak.time.toLocaleString("en-GB"):"No data"),"Readings this week: "+r.readings,"Data source: configured Discord invite statistics API","Forecasts and comparisons are based on collected readings."].join("\n");downloadText("weekly-realm-report.txt",txt)}
+let currentReport=null,currentRows=[],lastShareCardUrl=null;
+function downloadWeeklyReport(){
+ if(!currentReport){const host=$("weeklyReport");if(host){host.replaceChildren();addRow(host,"Report unavailable","—","Waiting for enough live or backup readings.");}return}
+ const r=currentReport,fmtChange=n=>n===null?"Insufficient data":(n>0?"+":"")+fmt(n);
+ const txt=[
+  "Minecraft Discord Stats — Weekly realm report",
+  "Generated: "+new Date().toLocaleString("en-GB"),
+  "Reporting window: "+(r.first?r.first.time.toLocaleString("en-GB"):"Insufficient data")+" to "+r.latest.time.toLocaleString("en-GB"),
+  "Latest members: "+fmt(r.latest.members),
+  "Latest online: "+fmt(r.latest.online),
+  "Last 7 days net change: "+fmtChange(r.week),
+  "Previous 7 days net change: "+fmtChange(r.previous),
+  "Change versus previous week: "+(r.week===null||r.previous===null?"Insufficient data":fmtChange(r.week-r.previous)),
+  "Average online this week: "+(r.average===null?"No data":fmt(Math.round(r.average))),
+  "Highest online this week: "+(r.peak?fmt(r.peak.online)+" on "+r.peak.time.toLocaleString("en-GB"):"No data"),
+  "Lowest online this week: "+(r.low?fmt(r.low.online)+" on "+r.low.time.toLocaleString("en-GB"):"No data"),
+  "Readings this week: "+r.readings,
+  "Data source: configured Discord statistics API and available stored snapshots",
+  "Figures are based on collected readings; missing collection intervals may affect comparisons."
+ ].join("\n");
+ downloadText("weekly-realm-report.txt",txt);
+}
+function makeShareCard(){
+ const r=currentRows.at(-1),preview=$("sharePreview");
+ if(!r){if(preview)preview.textContent="No statistics are available yet. Wait for the dashboard to load.";return}
+ try{
+  const c=document.createElement("canvas");c.width=1200;c.height=630;
+  const x=c.getContext("2d");if(!x)throw new Error("Your browser could not create the share-card canvas.");
+  const g=x.createLinearGradient(0,0,1200,630);g.addColorStop(0,"#14271b");g.addColorStop(1,"#263b32");
+  x.fillStyle=g;x.fillRect(0,0,1200,630);x.strokeStyle="#75bd55";x.lineWidth=12;x.strokeRect(24,24,1152,582);
+  x.fillStyle="#b9e68a";x.font="bold 26px sans-serif";x.fillText("MINECRAFT COMMUNITY PULSE",72,105);
+  x.fillStyle="#f3f7e9";x.font="bold 66px sans-serif";x.fillText(fmt(r.members)+" MEMBERS",72,235);
+  x.fillStyle="#9de6c0";x.font="bold 38px sans-serif";x.fillText(fmt(r.online)+" ONLINE NOW",76,310);
+  const w=currentReport?.week;x.fillStyle="#e9f1d9";x.font="28px sans-serif";
+  x.fillText("7-day growth: "+(w===null||w===undefined?"—":(w>0?"+":"")+fmt(w)),76,395);
+  x.fillStyle="#a9bea9";x.font="20px sans-serif";x.fillText("Updated "+r.time.toLocaleString("en-GB"),76,520);
+  x.fillText("statsdiscordmc.io · Independent community statistics",76,560);
+  const url=c.toDataURL("image/png"),a=document.createElement("a");a.href=url;a.download="minecraft-community-pulse.png";document.body.append(a);a.click();a.remove();
+  lastShareCardUrl=url;
+  if(preview){preview.replaceChildren();const img=document.createElement("img");img.src=url;img.alt="Generated Minecraft community statistics share card";img.className="share-card-preview-image";preview.append(img);const note=document.createElement("small");note.textContent="PNG generated. If the download did not start, use the preview's context menu to save the image.";preview.append(note)}
+ }catch(error){console.error("Could not generate community share card:",error);if(preview)preview.textContent="Could not generate the share card: "+(error.message||error)}
+}
 function downloadText(name,txt){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function makeShareCard(){const r=currentRows.at(-1);if(!r)return;const c=document.createElement("canvas");c.width=1200;c.height=630;const x=c.getContext("2d");const g=x.createLinearGradient(0,0,1200,630);g.addColorStop(0,"#14271b");g.addColorStop(1,"#263b32");x.fillStyle=g;x.fillRect(0,0,1200,630);x.strokeStyle="#75bd55";x.lineWidth=12;x.strokeRect(24,24,1152,582);x.fillStyle="#b9e68a";x.font="bold 26px sans-serif";x.fillText("MINECRAFT COMMUNITY PULSE",72,105);x.fillStyle="#f3f7e9";x.font="bold 66px sans-serif";x.fillText(fmt(r.members)+" MEMBERS",72,235);x.fillStyle="#9de6c0";x.font="bold 38px sans-serif";x.fillText(fmt(r.online)+" ONLINE NOW",76,310);const w=currentReport?.week;x.fillStyle="#e9f1d9";x.font="28px sans-serif";x.fillText("7-day growth: "+(w===null||w===undefined?"—":(w>0?"+":"")+fmt(w)),76,395);x.fillStyle="#a9bea9";x.font="20px sans-serif";x.fillText("Updated "+r.time.toLocaleString("en-GB"),76,520);x.fillText("statsdiscordmc.io · Independent community statistics",76,560);const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="minecraft-community-pulse.png";a.click();$("sharePreview").textContent="Share card generated. The PNG download should now be available."}
 function registerAnnotationPlugin(){if(!window.Chart||window.__realmAnnotationPlugin)return;Chart.register({id:"realmAnnotations",afterDatasetsDraw(chart){if(!["memberChart","lifetimeGrowthChart"].includes(chart.canvas?.id))return;const notes=store.get("minecraft-stats-annotations",[]);if(!notes.length)return;const scale=chart.scales?.x,area=chart.chartArea;if(!scale||!area)return;const ctx=chart.ctx;ctx.save();ctx.beginPath();ctx.rect(area.left,area.top,area.right-area.left,area.bottom-area.top);ctx.clip();notes.forEach(note=>{const time=new Date(note.date+"T12:00:00").getTime(),x=scale.getPixelForValue(time);if(!Number.isFinite(x)||x<area.left||x>area.right)return;ctx.strokeStyle="#e7c45e";ctx.fillStyle="#f5d978";ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x,area.top);ctx.lineTo(x,area.bottom);ctx.stroke();ctx.setLineDash([]);ctx.font="bold 10px sans-serif";ctx.fillText(String(note.label).slice(0,22),Math.min(x+4,area.right-110),area.top+13)});ctx.restore()}});window.__realmAnnotationPlugin=true}
