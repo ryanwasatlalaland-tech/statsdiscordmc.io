@@ -386,3 +386,61 @@ body.race-page[data-cycle="night"] .race-moon{opacity:1;transform:translateY(0) 
 body.race-page[data-cycle="night"] .race-moon:after{background:#10172a}
 @media(max-width:650px){.race-sun,.race-moon{top:100px;right:7%;width:42px;height:42px}.race-moon{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.race-sun,.race-moon{transition:none}}
+
+
+/* Cherry Grove biome framing and a living day/night sky. */
+.race-sky-decor{background:linear-gradient(180deg,#79c8f2 0%,#a9def2 46%,rgba(190,224,235,.12) 78%,transparent 100%);transition:background 1.2s ease}
+.race-sky-decor:before{
+ content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
+ background-image:
+  radial-gradient(2px 2px at 8% 16%,#fff 98%,transparent),
+  radial-gradient(2px 2px at 18% 31%,#fff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 29% 11%,#fff 98%,transparent),
+  radial-gradient(2px 2px at 43% 23%,#fff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 57% 9%,#fff 98%,transparent),
+  radial-gradient(2px 2px at 69% 27%,#fff 98%,transparent),
+  radial-gradient(2px 2px at 81% 13%,#fff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 93% 34%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 13% 48%,#fff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 37% 42%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 74% 45%,#fff 98%,transparent);
+ background-size:100% 100%;transition:opacity 1.2s ease;animation:cherry-star-twinkle 4s ease-in-out infinite alternate;
+}
+.race-biome-horizon{position:absolute;inset:auto 0 0;height:clamp(145px,28vh,270px);overflow:hidden;opacity:.96;pointer-events:none}
+.race-biome-horizon:before{
+ content:"";position:absolute;left:-3%;right:-3%;bottom:0;height:62%;
+ background:linear-gradient(180deg,#699b58 0 12%,#477d43 12% 100%);
+ clip-path:polygon(0 30%,8% 30%,8% 12%,19% 12%,19% 0,30% 0,30% 23%,42% 23%,42% 8%,55% 8%,55% 28%,68% 28%,68% 0,80% 0,80% 18%,91% 18%,91% 7%,100% 7%,100% 100%,0 100%);
+}
+.race-biome-tree{position:absolute;bottom:19%;width:22px;height:94px;background:#68452f;box-shadow:inset 5px 0 rgba(255,255,255,.08),4px 0 #493323}
+.race-biome-tree:before{
+ content:"";position:absolute;left:-39px;top:-50px;width:100px;height:68px;
+ background:#e9a9c8;
+ clip-path:polygon(22% 0,76% 0,76% 15%,91% 15%,91% 42%,100% 42%,100% 83%,82% 83%,82% 100%,13% 100%,13% 84%,0 84%,0 39%,13% 39%,13% 15%,22% 15%);
+ box-shadow:inset 0 -9px #bd79a4;
+ filter:drop-shadow(5px 6px 0 rgba(87,69,85,.35));
+}
+.race-biome-tree:after{
+ content:"";position:absolute;left:-24px;top:-38px;width:68px;height:46px;
+ background:linear-gradient(180deg,#ffd2e2 0 48%,#efb4d0 49% 100%);
+ clip-path:polygon(18% 0,82% 0,82% 18%,100% 18%,100% 80%,82% 80%,82% 100%,18% 100%,18% 80%,0 80%,0 18%,18% 18%);
+ opacity:.9;
+}
+.race-biome-tree.tree-a{left:5%;transform:scale(1.05)}
+.race-biome-tree.tree-b{left:19%;bottom:12%;transform:scale(.7);opacity:.82}
+.race-biome-tree.tree-c{right:7%;transform:scale(1.2)}
+.race-biome-tree.tree-d{right:23%;bottom:13%;transform:scale(.76);opacity:.84}
+.race-blossom-drift{position:absolute;inset:0;opacity:0;pointer-events:none}
+.race-blossom-drift:before,.race-blossom-drift:after{content:"";position:absolute;top:-20px;width:7px;height:7px;background:#ffc3dc;box-shadow:42vw 18vh #f5a9ce,67vw 35vh #ffd6e7,83vw 9vh #eaa2c4,22vw 43vh #ffd6e7;animation:cherry-petal-fall 18s linear infinite}
+.race-blossom-drift:after{left:38%;animation-delay:-9s;transform:scale(.7)}
+@keyframes cherry-petal-fall{from{translate:0 -5vh;rotate:0deg}to{translate:45px 110vh;rotate:260deg}}
+@keyframes cherry-star-twinkle{from{filter:brightness(.7)}to{filter:brightness(1.35)}}
+body.race-page[data-cycle="day"] .race-sky-decor{background:linear-gradient(180deg,#77c7f4 0%,#a9def5 48%,rgba(221,239,238,.2) 82%,transparent 100%)}
+body.race-page[data-cycle="night"] .race-sky-decor{background:linear-gradient(180deg,#101a3b 0%,#26365f 48%,rgba(58,73,105,.24) 82%,transparent 100%)}
+body.race-page[data-cycle="night"] .race-sky-decor:before{opacity:.95}
+body.race-page[data-cycle="day"] .race-sky-decor:before{opacity:0}
+body.race-page[data-cycle="night"] .race-biome-horizon{filter:brightness(.42) saturate(.7)}
+body.race-page[data-cycle="night"] .race-blossom-drift{opacity:.72}
+body.race-page[data-cycle="day"] .race-blossom-drift{opacity:.3}
+@media(max-width:650px){.race-biome-tree.tree-b,.race-biome-tree.tree-d{display:none}.race-biome-horizon{height:145px}.race-biome-tree{transform:scale(.72);transform-origin:bottom}}
+@media(prefers-reduced-motion:reduce){.race-blossom-drift,.race-sky-decor:before{animation:none}.race-blossom-drift{display:none}}
