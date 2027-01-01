@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a13">
+  <meta name="description" content="Watch the live Minecraft Discord versus Marvel Rivals Discord member race.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Minecraft vs. Marvel Rivals — Live Discord Race">
+  <meta property="og:description" content="Follow the live member-count race between the Minecraft and Marvel Rivals Discord communities.">
+  <title>Minecraft vs. Marvel Rivals — Live Discord Race</title>
+  <link rel="icon" href="https://cdn.discordapp.com/icons/302094807046684672/0.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./rivalry-race.css?v=20270101-single-icon">
+  <link rel="stylesheet" href="./race-page.css?v=20270101-share1">
+  <script src="./config.js" defer></script>
+  <script src="./rivalry-race.js?v=20270101-single-icon" defer></script>
+  <script src="./race-page.js?v=20270101-share1" defer></script>
+</head>
+<body class="race-page">
+  <main class="race-page-shell">
+    <header class="race-page-header">
+      <a class="race-back-link" href="./index.html">← Minecraft Analytics</a>
+      <span class="race-page-live"><i></i> LIVE COMMUNITY RACE</span>
+    </header>
+    <section class="race-page-hero">
+      <p class="race-page-kicker">THE GREAT DISCORD SERVER RACE</p>
+      <h1>Minecraft <span>vs.</span> Marvel Rivals</h1>
+      <p class="race-page-intro">Two communities. One member-count finish line. Follow the chase as the numbers update.</p>
+      <div class="race-page-card">
+        <div class="race-page-matchup">
+          <div class="race-page-team">
+            <img id="racePageMinecraftIcon" alt="Minecraft Discord server icon" src="" hidden>
+            <span class="race-page-team-fallback" id="racePageMinecraftFallback">M</span>
+            <div><strong>Minecraft</strong><small>Our Discord community</small></div>
+          </div>
+          <span class="race-page-versus">VS</span>
+          <a class="race-page-team race-page-rivals" href="https://discord.com/invite/marvelrivals" target="_blank" rel="noopener noreferrer">
+            <img id="racePageMarvelIcon" alt="Marvel Rivals Discord server icon" hidden>
+            <span class="race-page-team-fallback race-page-marvel-fallback" id="racePageMarvelFallback">MR</span>
+            <div><strong>Marvel Rivals</strong><small>Target community ↗</small></div>
+          </a>
+        </div>
+        <section class="rivalry-race race-page-race" id="rivalryRace" aria-label="Live member race between Minecraft and Marvel Rivals">
+          <div class="rivalry-race-heading"><span class="race-kicker">MEMBER COUNT PROGRESS</span><span class="race-live-dot" aria-hidden="true"></span></div>
+          <div class="rivalry-race-title">Minecraft is chasing the finish line</div>
+          <div class="rivalry-track" role="img" aria-label="Minecraft Discord server icon progressing toward the Marvel Rivals Discord server">
+            <span class="rivalry-track-fill" id="rivalryTrackFill"></span>
+            <span class="rivalry-creeper" id="rivalryCreeper" aria-hidden="true"><img id="rivalryMinecraftLogo" alt="" hidden></span>
+            <a class="rivalry-target" href="https://discord.com/invite/marvelrivals" target="_blank" rel="noopener noreferrer" aria-label="Open Marvel Rivals Discord invite">
+              <img id="rivalryMarvelLogo" alt="Marvel Rivals Discord server icon" hidden>
+              <span class="rivalry-marvel-wordmark" id="rivalryMarvelWordmark"><b>MARVEL</b><strong>RIVALS</strong></span>
+            </a>
+          </div>
+          <div class="rivalry-race-status" id="rivalryRaceStatus" aria-live="polite">Loading member counts…</div>
+          <div class="rivalry-counts">
+            <div><span>Minecraft members</span><strong id="rivalryOurCount">—</strong></div>
+            <div><span>Marvel Rivals members</span><strong id="rivalryTheirCount">—</strong></div>
+          </div>
+          <div class="rivalry-race-foot" id="rivalryRaceFreshness">Connecting to live community data…</div>
+        </section>
+        <div class="race-page-actions">
+          <button id="raceShareButton" type="button">Copy race link</button>
+          <button id="raceRefreshButton" type="button" class="race-secondary-button">↻ Refresh now</button>
+        </div>
+        <p class="race-page-note" id="racePageStatus" role="status">Loading the latest saved and live counts…</p>
+      </div>
+      <p class="race-page-footnote">Counts are estimates supplied by Discord's public invite data and the Minecraft community statistics feed. The page refreshes automatically every five minutes.</p>
+    </section>
+    <footer class="race-page-footer"><span>Built for the Minecraft community</span><a href="./index.html">Explore the full statistics dashboard ↗</a></footer>
+  </main>
+  <img id="serverIcon" class="race-page-source-icon" alt="" aria-hidden="true">
+</body>
+</html>
