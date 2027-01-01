@@ -123,7 +123,6 @@
     document.body.classList.toggle("race-snow-grounded",snowDepth>1);
   }
 
-  const mobNames=["fox","bee","bat","enderman"];
   function showAmbientMob() {
     const layer=byId("raceMobLayer");
     if(!layer)return;
@@ -138,7 +137,7 @@
       mob.style.setProperty("--mob-side",Math.random()<.5?"-8%":"108%");
       mob.style.setProperty("--mob-direction",mob.style.getPropertyValue("--mob-side")==="-8%"?"1":"-1");
       mob.style.setProperty("--mob-y",(Math.random()*24+8).toFixed(1)+"vh");
-      mob.textContent=kind==="fox"?"🦊":kind==="bee"?"🐝":kind==="bat"?"🦇":"";
+      mob.textContent="";
       if(kind==="enderman"){
         const eyes=document.createElement("i");eyes.setAttribute("aria-hidden","true");mob.append(eyes);
       }
