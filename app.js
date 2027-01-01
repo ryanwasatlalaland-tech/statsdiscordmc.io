@@ -584,7 +584,7 @@ function renderGrowthInsights(history){
   const last30=periodGrowth(history,30);
   const dailyRate=last30.current==null?null:last30.current/30;
   const members=Number(end.members);
-  const targets=[1000,2500,5000,10000].filter(n=>n>members).slice(0,3);
+  const targets=[1000,2500,5000,10000,25000,50000,100000,250000,500000,750000,1000000,1500000,2000000,3000000,4000000,5000000,6000000].filter(n=>n>members).slice(0,3);
   byId("insightMilestones").innerHTML=dailyRate==null||dailyRate<=0
     ?'<p class="insight-unavailable">A positive 30-day growth trend is needed to estimate milestones. These are projections, not guarantees.</p>'
     :targets.map(target=>{const days=(target-members)/dailyRate;const date=new Date(new Date(end.time).getTime()+days*86400000);return `<div class="insight-row"><span>${fmt(target)} members</span><strong>${Math.ceil(days)} days</strong><small>Estimated ${date.toLocaleDateString()}</small></div>`;}).join("")||'<p>Current member count has passed the listed milestones.</p>';
