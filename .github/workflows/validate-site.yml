@@ -1,4 +1,5 @@
 name: Validate website
+# Includes syntax and feature checks for the shared site extras.
 on:
   push:
     branches: [main]
