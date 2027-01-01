@@ -337,3 +337,30 @@ body.race-page:after{
  .race-page-actions button{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){body.race-page{transition:none}}
+
+
+/* Standalone race: a Minecraft overworld sky with slowly drifting block clouds. */
+body.race-page{overflow-x:hidden}
+.race-cloud-layer{position:fixed;z-index:-1;inset:0;overflow:hidden;pointer-events:none;opacity:.78}
+.race-cloud{position:absolute;display:block;width:132px;height:28px;background:#d7e7d0;image-rendering:pixelated;opacity:.16;filter:drop-shadow(0 5px 0 rgba(0,0,0,.08));clip-path:polygon(0 42%,18% 42%,18% 14%,38% 14%,38% 0,66% 0,66% 22%,86% 22%,86% 48%,100% 48%,100% 100%,0 100%);animation:overworld-cloud-drift linear infinite}
+.race-cloud-one{top:13%;left:-180px;transform:scale(1.35);animation-duration:78s}
+.race-cloud-two{top:29%;left:-220px;transform:scale(.82);opacity:.12;animation-duration:112s;animation-delay:-39s}
+.race-cloud-three{top:54%;left:-190px;transform:scale(1.05);opacity:.1;animation-duration:96s;animation-delay:-65s}
+.race-cloud-four{top:72%;left:-250px;transform:scale(.7);opacity:.09;animation-duration:125s;animation-delay:-88s}
+@keyframes overworld-cloud-drift{from{translate:0 0}to{translate:calc(100vw + 420px) 0}}
+body.race-page[data-cycle="night"] .race-cloud{background:#aabbd8;opacity:.12}
+body.race-page[data-cycle="night"] .race-cloud-two,body.race-page[data-cycle="night"] .race-cloud-three,body.race-page[data-cycle="night"] .race-cloud-four{opacity:.07}
+
+/* The race lane becomes a floating grass-and-dirt platform. */
+.race-page-race .rivalry-track{height:100px;margin:8px 2px 18px;overflow:hidden;border:2px solid #17251a;border-radius:3px;background:linear-gradient(180deg,rgba(126,185,229,.2) 0 55%,transparent 56%),repeating-linear-gradient(90deg,#785332 0 18px,#69482d 18px 36px);box-shadow:inset 0 3px 8px rgba(255,255,255,.08),inset 0 -5px 0 rgba(0,0,0,.2),0 5px 0 #17251a}
+.race-page-race .rivalry-track:before{content:"";position:absolute;inset:0 0 auto;height:56px;pointer-events:none;background:radial-gradient(circle at 12% 28%,rgba(255,255,255,.22) 0 2px,transparent 3px),radial-gradient(circle at 62% 18%,rgba(255,255,255,.18) 0 2px,transparent 3px),linear-gradient(180deg,rgba(144,202,239,.13),rgba(144,202,239,0))}
+.race-page-race .rivalry-track:after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:23px;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 17px,rgba(42,76,35,.55) 17px 19px,transparent 19px 36px),repeating-linear-gradient(90deg,#5b9b3d 0 18px,#75b84c 18px 36px);border-top:4px solid #a0d66b;box-shadow:inset 0 -5px 0 rgba(39,62,31,.4)}
+.race-page-race .rivalry-track-fill{z-index:3;top:64px;height:4px;background:repeating-linear-gradient(90deg,#b4ed72 0 9px,#7bc34c 9px 18px);box-shadow:0 0 10px rgba(184,240,116,.6)}
+.race-page-race .rivalry-creeper{z-index:5;top:17px;width:40px;height:40px}
+.race-page-race .rivalry-target{z-index:6;top:58px;width:44px;height:38px;background:#17212b;border:2px solid #82909b}
+.race-page-race .rivalry-target img{width:34px;height:34px}
+.race-page-race .rivalry-marvel-wordmark b,.race-page-race .rivalry-marvel-wordmark strong{font-size:8px}
+body.race-page[data-cycle="night"] .race-page-race .rivalry-track{background:radial-gradient(circle at 78% 22%,rgba(239,239,189,.72) 0 3px,transparent 4px),linear-gradient(180deg,rgba(34,54,91,.72) 0 55%,transparent 56%),repeating-linear-gradient(90deg,#60452e 0 18px,#513b29 18px 36px)}
+body.race-page[data-cycle="night"] .race-page-race .rivalry-track:after{background:repeating-linear-gradient(90deg,transparent 0 17px,rgba(31,58,30,.7) 17px 19px,transparent 19px 36px),repeating-linear-gradient(90deg,#426d39 0 18px,#598544 18px 36px);border-top-color:#729a57}
+@media(max-width:560px){.race-cloud{opacity:.1}.race-page-race .rivalry-track{height:92px}}
+@media(prefers-reduced-motion:reduce){.race-cloud{animation:none;display:none}}
