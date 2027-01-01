@@ -479,3 +479,26 @@ html[data-theme="light"] .changelog-page .changelog-body td{background:#202a2d!i
 .changelog-page .changelog-card[open]>summary .hotfix-badge{
   background:#85501e!important;color:#fff!important;border-color:#e8b56d!important;
 }
+
+
+/* Latest archive tile is an obvious, keyboard-accessible jump link */
+.changelog-page a.archive-stat.latest-stat{
+  display:grid;align-content:start;gap:8px;
+  color:inherit;text-decoration:none;cursor:pointer;
+  position:relative;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease;
+}
+.changelog-page a.archive-stat.latest-stat:hover{
+  transform:translateY(-2px);
+  border-color:#83bd5f;
+  box-shadow:4px 6px 0 rgba(0,0,0,.28),0 0 0 2px rgba(131,189,95,.13);
+}
+.changelog-page a.archive-stat.latest-stat:focus-visible{
+  outline:3px solid #a7df79;outline-offset:4px;
+}
+.changelog-page .latest-open-hint{
+  float:right;color:#a9d98b;font-size:9px;font-weight:900;letter-spacing:.09em;
+}
+.changelog-page a.archive-stat.latest-stat[aria-disabled="true"]{
+  opacity:.55;pointer-events:none;
+}
+html[data-theme="light"] .changelog-page .latest-open-hint{color:#39752d}
