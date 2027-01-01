@@ -19,6 +19,7 @@ jobs:
         run: |
           node --check app.js
           node --check analytics-plus.js
+          node --check site-extras.js
           node --check changelogs.js
           node --check scripts/update-stats.mjs
       - name: Validate website structure and API wiring
