@@ -36,7 +36,7 @@ function buildDashboard(){
 }
 function buildDashboardToggles(){
  const sections=[["stats","Stat cards"],["members","Member growth"],["online","Online activity"],["activity","Activity insights"],["diagnostics","Diagnostics"],["history","Reading history"],["growthInsights","Growth insights"],["plusAnalytics","Advanced analytics"],["messageActivityPanel","Message activity"]];
- const host=$("dashboardToggles");if(!host)return;host.replaceChildren();
+ const host=$("dashboardToggles");if(!host)return;const available=sections.filter(([id])=>id==="stats"?document.querySelector(".stats"):$(id));if(host.childElementCount===available.length)return;host.replaceChildren();
  sections.forEach(([id,label])=>{const el=id==="stats"?document.querySelector(".stats"):$(id);if(!el)return;const item=document.createElement("div");item.className="site-toggle-item";const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=true;c.dataset.panel=id;c.addEventListener("change",()=>{const prefs=store.get("minecraft-stats-layout",{});prefs[id]=c.checked;store.set("minecraft-stats-layout",prefs);applyDashboardLayout()});l.append(c,document.createTextNode(label));const controls=document.createElement("span");controls.className="site-order-controls";[["↑",-1,"Move "+label+" up"],["↓",1,"Move "+label+" down"]].forEach(([txt,dir,title])=>{const b=document.createElement("button");b.type="button";b.textContent=txt;b.title=title;b.setAttribute("aria-label",title);b.addEventListener("click",()=>movePanel(id,dir));controls.append(b)});item.append(l,controls);host.append(item)});
  applyDashboardLayout();
 }
