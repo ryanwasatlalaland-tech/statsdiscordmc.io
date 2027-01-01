@@ -892,7 +892,11 @@ async function loadLocalHistory() {
   // an emergency fallback. It is merged with API data on every request.
   for (const file of ["./data/data.json", "./data.json"]) {
     try {
-      const response = await fetch(`${file}?v=${Date.now()}`, {cache:"no-store"});
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      let response;
+      try { response = await fetch(`${file}?v=${Date.now()}`, {cache:"no-store", signal:controller.signal}); }
+      finally { clearTimeout(timeout); }
       if (!response.ok) continue;
       const data = await response.json();
       const history = extractHistory(data);
@@ -937,29 +941,49 @@ async function fetchApiJson(url, timeoutMs = 15000) {
 }
 
 async function load(showSpinner = false) {
-  let refreshError = null;
   const apiStatus = byId("apiStatus");
   const errorBox = byId("errorBox");
+  const refreshButton = byId("refreshButton");
+  let refreshError = null;
+  let apiError = null;
 
   try {
-    if (showSpinner) byId("refreshButton").textContent = "Connecting to API…";
-    if (apiStatus) apiStatus.textContent = "Connecting…";
+    if (showSpinner && refreshButton) refreshButton.textContent = "Loading saved data…";
+    if (apiStatus) apiStatus.textContent = "Loading saved history…";
     if (errorBox) {
       errorBox.textContent = "";
       errorBox.classList.add("hidden");
     }
 
-    const apiBase = String(window.DISCORD_STATS_API || "").trim().replace(/\/+$/, "");
-    const apiBaseValid = Boolean(apiBase && /^https:\/\//i.test(apiBase) && !apiBase.includes("YOUR-WORKER"));
+    const apiBase = String(window.DISCORD_STATS_API || "").trim().replace(/\\/+$/, "");
+    const apiBaseValid = Boolean(apiBase && /^https:\\/\\//i.test(apiBase) && !apiBase.includes("YOUR-WORKER"));
     const apiConfigError = new Error("The API URL is missing or invalid. Check config.js and set window.DISCORD_STATS_API to your Cloudflare Worker HTTPS URL.");
 
-    // Always load the committed snapshot, even when config.js is missing or
-    // the Worker cannot be reached. A failed API must never block saved data.
+    // Render the committed same-origin snapshot first. Do not wait for the
+    // cross-origin Worker before showing data that is already on this site.
+    const localData = await loadLocalHistory();
+    const localHistory = extractHistory(localData);
+    if (localHistory.length) {
+      const savedPayload = {
+        ...(localData && !Array.isArray(localData) ? localData : {}),
+        history: mergeHistory(localHistory)
+      };
+      render(savedPayload);
+      window.__discordStatsPayload = savedPayload;
+      if (apiStatus) apiStatus.textContent = "Backup data";
+      if (typeof window.updateSiteExtras === "function") window.updateSiteExtras(savedPayload);
+      window.dispatchEvent(new CustomEvent("discord-stats-updated", {detail:savedPayload}));
+    }
+
+    // The API is an enhancement to the saved snapshot, never a prerequisite.
+    if (showSpinner && refreshButton) refreshButton.textContent = "Refreshing API…";
+    if (apiStatus) apiStatus.textContent = apiBaseValid
+      ? (localHistory.length ? "Saved data · checking API…" : "Connecting to API…")
+      : (localHistory.length ? "Backup data · API not configured" : "API unavailable");
+
     if (showSpinner && apiBaseValid) {
       try {
-        if (apiStatus) apiStatus.textContent = "Refreshing…";
-        if (byId("refreshButton")) byId("refreshButton").textContent = "Refreshing API…";
-        await fetchApiJson(`${apiBase}/refresh`);
+        await fetchApiJson(`${apiBase}/refresh`, 8000);
       } catch (error) {
         refreshError = error;
         console.warn("Worker /refresh request failed; trying /stats anyway.", error);
@@ -968,74 +992,76 @@ async function load(showSpinner = false) {
       refreshError = apiConfigError;
     }
 
-    if (showSpinner && byId("refreshButton")) byId("refreshButton").textContent = "Loading stats…";
-    if (apiStatus) apiStatus.textContent = apiBaseValid ? "Loading live data…" : "Loading saved history…";
-
-    const [apiResult, localResult] = await Promise.allSettled([
-      apiBaseValid ? fetchApiJson(`${apiBase}/stats?cache=${Date.now()}`) : Promise.reject(apiConfigError),
-      loadLocalHistory()
-    ]);
-
-    const localData = localResult.status === "fulfilled" ? localResult.value : null;
-    let payload = apiResult.status === "fulfilled" ? apiResult.value : null;
-    const apiError = apiResult.status === "rejected" ? apiResult.reason : null;
-
-    // Merge the committed GitHub Pages snapshot with every API response.
-    // This preserves all existing readings when the Worker is stale, partial,
-    // empty, wrapped in another object, or temporarily unavailable.
-    const apiHistory = extractHistory(payload);
-    const localHistory = extractHistory(localData);
-    const combinedHistory = mergeHistory(localHistory, apiHistory);
-    if (payload && typeof payload === "object" && !Array.isArray(payload)) {
-      payload = {...payload, history:combinedHistory};
+    let payload = null;
+    if (apiBaseValid) {
+      try {
+        payload = await fetchApiJson(`${apiBase}/stats?cache=${Date.now()}`, 8000);
+      } catch (error) {
+        apiError = error;
+      }
     } else {
-      payload = {history:combinedHistory};
-    }
-    if (localData?.server && !payload.server) payload.server = localData.server;
-    if (localData?.updatedAt && !payload.updatedAt) payload.updatedAt = localData.updatedAt;
-    if (!payload.history.length) {
-      throw apiError || new Error("The API responded, but no usable history was returned and no local backup is available.");
+      apiError = apiConfigError;
     }
 
-    // Render the core dashboard first. Only publish a payload once the main
-    // renderer has accepted it, then let optional panels consume the same data.
-    render(payload);
-    window.__discordStatsPayload = payload;
+    const apiHistory = extractHistory(payload);
+    const combinedHistory = mergeHistory(localHistory, apiHistory);
+    if (!combinedHistory.length) {
+      throw apiError || new Error("No usable API or saved history is available.");
+    }
+
+    const mergedPayload = {
+      ...(localData && !Array.isArray(localData) ? localData : {}),
+      ...(payload && typeof payload === "object" && !Array.isArray(payload) ? payload : {}),
+      history: combinedHistory
+    };
+    if (localData?.server && !mergedPayload.server) mergedPayload.server = localData.server;
+    if (localData?.updatedAt && !mergedPayload.updatedAt) mergedPayload.updatedAt = localData.updatedAt;
+
+    // Only redraw if the API supplied data or the saved snapshot had not yet
+    // been rendered. A failed/empty API leaves the already-rendered snapshot.
+    if (apiHistory.length || !localHistory.length) {
+      render(mergedPayload);
+      window.__discordStatsPayload = mergedPayload;
+      if (typeof window.updateSiteExtras === "function") window.updateSiteExtras(mergedPayload);
+      window.dispatchEvent(new CustomEvent("discord-stats-updated", {detail:mergedPayload}));
+    }
+
+    if (apiHistory.length && !apiError) {
+      if (apiStatus) apiStatus.textContent = "Live API";
+    } else {
+      if (apiStatus) apiStatus.textContent = localHistory.length ? "Backup data" : "Offline";
+    }
 
     const warnings = [];
-    if (apiError) {
-      if (apiStatus) apiStatus.textContent = "Backup data";
-      warnings.push(`Live Worker API unavailable. Showing the latest GitHub Actions backup instead. ${apiError.message || apiError}`);
-    } else {
-      if (apiStatus) apiStatus.textContent = "Live API";
-    }
-    if (refreshError) {
-      warnings.push(`The Worker /refresh endpoint could not be reached: ${refreshError.message || refreshError}`);
-    }
-
-    // Publish only after the live/backup status is known so the insights
-    // panel can accurately label the source currently being displayed.
-    if (typeof window.updateSiteExtras === "function") window.updateSiteExtras(payload);
-    window.dispatchEvent(new CustomEvent("discord-stats-updated", {detail: payload}));
-
+    if (apiError) warnings.push(`Live Worker API unavailable. Showing the saved GitHub Pages snapshot instead. ${apiError.message || apiError}`);
+    if (refreshError) warnings.push(`The Worker /refresh endpoint could not be reached: ${refreshError.message || refreshError}`);
     if (warnings.length && errorBox) {
       errorBox.textContent = warnings.join(" ");
       errorBox.classList.remove("hidden");
     }
   } catch (error) {
-    if (byId("trackerStatus")) byId("trackerStatus").textContent = "Unavailable";
-    if (apiStatus) apiStatus.textContent = "Offline";
-    if (byId("statusDot")) byId("statusDot").className = "pulse offline";
-    if (byId("bannerDot")) byId("bannerDot").className = "pulse offline";
-    if (byId("statusBanner")) byId("statusBanner").className = "status-banner offline";
-    if (errorBox) {
-      errorBox.textContent = error.message || String(error);
-      errorBox.classList.remove("hidden");
+    if (!fullPayload?.history?.length) {
+      if (byId("trackerStatus")) byId("trackerStatus").textContent = "Unavailable";
+      if (apiStatus) apiStatus.textContent = "Offline";
+      if (byId("statusDot")) byId("statusDot").className = "pulse offline";
+      if (byId("bannerDot")) byId("bannerDot").className = "pulse offline";
+      if (byId("statusBanner")) byId("statusBanner").className = "status-banner offline";
+      if (errorBox) {
+        errorBox.textContent = error.message || String(error);
+        errorBox.classList.remove("hidden");
+      }
+      window.dispatchEvent(new CustomEvent("discord-stats-load-failed", {detail:{message:error.message||String(error)}}));
+    } else {
+      console.warn("Live statistics refresh failed; keeping the rendered saved snapshot:", error);
+      if (apiStatus) apiStatus.textContent = "Backup data";
+      if (errorBox) {
+        errorBox.textContent = "The live API could not be reached. The saved historical data is still displayed.";
+        errorBox.classList.remove("hidden");
+      }
     }
     console.error("Statistics API load failed:", error);
-    window.dispatchEvent(new CustomEvent("discord-stats-load-failed", {detail:{message:error.message||String(error)}}));
   } finally {
-    if (byId("refreshButton")) byId("refreshButton").textContent = "Refresh data";
+    if (refreshButton) refreshButton.textContent = "Refresh data";
   }
 }
 
