@@ -50,6 +50,11 @@ Additional panels make it easier to understand longer-term trends and unusual ch
 - **Growth forecasting** with conservative, expected, and optimistic milestone estimates based on recent 7-day and 30-day rates.
 - **Period overlay** comparing the latest seven days with the previous week.
 - **Milestone history** recording milestone crossings observed by the browser from the time tracking is enabled.
+- **History annotations** with locally saved event notes displayed as markers on historical growth charts.
+- **Weekly realm report** downloadable as a text summary of member growth and online records.
+- **Shareable community snapshot** generated as a Minecraft-themed PNG.
+- **Dashboard customisation** to hide, show, and reorder major analytics sections, with preferences saved locally.
+- **Global search** across dashboard sections and the changelog archive, with a keyboard shortcut.
 
 The top status banner also shows progress towards the next member milestone. When a new milestone is crossed, the dashboard can display a Minecraft-style celebration with a glowing banner, pixel particles, and an animated notification. The previous count is stored locally in the browser to avoid replaying the same celebration on every refresh. Reduced-motion preferences are respected.
 
@@ -71,6 +76,7 @@ The changelog page collects Minecraft update information and makes it easier to 
 - **Version comparison**, allowing two entries to be selected and their additions and removals compared.
 - Recently added entry indicators, plus a release timeline and a count of entries added since the previous visit.
 - Direct share links to individual versions and highlighted matching search terms.
+- A global search dialog, available from either page, with Ctrl+K or the / shortcut.
 - Global search across dashboard sections and the changelog archive.
 - Improved expanded-entry readability, clearer text contrast, and a Minecraft-inspired parchment and block styling.
 
