@@ -702,3 +702,37 @@ html[data-theme="light"] .changelog-page .changelog-card:not([open]){
  .changelog-page .changelog-card,.changelog-page .archive-stat,
  .changelog-page .source-links .source-button,.changelog-page .filter-row button{transition:none!important}
 }
+
+
+/* Dark ink on the parchment book covers (collapsed changelog cards) */
+.changelog-page .changelog-card:not([open])[data-track="release"]>summary,
+.changelog-page .changelog-card:not([open])[data-track="beta_preview"]>summary,
+.changelog-page .changelog-card:not([open])[data-track="snapshot"]>summary{
+  color:#302719!important;
+}
+.changelog-page .changelog-card:not([open])[data-track="release"]>summary h2,
+.changelog-page .changelog-card:not([open])[data-track="beta_preview"]>summary h2,
+.changelog-page .changelog-card:not([open])[data-track="snapshot"]>summary h2{
+  color:#292216!important;
+  text-shadow:0 1px rgba(255,255,255,.22);
+  font-weight:850!important;
+}
+.changelog-page .changelog-card:not([open])[data-track="release"]>summary p,
+.changelog-page .changelog-card:not([open])[data-track="beta_preview"]>summary p,
+.changelog-page .changelog-card:not([open])[data-track="snapshot"]>summary p{
+  color:#493b27!important;
+  font-weight:600!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+.changelog-page .changelog-card:not([open])[data-track="release"] .changelog-summary-meta,
+.changelog-page .changelog-card:not([open])[data-track="beta_preview"] .changelog-summary-meta,
+.changelog-page .changelog-card:not([open])[data-track="snapshot"] .changelog-summary-meta{
+  color:#493b27!important;
+  font-weight:750!important;
+}
+.changelog-page .changelog-card:not([open])[data-track="release"] .chevron,
+.changelog-page .changelog-card:not([open])[data-track="beta_preview"] .chevron,
+.changelog-page .changelog-card:not([open])[data-track="snapshot"] .chevron{
+  color:#fff8e8!important;
+}
