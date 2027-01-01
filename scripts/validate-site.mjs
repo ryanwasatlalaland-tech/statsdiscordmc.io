@@ -14,21 +14,16 @@ assert.match(archivePage, /site-extras\.css/);
 assert.match(index, /config\.js/);
 assert.match(app, /\/refresh/);
 assert.match(app, /\/stats/);
-assert.match(app, /renderLifetimeGrowthChart/);
 assert.match(archive, /sanitiseArticleHtml/);
 assert.match(archive, /safeArticleUrl/);
 assert.match(archive, /minecraft-changelog-saved/);
 assert.match(archive, /addVersionCompare/);
-for (const feature of ["qualityScore","communityRecords","growthForecast","milestoneHistory","weeklyReportDownload","shareCardButton","globalSearchDialog","releaseTimeline","minecraft-changelogs-last-visit"]) {
-  assert.ok(extras.includes(feature), `Missing site extra: ${feature}`);
+for (const feature of ["globalSearchDialog","releaseTimeline","minecraft-changelogs-last-visit"]) {
+  assert.ok(extras.includes(feature), `Missing retained site extra: ${feature}`);
 }
-assert.match(extras, /function mergeInsightRows/);
-assert.match(extras, /loadSavedSnapshot/);
-assert.match(extras, /savedSnapshotRows/);
-assert.match(extras, /window\.updateSiteExtras=updateInsights/);
-assert.match(extras, /function renderInsights/);
-assert.doesNotMatch(extras, /Records, forecasts & tools/);
-assert.doesNotMatch(extras, /Dashboard layout/);
+assert.doesNotMatch(app, /renderGrowthInsights|growthInsights|insightPeriods/);
+assert.doesNotMatch(extras, /Community insights|qualityScore|growthForecast|weeklyReportDownload|shareCardButton/);
+assert.doesNotMatch(extras, /buildDashboard|loadSavedSnapshot|renderInsights|updateSiteExtras/);
 assert.match(app, /const combinedHistory = mergeHistory\(localHistory, apiHistory\)/);
 assert.ok(app.indexOf("const localData = await loadLocalHistory()") < app.indexOf("fetchApiJson(\u0060\\$\{apiBase\\}\\/stats"), "Saved history must load before the live API request");
 assert.match(app, /fetchApiJson\(.*8000\)/s);
