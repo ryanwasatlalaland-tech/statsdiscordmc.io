@@ -902,39 +902,74 @@ async function loadLocalHistory() {
   return null;
 }
 
+async function fetchApiJson(url, timeoutMs = 15000) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      mode: "cors",
+      cache: "no-store",
+      headers: {Accept: "application/json"},
+      signal: controller.signal
+    });
+    if (!response.ok) {
+      throw new Error(`API returned HTTP ${response.status} ${response.statusText || ""}.`.trim());
+    }
+    const contentType = response.headers.get("content-type") || "";
+    if (contentType && !contentType.toLowerCase().includes("json")) {
+      throw new Error(`API returned an unexpected content type: ${contentType}.`);
+    }
+    return await response.json();
+  } catch (error) {
+    if (error?.name === "AbortError") {
+      throw new Error("The API request timed out after 15 seconds.");
+    }
+    if (error instanceof TypeError) {
+      throw new Error("The browser could not reach the API. Check the Worker URL, DNS and Cloudflare CORS settings.");
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 async function load(showSpinner = false) {
   let refreshError = null;
+  const apiStatus = byId("apiStatus");
+  const errorBox = byId("errorBox");
 
   try {
-    if (showSpinner) byId("refreshButton").textContent = "Refreshing API…";
-    const apiBase = String(window.DISCORD_STATS_API || "").replace(/\/$/, "");
-    if (!apiBase || apiBase.includes("YOUR-WORKER")) throw new Error("Set your Cloudflare Worker URL in config.js first.");
+    if (showSpinner) byId("refreshButton").textContent = "Connecting to API…";
+    if (apiStatus) apiStatus.textContent = "Connecting…";
+    if (errorBox) {
+      errorBox.textContent = "";
+      errorBox.classList.add("hidden");
+    }
 
-    // A manual refresh should ask the Worker to collect a fresh snapshot
-    // before reading /stats. Background polling only reads /stats.
+    const apiBase = String(window.DISCORD_STATS_API || "").trim().replace(/\/+$/, "");
+    if (!apiBase || !/^https:\/\//i.test(apiBase) || apiBase.includes("YOUR-WORKER")) {
+      throw new Error("The API URL is missing or invalid. Check config.js and set window.DISCORD_STATS_API to your Cloudflare Worker HTTPS URL.");
+    }
+
+    // A manual refresh asks the Worker to collect a fresh snapshot first.
+    // Scheduled/background loads read /stats without triggering a collection.
     if (showSpinner) {
       try {
-        const refreshResponse = await fetch(`${apiBase}/refresh`, {
-          method: "GET",
-          cache: "no-store"
-        });
-        if (!refreshResponse.ok) {
-          throw new Error(`Worker refresh endpoint returned HTTP ${refreshResponse.status}.`);
-        }
+        if (apiStatus) apiStatus.textContent = "Refreshing…";
+        if (byId("refreshButton")) byId("refreshButton").textContent = "Refreshing API…";
+        await fetchApiJson(`${apiBase}/refresh`);
       } catch (error) {
         refreshError = error;
-        console.warn("Worker /refresh request failed; loading the latest available statistics.", error);
+        console.warn("Worker /refresh request failed; trying /stats anyway.", error);
       }
     }
 
-    if (showSpinner) byId("refreshButton").textContent = "Loading stats…";
+    if (showSpinner && byId("refreshButton")) byId("refreshButton").textContent = "Loading stats…";
+    if (apiStatus) apiStatus.textContent = "Loading live data…";
 
     const [apiResult, localResult] = await Promise.allSettled([
-      fetch(`${apiBase}/stats?cache=${Date.now()}`, {cache:"no-store"})
-        .then(response => {
-          if (!response.ok) throw new Error(`Could not load Worker statistics (${response.status}).`);
-          return response.json();
-        }),
+      fetchApiJson(`${apiBase}/stats?cache=${Date.now()}`),
       loadLocalHistory()
     ]);
 
@@ -942,40 +977,50 @@ async function load(showSpinner = false) {
     let payload = apiResult.status === "fulfilled" ? apiResult.value : null;
     const apiError = apiResult.status === "rejected" ? apiResult.reason : null;
 
-    // If the Worker is unavailable, keep the dashboard useful by showing
-    // the most recent snapshot collected by the GitHub Actions backup.
-    if (!payload && localData?.history?.length) payload = localData;
-    if (!payload) throw apiError || new Error("No statistics are available from the Worker or local backup.");
+    // Accept both {history:[...]} and a bare history array from the Worker.
+    if (Array.isArray(payload)) payload = {history: payload};
+    if (payload && typeof payload === "object" && !Array.isArray(payload)) {
+      payload.history = mergeHistory(localData?.history || [], payload.history);
+    }
 
-    payload.history = mergeHistory(localData?.history || [], payload.history);
+    // Keep the dashboard usable if the live Worker is unavailable.
+    if (!payload?.history?.length && localData?.history?.length) {
+      payload = {...(payload || {}), ...localData, history: mergeHistory(localData.history)};
+    }
+    if (!payload?.history?.length) {
+      throw apiError || new Error("The API responded, but no usable history was returned and no local backup is available.");
+    }
+
     render(payload);
 
     const warnings = [];
     if (apiError) {
-      byId("apiStatus").textContent = "Backup data";
+      if (apiStatus) apiStatus.textContent = "Backup data";
       warnings.push(`Live Worker API unavailable. Showing the latest GitHub Actions backup instead. ${apiError.message || apiError}`);
+    } else {
+      if (apiStatus) apiStatus.textContent = "Live API";
     }
     if (refreshError) {
       warnings.push(`The Worker /refresh endpoint could not be reached: ${refreshError.message || refreshError}`);
     }
 
-    if (warnings.length) {
-      byId("errorBox").textContent = warnings.join(" ");
-      byId("errorBox").classList.remove("hidden");
-    } else {
-      byId("errorBox").classList.add("hidden");
+    if (warnings.length && errorBox) {
+      errorBox.textContent = warnings.join(" ");
+      errorBox.classList.remove("hidden");
     }
   } catch (error) {
-    byId("trackerStatus").textContent = "Unavailable";
-    byId("apiStatus").textContent = "Offline";
-    byId("statusDot").className = "pulse offline";
-    byId("bannerDot").className = "pulse offline";
-    byId("statusBanner").className = "status-banner offline";
-    byId("errorBox").textContent = error.message;
-    byId("errorBox").classList.remove("hidden");
-    console.error(error);
+    if (byId("trackerStatus")) byId("trackerStatus").textContent = "Unavailable";
+    if (apiStatus) apiStatus.textContent = "Offline";
+    if (byId("statusDot")) byId("statusDot").className = "pulse offline";
+    if (byId("bannerDot")) byId("bannerDot").className = "pulse offline";
+    if (byId("statusBanner")) byId("statusBanner").className = "status-banner offline";
+    if (errorBox) {
+      errorBox.textContent = error.message || String(error);
+      errorBox.classList.remove("hidden");
+    }
+    console.error("Statistics API load failed:", error);
   } finally {
-    byId("refreshButton").textContent = "Refresh data";
+    if (byId("refreshButton")) byId("refreshButton").textContent = "Refresh data";
   }
 }
 
