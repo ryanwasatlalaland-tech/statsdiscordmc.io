@@ -70,6 +70,9 @@
     ourCount.textContent = ourMembers == null ? "—" : number(ourMembers);
     theirCount.textContent = marvelMembers == null ? "—" : number(marvelMembers);
     freshness.textContent = freshnessLabel();
+    window.dispatchEvent(new CustomEvent("discord-rival-count-updated", {
+      detail: {members: marvelMembers, updatedAt: marvelUpdatedAt, cached: true}
+    }));
     if (logo && wordmark) {
       if (marvelIconUrl) {
         logo.src = marvelIconUrl;
