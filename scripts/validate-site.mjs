@@ -64,7 +64,7 @@ assert.ok(read("race-page.css").includes("race-firefly-drift") && read("race-pag
 assert.ok(read("race-page.css").includes("race-snow-fall") && read("race-page.css").includes("image-rendering:pixelated"), "Snow must use animated pixel-style flakes.");
 assert.ok(racePage.includes("race-snow-cover") && read("race-page.css").includes("race-snow-cover"), "Snow must accumulate as a pixel-art ground layer.");
 assert.ok(racePage.includes("raceMoon") && read("race-page.css").includes("--moon-shadow-clip"), "The Overworld moon must display changing lunar phases.");
-assert.ok(racePage.includes("raceMobLayer") && raceScript.includes("mob-enderman"), "Rare ambient Minecraft mob sightings must be available.");
+assert.ok(racePage.includes("raceMobLayer") && raceScript.includes('"enderman"'), "Rare ambient Minecraft mob sightings must be available.");
 assert.ok(racePage.includes("raceShootingStarLayer") && read("race-page.css").includes("race-shooting-star"), "Rare shooting stars must animate across the night sky.");
 for (const feature of ["raceGapValue", "raceProgressBar", "raceRecordPeak", "raceRecordLead", "raceRecordClosest", "raceRecordFirst", "raceHistoryChart", "raceAchievements", "raceActivityFeed", "raceForecast", "raceShareCardButton", "raceSoundButton"]) {
   assert.ok(racePage.includes(feature), `Missing standalone race feature: ${feature}`);
