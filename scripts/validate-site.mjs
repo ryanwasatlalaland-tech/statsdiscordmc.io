@@ -2,9 +2,15 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 const read = path => fs.readFileSync(path, "utf8");
 const index = read("index.html");
+const archivePage = read("changelogs.html");
 const app = read("app.js");
 const archive = read("changelogs.js");
+const extras = read("site-extras.js");
 assert.match(index, /analytics-plus\.js/);
+assert.match(index, /site-extras\.js/);
+assert.match(index, /site-extras\.css/);
+assert.match(archivePage, /site-extras\.js/);
+assert.match(archivePage, /site-extras\.css/);
 assert.match(index, /config\.js/);
 assert.match(app, /\/refresh/);
 assert.match(app, /\/stats/);
@@ -13,4 +19,7 @@ assert.match(archive, /sanitiseArticleHtml/);
 assert.match(archive, /safeArticleUrl/);
 assert.match(archive, /minecraft-changelog-saved/);
 assert.match(archive, /addVersionCompare/);
+for (const feature of ["qualityScore","periodOverlayChart","growthForecast","milestoneHistory","weeklyReport","annotationForm","shareCardButton","globalSearchDialog","releaseTimeline","movePanel","minecraft-changelogs-last-visit"]) {
+  assert.ok(extras.includes(feature), `Missing site extra: ${feature}`);
+}
 console.log("Website validation passed.");
