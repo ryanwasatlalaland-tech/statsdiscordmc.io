@@ -55,13 +55,17 @@ for (const feature of ["race-page.css", "race-page.js", "rivalry-race.css", "riv
 for (const feature of ["rivalryRace", "rivalryMinecraftLogo", "rivalryMarvelLogo", "rivalryTrackFill", "rivalryOurCount", "rivalryTheirCount"]) {
   assert.ok(racePage.includes(feature), `Missing standalone race element: ${feature}`);
 }
-for (const feature of ["DISCORD_STATS_API", "./data/data.json", "discord-member-count-updated", "discord-rival-count-updated", "navigator.clipboard", "refreshRaceData", "raceHistoryChart", "raceAchievements", "raceActivityFeed", "raceForecast", "raceShareCardButton", "raceSoundButton", "raceVictoryBanner", "HISTORY_KEY", "RECORDS_KEY", "downloadShareCard", "updateDayNight", "setWeather", "triggerSecretInteraction", "raceWeatherLayer", "raceSecretToast", "race-weather-snow", "race-weather-snowflake", "SNOWFALL", "dataset.phase"]) {
+for (const feature of ["DISCORD_STATS_API", "./data/data.json", "discord-member-count-updated", "discord-rival-count-updated", "navigator.clipboard", "refreshRaceData", "raceHistoryChart", "raceAchievements", "raceActivityFeed", "raceForecast", "raceShareCardButton", "raceSoundButton", "raceVictoryBanner", "HISTORY_KEY", "RECORDS_KEY", "downloadShareCard", "updateDayNight", "setWeather", "triggerSecretInteraction", "raceWeatherLayer", "raceSecretToast", "race-weather-snow", "race-weather-snowflake", "SNOWFALL", "dataset.phase", "updateMoonPhase", "updateSnowCover", "showAmbientMob", "scheduleShootingStar", "raceShootingStarLayer", "raceMobLayer"]) {
   assert.ok(raceScript.includes(feature), `Missing standalone race behavior: ${feature}`);
 }
 assert.ok(index.includes("Open shareable live race"), "The sidebar must link to the shareable race page.");
 assert.ok(racePage.includes("race-ambient-light") && racePage.includes("race-firefly-layer"), "The standalone race page must include ambient light and firefly layers.");
 assert.ok(read("race-page.css").includes("race-firefly-drift") && read("race-page.css").includes('data-phase="sunset"'), "The race atmosphere must style fireflies and golden-hour transitions.");
 assert.ok(read("race-page.css").includes("race-snow-fall") && read("race-page.css").includes("image-rendering:pixelated"), "Snow must use animated pixel-style flakes.");
+assert.ok(racePage.includes("race-snow-cover") && read("race-page.css").includes("race-snow-cover"), "Snow must accumulate as a pixel-art ground layer.");
+assert.ok(racePage.includes("raceMoon") && read("race-page.css").includes("--moon-shadow-clip"), "The Overworld moon must display changing lunar phases.");
+assert.ok(racePage.includes("raceMobLayer") && raceScript.includes("mob-enderman"), "Rare ambient Minecraft mob sightings must be available.");
+assert.ok(racePage.includes("raceShootingStarLayer") && read("race-page.css").includes("race-shooting-star"), "Rare shooting stars must animate across the night sky.");
 for (const feature of ["raceGapValue", "raceProgressBar", "raceRecordPeak", "raceRecordLead", "raceRecordClosest", "raceRecordFirst", "raceHistoryChart", "raceAchievements", "raceActivityFeed", "raceForecast", "raceShareCardButton", "raceSoundButton"]) {
   assert.ok(racePage.includes(feature), `Missing standalone race feature: ${feature}`);
 }
