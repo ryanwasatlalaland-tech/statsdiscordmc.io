@@ -28,6 +28,6 @@ assert.match(app, /const combinedHistory = mergeHistory\(localHistory, apiHistor
 assert.ok(app.indexOf("const localData = await loadLocalHistory()") < app.indexOf("payload = await fetchApiJson(`${apiBase}/stats?cache="), "Saved history must load before the live API request");
 assert.match(app, /fetchApiJson\(.*8000\)/s);
 assert.match(app, /if \(apiBaseValid\) \{/);
-assert.match(app, /Always load the committed snapshot/);
+assert.match(app, /const localData = await loadLocalHistory\(\)/);
 assert.match(app, /\.\/data\/data\.json/);
 console.log("Website validation passed.");
