@@ -39,8 +39,10 @@ for (const feature of ["Community insights", "qualityScore", "growthForecast", "
   assert.ok(!extras.includes(feature), `Removed insights code remains in site-extras.js: ${feature}`);
 }
 
-for (const feature of ["rivalryRace", "rivalryTrackFill", "rivalryCreeper", "marvelrivals"]) {
+for (const feature of ["rivalryRace", "rivalryTrackFill", "rivalryCreeper", "rivalryMinecraftLogo", "marvelrivals"]) {
   assert.ok(index.includes(feature) || app.includes(feature), `Missing sidebar rivalry race feature: ${feature}`);
 }
 assert.ok(app.includes("discord-member-count-updated"), "The live member count must be sent to the rivalry widget.");
+assert.ok(!index.includes("rivalryCreeperFallback") && !index.includes("<svg id=\"rivalryCreeperFallback\""), "The race must use only the Minecraft Discord server icon, not a second Creeper graphic.");
+assert.ok(!read("rivalry-race.js").includes("rivalryCreeperFallback"), "The race script must not restore a Creeper fallback graphic.");
 console.log("Website validation passed.");
