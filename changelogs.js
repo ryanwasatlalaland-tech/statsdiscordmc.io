@@ -135,6 +135,12 @@ function renderArchiveOverview(data = {}) {
   byId("statLatestDate").textContent = latest
     ? `Added ${articleDate(latest)} · ${latest.edition === "java" ? "Java" : latest.edition === "bedrock" ? "Bedrock" : "Minecraft"}`
     : "Waiting for archive data";
+  const latestLink = byId("latestEntryLink");
+  if(latestLink){
+    latestLink.href = latest ? `#changelog-${latest.id}` : "#";
+    latestLink.setAttribute("aria-disabled",String(!latest));
+    latestLink.tabIndex = latest ? 0 : -1;
+  }
 }
 
 function render(){
@@ -175,6 +181,27 @@ async function load(){
     byId("changelogList").replaceChildren();
   }
 }
+
+byId("latestEntryLink").addEventListener("click",event=>{
+  const latest = [...state.articles].sort((a,b)=>
+    new Date(b.createdAt || b.updatedAt || 0) - new Date(a.createdAt || a.updatedAt || 0)
+  )[0];
+  if(!latest){ event.preventDefault(); return; }
+  // Clear active filters so the latest article is always present in the list.
+  state.query = ""; state.edition = "all"; state.track = "all"; state.hotfixOnly = false;
+  byId("changelogSearch").value = "";
+  byId("hotfixOnly").checked = false;
+  byId("editionFilters").querySelectorAll("button").forEach(button=>button.classList.toggle("active",button.dataset.edition === "all"));
+  byId("trackFilters").querySelectorAll("button").forEach(button=>button.classList.toggle("active",button.dataset.track === "all"));
+  render();
+  const card = byId(`changelog-${latest.id}`);
+  if(card){
+    card.open = true;
+    enhanceArticleContent(card.querySelector(".changelog-body"));
+    history.replaceState(null,"",`#${card.id}`);
+    card.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+});
 
 byId("changelogSearch").addEventListener("input",event=>{
   state.query = normaliseSearch(event.target.value);
