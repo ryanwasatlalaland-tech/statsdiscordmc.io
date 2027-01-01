@@ -540,114 +540,6 @@ function renderServerBadges(server) {
 }
 
 
-function ensureGrowthInsightsPanel(){
-  if(byId("growthInsights")) return;
-  const section=document.createElement("section");
-  section.id="growthInsights";
-  section.className="analytics-insights";
-  section.innerHTML=`
-    <div class="insights-heading"><div><p class="eyebrow">Realm intelligence</p><h2>Growth & activity insights</h2><p>Daily, weekly and monthly movement calculated from your collected snapshots.</p></div><span class="insights-data-note" id="insightsCoverage">Analysing history…</span></div>
-    <div class="insight-period-grid" id="insightPeriods"></div>
-    <article class="panel historical-growth-panel"><div class="panel-head"><div><h2>Lifetime member growth</h2><p>Daily closing member totals across your complete stored history. Gaps remain visible rather than being filled with invented data.</p></div><span class="metric-pill" id="growthChartCoverage">All history</span></div><div class="chart-wrap large"><canvas id="lifetimeGrowthChart" aria-label="Historical daily member totals chart" role="img"></canvas></div></article>
-    <div class="insight-detail-grid">
-      <article class="panel insight-panel"><div class="panel-head"><div><h2>Historical records</h2><p>Highest and lowest observed readings in stored history.</p></div></div><div id="insightRecords" class="insight-list"></div></article>
-      <article class="panel insight-panel"><div class="panel-head"><div><h2>Busiest community hours</h2><p>Average online members grouped by local hour.</p></div></div><div id="insightHours" class="insight-hours"></div></article>
-      <article class="panel insight-panel milestone-panel"><div class="panel-head"><div><h2>Next member milestones</h2><p>Simple projections using the recent 30-day net growth rate.</p></div></div><div id="insightMilestones" class="insight-list"></div></article>
-    </div>
-    <article class="panel comparison-panel"><div class="panel-head"><div><h2>Period comparison</h2><p>Compare recent growth against the preceding period of equal length.</p></div></div><div class="table-wrap"><table><thead><tr><th>Window</th><th>Current growth</th><th>Previous growth</th><th>Difference</th></tr></thead><tbody id="insightComparisons"></tbody></table></div></article>
-  `;
-  const stats=document.querySelector(".analytics-page .stats");
-  if(stats?.parentNode) stats.parentNode.insertBefore(section,stats.nextSibling);
-}
-function periodGrowth(history,days){
-  const end=new Date(history.at(-1).time).getTime(),start=end-days*86400000;
-  const current=history.filter(p=>new Date(p.time).getTime()>=start);
-  const previous=history.filter(p=>{const t=new Date(p.time).getTime();return t>=start-days*86400000&&t<start});
-  if(!current.length||!previous.length)return {current:null,previous:null,diff:null};
-  const a=memberMedianNear(current,new Date(current[0].time).getTime(),30*60000)??Number(current[0].members);
-  const b=memberMedianNear(current,new Date(current.at(-1).time).getTime(),30*60000)??Number(current.at(-1).members);
-  const c=memberMedianNear(previous,new Date(previous[0].time).getTime(),30*60000)??Number(previous[0].members);
-  const d=memberMedianNear(previous,new Date(previous.at(-1).time).getTime(),30*60000)??Number(previous.at(-1).members);
-  return {current:Math.round(b-a),previous:Math.round(d-c),diff:Math.round((b-a)-(d-c))};
-}
-function renderLifetimeGrowthChart(history){
-  const daily=new Map();
-  for(const point of history.filter(p=>Number.isFinite(new Date(p.time).getTime())&&Number.isFinite(Number(p.members)))){
-    const key=new Date(point.time).toISOString().slice(0,10);
-    const existing=daily.get(key);
-    if(!existing||new Date(point.time)>new Date(existing.time)) daily.set(key,point);
-  }
-  const keys=[...daily.keys()].sort(),points=[];
-  if(keys.length){
-    const first=new Date(keys[0]+"T00:00:00Z").getTime();
-    const last=new Date(keys.at(-1)+"T00:00:00Z").getTime();
-    for(let day=first;day<=last;day+=86400000){
-      const key=new Date(day).toISOString().slice(0,10),point=daily.get(key);
-      points.push({time:day,members:point?Number(point.members):null,record:point||null});
-    }
-  }
-  const observed=points.filter(p=>p.record);
-  byId("growthChartCoverage").textContent=`${fmt(observed.length)} daily readings · ${fmt(points.length-observed.length)} missing days`;
-  makeChart("lifetimeGrowthChart",{
-    type:"line",
-    data:{datasets:[{label:"Members",data:points.map(p=>({x:p.time,y:p.members})),borderColor:"#79c95a",backgroundColor:"rgba(121,201,90,.16)",fill:true,tension:.22,pointRadius:points.length>90?0:2,pointHoverRadius:6,spanGaps:false}]},
-    options:{
-      responsive:true,
-      maintainAspectRatio:false,
-      interaction:{intersect:false,mode:"nearest"},
-      plugins:{
-        legend:{display:false},
-        tooltip:{callbacks:{
-          title:items=>items.length?new Date(items[0].raw.x).toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}):"",
-          label:ctx=>ctx.raw.y==null?"No reading recorded":`Members: ${fmt(ctx.raw.y)}`,
-          afterBody:items=>{
-            const index=points.findIndex(p=>p.time===items[0]?.raw.x);
-            if(index<0||!points[index].record)return "Missing day — no value inferred";
-            const previous=points.slice(0,index).reverse().find(p=>p.record);
-            return previous?`Change since previous recorded day: ${signed(points[index].members-previous.members)}`:"First recorded day";
-          }
-        }}
-      },
-      scales:{
-        x:{type:"linear",grid:{display:false},ticks:{maxTicksLimit:9,callback:value=>new Date(value).toLocaleDateString(undefined,{month:"short",year:"2-digit",timeZone:"UTC"})}},
-        y:{beginAtZero:false,ticks:{callback:value=>Number(value).toLocaleString()},title:{display:true,text:"Total members"}}
-      }
-    }
-  });
-}
-
-function renderGrowthInsights(history){
-  ensureGrowthInsightsPanel();
-  renderLifetimeGrowthChart(history);
-  const periods=[["24 hours",1],["7 days",7],["30 days",30]];
-  byId("insightPeriods").innerHTML=periods.map(([label,days])=>{
-    const result=periodGrowth(history,days);
-    return `<article class="insight-period"><span>${label}</span><strong>${result.current==null?"Insufficient data":signed(result.current)}</strong><small>${result.current==null?"Need readings spanning this period":`Previous period: ${signed(result.previous)} members`}</small></article>`;
-  }).join("");
-  const start=history[0],end=history.at(-1);
-  byId("insightsCoverage").textContent=`${fmt(history.length)} snapshots · ${Math.max(0,(new Date(end.time)-new Date(start.time))/86400000).toFixed(1)} days covered`;
-  const maxMembers=history.reduce((a,p)=>!a||p.members>a.members?p:a,null);
-  const maxOnline=history.reduce((a,p)=>!a||p.online>a.online?p:a,null);
-  const minOnline=history.reduce((a,p)=>!a||p.online<a.online?p:a,null);
-  byId("insightRecords").innerHTML=[
-    ["Largest member count",maxMembers, p=>fmt(p.members)],
-    ["All-time online peak",maxOnline,p=>fmt(p.online)],
-    ["All-time online low",minOnline,p=>fmt(p.online)]
-  ].map(([label,p,format])=>`<div class="insight-row"><span>${label}</span><strong>${p?format(p):"—"}</strong><small>${p?new Date(p.time).toLocaleString():"No data"}</small></div>`).join("");
-  const hours=Array.from({length:24},(_,hour)=>({hour,values:history.filter(p=>new Date(p.time).getHours()===hour).map(p=>p.online)}))
-    .filter(x=>x.values.length).map(x=>({...x,average:x.values.reduce((a,b)=>a+b,0)/x.values.length}))
-    .sort((a,b)=>b.average-a.average).slice(0,5);
-  byId("insightHours").innerHTML=hours.length?hours.map((x,i)=>`<div class="hour-row"><span class="hour-rank">#${i+1}</span><span>${String(x.hour).padStart(2,"0")}:00–${String((x.hour+1)%24).padStart(2,"0")}:00</span><strong>${fmt(Math.round(x.average))} avg.</strong></div>`).join(""):"<p>Not enough activity data yet.</p>";
-  const last30=periodGrowth(history,30);
-  const dailyRate=last30.current==null?null:last30.current/30;
-  const members=Number(end.members);
-  const targets=[1000,2500,5000,10000,25000,50000,100000,250000,500000,750000,1000000,1500000,2000000,3000000,4000000,5000000,6000000].filter(n=>n>members).slice(0,3);
-  byId("insightMilestones").innerHTML=dailyRate==null||dailyRate<=0
-    ?'<p class="insight-unavailable">A positive 30-day growth trend is needed to estimate milestones. These are projections, not guarantees.</p>'
-    :targets.map(target=>{const days=(target-members)/dailyRate;const date=new Date(new Date(end.time).getTime()+days*86400000);return `<div class="insight-row"><span>${fmt(target)} members</span><strong>${Math.ceil(days)} days</strong><small>Estimated ${date.toLocaleDateString()}</small></div>`;}).join("")||'<p>Current member count has passed the listed milestones.</p>';
-  byId("insightComparisons").innerHTML=periods.map(([label,days])=>{const x=periodGrowth(history,days);return `<tr><td>${label}</td><td>${x.current==null?"—":signed(x.current)}</td><td>${x.previous==null?"—":signed(x.previous)}</td><td>${x.diff==null?"—":signed(x.diff)}</td></tr>`;}).join("");
-}
-
 function render(payload) {
   fullPayload = payload;
   const allHistory = Array.isArray(payload.history)
@@ -668,7 +560,6 @@ function render(payload) {
   const low = last24.reduce((best,p)=>!best || p.online < best.online ? p : best, null) || latest;
   const onlineRate = latest.members ? latest.online / latest.members * 100 : 0;
   const missing = countMissingIntervals(allHistory);
-  renderGrowthInsights(allHistory);
 
   // Keep the headline milestone visible in the top status banner.
   const milestoneTargets = [1000,2500,5000,10000,25000,50000,100000,250000,500000,750000,1000000,1500000,2000000,3000000,4000000,5000000,6000000];
