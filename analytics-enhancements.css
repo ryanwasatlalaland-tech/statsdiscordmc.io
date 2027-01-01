@@ -197,7 +197,7 @@ html[data-theme="light"] .analytics-page .plus-controls{background:#263235}
 @keyframes milestone-pixel-burst{
   0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}
   15%{opacity:1}
-  100%{opacity:0;transform:translate(calc(-50% + (var(--spark) - 7)*13px),calc(-50% - (var(--spark)%4)*15px - 24px)) rotate(135deg) scale(.2)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(135deg) scale(.2)}
 }
 @media(prefers-reduced-motion:reduce){
   .analytics-page .status-milestone.milestone-celebrating{animation:none;box-shadow:0 0 0 2px rgba(185,237,114,.35)}
