@@ -536,3 +536,13 @@ body.race-page[data-cycle="night"] .race-sky-decor{
  .race-moon:after{width:7px;height:7px;box-shadow:12px 12px 0 -2px #c6d5ed,23px 25px 0 -3px #afc3e4}
  .race-moon i{left:12px;top:12px;box-shadow:9px 13px 0 -1px #c1d1eb,17px 24px 0 -2px #aebfe0}
 }
+
+/* Keep the night-sky stars in the upper sky, matching the cloud boundary. */
+.race-sky-decor:before{
+ inset:0 0 auto;
+ height:clamp(170px,27vh,290px);
+ background-size:100% 100%;
+}
+@media(max-width:560px){
+ .race-sky-decor:before{height:clamp(145px,24vh,220px)}
+}
