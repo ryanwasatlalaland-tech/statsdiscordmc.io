@@ -1,198 +1,231 @@
 # Minecraft Discord Stats
 
-A lightweight, public-facing dashboard for exploring Minecraft community growth and activity through Discord invite statistics, alongside a searchable archive of Minecraft release notes.
+A Minecraft-themed community dashboard, changelog library, and live Discord member-race page. The project brings together Minecraft Discord server statistics, historical growth charts, Minecraft release notes, and a playful head-to-head member-count race against the Marvel Rivals Discord community.
 
-The project is built around two main areas: **Minecraft Analytics** and **Minecraft Changelogs**.
+**Live website:** https://ryanwasatlalaland-tech.github.io/statsdiscordmc.io/
 
----
+## Site pages
 
-## Overview
-
-The site collects publicly available statistics from a configured Discord invite and presents them as live summaries, historical charts, growth insights, and downloadable data. A separate changelog page brings Minecraft release information together in one place.
-
-The interface uses a Minecraft-inspired command-centre design, with dark and light themes, responsive layouts, clearer chart labels, and improved contrast for readable statistics and release notes.
-
-> **Project status:** The dashboard is an ongoing personal project. Features and presentation may change over time.
+| Page | Description |
+| --- | --- |
+| [Minecraft Analytics](https://ryanwasatlalaland-tech.github.io/statsdiscordmc.io/) | Main dashboard for live server statistics, growth, online activity, history, and diagnostics. |
+| [Minecraft Changelogs](https://ryanwasatlalaland-tech.github.io/statsdiscordmc.io/changelogs.html) | Searchable archive of Minecraft releases, Java snapshots, and Bedrock Beta/Preview notes. |
+| [Minecraft vs. Marvel Rivals](https://ryanwasatlalaland-tech.github.io/statsdiscordmc.io/race.html) | Standalone, shareable live member-count race with its own history, records, achievements, and activity feed. |
 
 ## Features
 
-### Minecraft Analytics
+### 1. Minecraft Analytics
 
-The analytics dashboard provides an overview of the monitored Discord community, including:
+The main dashboard presents statistics from the configured Minecraft Discord invite and the available historical readings.
 
-- Current member and online counts, with server and invite details.
-- Member growth over selectable time periods: **1 hour, 6 hours, 24 hours, 7 days, 30 days, and all available history**.
-- Changes over one hour, 24 hours, and across the complete stored history.
-- Average hourly member change.
-- Daily online peaks and lows, online share, and activity trends.
-- A weekday/hour activity heatmap and member movement grouped by local hour.
-- Recent historical readings, collection coverage, missing intervals, and Worker diagnostics.
-- A message activity score when supplied by the source. This is a relative activity score, **not a literal count of messages**.
-- Manual API refresh and CSV or JSON data export.
-- Dark and light themes, responsive navigation, and a Minecraft-inspired visual design.
+- Current Discord member and online counts, server details, and invite information.
+- Growth charts with selectable ranges: **1 hour, 6 hours, 24 hours, 7 days, 30 days, and all available history**.
+- Member changes over short and long periods, including hourly averages.
+- Online activity summaries, daily peaks and lows, online share, and activity trends.
+- Weekday/hour activity heatmap and member movement grouped by local hour.
+- Message activity score when supplied by the source. This is a relative score, **not a literal message count**.
+- Recent readings, history coverage, missing intervals, and API diagnostics.
+- Manual refresh and automatic polling of the live statistics API.
+- CSV and JSON data exports.
+- Dark and light themes, responsive navigation, and Minecraft-inspired styling.
 
-#### Growth insights and advanced analytics
+The dashboard also includes a separate advanced analytics area:
 
-Additional panels make it easier to understand longer-term trends and unusual changes:
+- Daily member gains and losses.
+- Growth acceleration compared with the preceding equivalent period.
+- Collection anomaly checks for large member changes, online-count drops, and gaps in readings.
+- Custom date-range comparison, with the selected dates reflected in the page URL.
+- PNG export for supported analytics charts.
 
-- **24-hour, 7-day, and 30-day growth summaries**, including comparisons with the preceding equivalent period.
-- Historical coverage, stored snapshot counts, highest recorded member count, and online peaks and lows.
-- Busiest local hours based on the available history.
-- **Lifetime member growth chart**, built from historical readings and showing daily recorded member totals. Hovering a point reveals the count and change from the previous recorded day.
-- **Daily member gains and losses**, highlighting net movement across each day.
-- **Growth acceleration**, comparing recent 7-day and 30-day growth with the previous equivalent periods.
-- **Anomaly detection** for unusually large member changes, sharp online-count drops, and long gaps between collected readings.
-- **Custom date-range comparison**, allowing historical periods to be selected and compared.
-- **Milestone tracking**, with progress towards member targets up to **6 million**.
-- **PNG chart export** for saving chart visuals.
-- **Data quality score** estimating coverage against the expected five-minute collection cadence.
-- **Community records** for highest member count, online peak, biggest daily gain/loss, and recent growth direction.
-- **Growth forecasting** with conservative, expected, and optimistic milestone estimates based on recent 7-day and 30-day rates.
-- **Period overlay** comparing the latest seven days with the previous week.
-- **Milestone history** recording milestone crossings observed by the browser from the time tracking is enabled.
-- **History annotations** with locally saved event notes displayed as markers on historical growth charts.
-- **Weekly realm report** downloadable as a text summary of member growth and online records.
-- **Shareable community snapshot** generated as a Minecraft-themed PNG.
-- **Dashboard customisation** to hide, show, and reorder major analytics sections, with preferences saved locally.
-- **Global search** across dashboard sections and the changelog archive, with a keyboard shortcut.
+The former experimental Community Insights/forecasting panels have been removed. The core dashboard and the advanced analytics above remain.
 
-The top status banner also shows progress towards the next member milestone. When a new milestone is crossed, the dashboard can display a Minecraft-style celebration with a glowing banner, pixel particles, and an animated notification. The previous count is stored locally in the browser to avoid replaying the same celebration on every refresh. Reduced-motion preferences are respected.
+### 2. Live member race: Minecraft vs. Marvel Rivals
 
-Advanced insights are calculated from the history available to the dashboard. Their coverage and accuracy therefore depend on the completeness of the stored readings.
+A compact race widget appears in the analytics sidebar, and the full experience is available on the standalone [race page](https://ryanwasatlalaland-tech.github.io/statsdiscordmc.io/race.html).
 
-### Minecraft Changelogs
+- Compares the Minecraft Discord member count with the public Marvel Rivals Discord invite count.
+- Animated progress track, using the Minecraft Discord server icon as the moving racer and the Marvel Rivals server icon as the target when available.
+- Displays both member counts, the gap to close, and an overtaking message when Minecraft takes the lead.
+- Marvel Rivals invite details are refreshed periodically; the last successful count and icon are cached locally so a temporary request failure does not immediately erase the display.
+- The standalone page has its own refresh and copy-link controls.
+- Relative progress and gap movement between saved readings.
+- A race-history chart built from paired readings collected by that browser.
+- Hall-of-fame records: highest Minecraft count, biggest Minecraft lead, closest recorded gap, and first recorded overtake.
+- Unlockable achievements for member milestones, overtaking, and holding the lead.
+- Activity feed for recorded changes and race events.
+- A catch-up estimate based on the collected seven-day trend, shown only when enough readings exist and the trend supports a meaningful estimate.
+- Day/night Overworld cycle styling.
+- Victory banner, celebration effects, and optional sound.
+- Downloadable Minecraft-themed race card.
 
-The changelog page collects Minecraft update information and makes it easier to browse:
+**Race-history limitation:** paired race readings, achievements, records, and the activity feed are stored in the visitor's browser. The chart starts building when that browser first collects paired readings; it is not a reconstructed historical record of Marvel Rivals membership. Clearing browser storage or using another browser/device starts a separate local record.
 
-- Minecraft releases.
+### 3. Minecraft Changelogs
+
+The changelog library brings official Minecraft update notes together in a searchable interface.
+
+- Stable Minecraft releases.
 - Java snapshots.
 - Bedrock Beta and Preview updates.
 - Search across release notes, fixes, features, and bug IDs.
-- Filters for update type and edition.
-- A hotfix-only filter.
-- Expand and collapse controls for individual entries, plus expand-all and collapse-all actions.
-- A **Latest entry** shortcut that takes you directly to the newest changelog.
-- Save and unsave individual entries, with a saved-only filter. Saved entries are stored locally in the browser.
-- **Version comparison**, allowing two entries to be selected and their additions and removals compared.
-- Recently added entry indicators, plus a release timeline and a count of entries added since the previous visit.
-- Direct share links to individual versions and highlighted matching search terms.
-- A global search dialog, available from either page, with Ctrl+K or the / shortcut.
-- Global search across dashboard sections and the changelog archive.
-- Improved expanded-entry readability, clearer text contrast, and a Minecraft-inspired parchment and block styling.
+- Filters by update type and edition, including a hotfix-only filter.
+- Expand/collapse controls for individual entries, plus expand-all and collapse-all.
+- Clickable **Latest entry** shortcut to open the newest update.
+- Save and unsave entries, with a saved-only filter. Saved entries are stored locally in the browser.
+- Compare two versions and review additions and removals.
+- Recently added entry indicators and a release timeline.
+- A count of entries added since the previous visit.
+- Direct links to individual updates and highlighted search matches.
+- Improved expanded-entry contrast, readable parchment styling, and responsive layout.
 
-Changelog article content is sanitised before it is displayed, with unsafe elements and attributes removed and links restricted to safe HTTPS destinations.
+Article HTML is sanitised before display. Unsafe elements and attributes are removed, and external article links are restricted to safe HTTPS destinations.
 
-The listed source sections are hosted by [Minecraft Feedback](https://feedback.minecraft.net/hc/en-us/sections/360001186971-Release-Changelogs) and [Minecraft Beta & Preview Information](https://feedback.minecraft.net/hc/en-us/sections/360001185332-Beta-and-Preview-Information-and-Changelogs).
+Sources:
+- [Minecraft Feedback — Release Changelogs](https://feedback.minecraft.net/hc/en-us/sections/360001186971-Release-Changelogs)
+- [Minecraft Feedback — Beta & Preview Information](https://feedback.minecraft.net/hc/en-us/sections/360001185332-Beta-and-Preview-Information-and-Changelogs)
 
----
+### 4. Shared site features
 
-## Data collection
+- Global search across dashboard sections and changelog entries.
+- Open search with **Ctrl+K** (or **⌘K** on macOS); press Escape to close it.
+- Minecraft-inspired visual language with block-style accents, responsive layouts, and improved text contrast.
+- Reduced-motion support for relevant animations.
+- Browser-local preferences for theme, saved changelogs, and visit tracking.
 
-Discord invite statistics are collected by a **Cloudflare Worker** rather than GitHub Actions.
+## Data sources, refresh, and fallback
 
-- **Expected collection interval:** approximately every five minutes.
-- **API endpoint:** [statsdiscordmc-api.discordstatsmc.workers.dev](https://statsdiscordmc-api.discordstatsmc.workers.dev)
-- **Dashboard configuration:** `config.js`
+### Live API
 
-The five-minute interval is an expectation, not a guarantee. Collection can be delayed if the source invite cannot be reached, the upstream service fails, or the Worker encounters an issue. The dashboard includes status and diagnostic information to help identify stale or missing readings.
+The dashboard is configured to use the Cloudflare Worker API:
 
-Historical readings are stored by the Cloudflare-backed service and used to build charts and calculate changes over time. The website reads from the existing API and does not replace or reset its historical data. Gaps in collection are represented as missing data rather than being presented as continuous measurements.
+https://statsdiscordmc-api.discordstatsmc.workers.dev
 
-The front-end refresh action retrieves the latest available data from the configured API. The GitHub Actions workflows validate the website code; they are separate from the Cloudflare statistics collection process.
+The API base URL is set in `config.js`. The dashboard requests the latest statistics from the API, including the `/stats` endpoint, and uses `/refresh` for a manual refresh where supported.
 
-## Data exports
+### Saved snapshot fallback
 
-The dashboard provides downloads of the collected statistics in:
+The repository also contains `data/data.json`, a committed statistics snapshot with historical readings. The dashboard loads this local snapshot **before** waiting for the live API. It can therefore render the saved data if the API is slow, unavailable, empty, or returns no usable newer readings.
 
-- **CSV** — useful for spreadsheets and further analysis.
-- **JSON** — useful for scripts, tools, and other data processing.
-- **PNG chart images** — available from supported analytics charts and the shareable community snapshot.
+When live data is available, the dashboard merges it with the saved history, deduplicates readings, and orders them by timestamp. Existing saved history is retained as a fallback rather than being discarded just because a live request fails. API requests use a timeout so a stalled request does not keep the dashboard stuck on its loading screen.
 
-Exports contain the statistics available to the dashboard; they do not provide access to private Discord data.
+The saved snapshot is a fallback and may be older than the live API. The displayed freshness/status information should be considered when interpreting a reading.
+
+### Snapshot update workflow
+
+The repository includes `.github/workflows/update-stats.yml`, which can run on a five-minute schedule or be started manually. It runs `scripts/update-stats.mjs`, reads the `DISCORD_INVITE` repository variable, fetches public approximate member/presence counts from the Discord invite endpoint, and updates `data/data.json` when the reading changes.
+
+The workflow retains the existing history and caps the file at 105,120 readings (approximately one year at five-minute intervals). Add the repository variable `DISCORD_INVITE` with the invite URL or invite code for the server being tracked. This workflow updates the repository snapshot; it is distinct from the Cloudflare Worker API.
+
+The website does not reset the Worker’s stored history. The Worker is hosted separately from this static website repository.
+
+### Data interpretation
+
+- Discord invite counts are approximate counts supplied by Discord.
+- A five-minute schedule is an intended cadence, not a guarantee that every interval will contain a new reading.
+- If member and online counts do not change, the snapshot workflow may update the timestamp of the existing final reading instead of adding a duplicate point.
+- Missing intervals are gaps in the collected data, not evidence of zero activity.
+- Message activity, when supplied, is a relative score and not message content or a literal message count.
+- The race page's historical comparisons are collected locally from the time that browser starts recording paired counts.
+
+## Downloads and exports
+
+Depending on the page and available data, the site supports:
+
+- **CSV** statistics export for spreadsheets.
+- **JSON** statistics export for scripts and data processing.
+- **PNG** exports from supported analytics charts.
+- **PNG** Minecraft-vs-Marvel-Rivals race card.
+  
+Exports contain only information available to the public-facing site; they do not expose private Discord messages or private account information.
 
 ## Privacy and scope
 
-**This project monitors Discord invite statistics only. It does not track personal messages, read private conversations, or monitor individual Discord accounts.**
+This project monitors public Discord invite statistics. It does **not** read private messages, inspect private conversations, or track individual Discord accounts.
 
-The dashboard uses information made available through the configured Discord invite and its statistics source. It is not a Discord self-bot and does not require a user account to be monitored.
+The site uses public approximate member/presence counts from the configured Discord invite and the configured statistics API. Browser-local data includes items such as theme preference, saved changelog entries, changelog visit tracking, and the standalone race page's paired readings, achievements, records, and activity feed. These local features do not write back to the Cloudflare historical store.
 
-Message activity data, when available, is displayed as a relative score supplied by the data source. It should not be interpreted as the contents or a count of members' private messages.
-
-Dashboard panel visibility and ordering, history annotations, changelog visit tracking and bookmarks, and milestone observations are stored locally in the visitor's browser. A weekly report can be downloaded as a text file, and a shareable community snapshot can be generated as a PNG. These tools do not write back to the Cloudflare historical store. The milestone celebration also uses a local browser value to remember the last displayed member count; these local values are not a replacement for the server-side historical statistics.
+The project is an independent community tool and is not affiliated with or endorsed by Mojang, Microsoft, Discord, or Marvel.
 
 ## Removed features
 
-### Top Servers
+- **Top Servers** has been removed from the site.
+- The experimental **Community Insights** section, including its collection-health/forecast panels, milestone-history panel, weekly report, community snapshot card, and local history notes, has been removed after reliability issues.
+- The former older Growth & Activity Insights panel has also been removed. The main analytics dashboard and the separate advanced analytics tools described above remain.
 
-The Top Servers section has been removed because it was broken and could not be relied upon to work consistently. Its related pages, scripts, styles, and navigation links have also been removed from the repository.
+## Repository structure
 
-The project now focuses on the core **Minecraft Analytics** dashboard and **Minecraft Changelogs** archive.
-
----
-
-## Project structure
-
-The repository is a static website with a separate data-collection API.
-
-| File | Purpose |
+| File / folder | Purpose |
 | --- | --- |
-| `index.html` | Main Minecraft Analytics dashboard and page structure |
-| `app.js` | Dashboard rendering, charts, statistics, API refresh, milestone progress, and standard exports |
-| `analytics-plus.js` | Extended growth analytics, daily gains/losses, acceleration, anomaly detection, date comparison, milestone insights, and chart image export |
-| `site-extras.js` | Data quality, community records, growth forecasts, milestone history, period overlays, weekly reports, local annotations, share cards, dashboard layout controls, global search, and changelog timeline |
-| `site-extras.css` | Styling for the additional analytics tools, search, timeline, accessibility, and responsive controls |
-| `config.js` | API endpoint configuration |
-| `styles.css` | Core dashboard styling |
-| `minecraft-theme.css` | Minecraft dashboard theme |
-| `unified-theme.css` | Shared visual theme and layout |
-| `analytics-enhancements.css` | Analytics refinements, advanced panels, responsive styling, and milestone animations |
-| `changelogs.html` | Minecraft Changelogs page |
-| `changelogs.js` | Changelog loading, filtering, saved entries, version comparison, and safe content rendering |
-| `changelogs.css` | Changelog-specific styling and readability improvements |
-| `scripts/validate-site.mjs` | Checks expected site files, features, and API wiring |
-| `.github/workflows/validate-site.yml` | Automated JavaScript and website-structure validation |
-| `.github/workflows/update-stats.yml` | Scheduled statistics workflow configuration, if used by the repository |
+| `index.html` | Main Minecraft Analytics dashboard and sidebar navigation. |
+| `app.js` | Dashboard rendering, charts, statistics, API refresh, saved-snapshot fallback, and standard exports. |
+| `analytics-plus.js` | Daily gains/losses, growth acceleration, anomaly checks, date comparison, and chart PNG export. |
+| `styles.css` | Core dashboard styling. |
+| `minecraft-theme.css` | Minecraft visual theme. |
+| `unified-theme.css` | Shared layout and theme refinements. |
+| `analytics-enhancements.css` | Analytics presentation and milestone styling. |
+| `config.js` | Cloudflare API base URL configuration. |
+| `data/data.json` | Committed statistics snapshot and historical fallback data. |
+| `rivalry-race.js` | Sidebar race widget, Marvel Rivals invite lookup, cached rival count, and race display. |
+| `rivalry-race.css` | Shared Minecraft-themed styling for the race widget. |
+| `race.html` | Standalone shareable Minecraft vs. Marvel Rivals race page. |
+| `race-page.js` | Standalone race data loading, local history, chart, records, achievements, activity feed, forecast, effects, and exports. |
+| `race-page.css` | Standalone race page layout and pixel-game art direction. |
+| `changelogs.html` | Minecraft changelog archive page. |
+| `changelogs.js` | Changelog loading, filtering, saved entries, version comparison, and safe article rendering. |
+| `changelogs.css` | Changelog page styling and readability improvements. |
+| `site-extras.js` | Global search, release timeline, recently added updates, and changelog extras. |
+| `site-extras.css` | Search, timeline, accessibility, and changelog extra styling. |
+| `scripts/update-stats.mjs` | Fetches public invite counts and updates the committed snapshot. |
+| `scripts/validate-site.mjs` | Checks required assets, core data wiring, changelog safety features, and race-page features. |
+| `.github/workflows/update-stats.yml` | Scheduled/manual snapshot update workflow. |
+| `.github/workflows/validate-site.yml` | JavaScript syntax and website validation workflow. |
 
-The Cloudflare Worker that supplies the statistics API is hosted separately from this website repository. Historical data remains managed by that service.
+The Cloudflare Worker source code is maintained separately and is not part of this repository.
 
 ## Configuration
 
-The dashboard's API base URL is configured in `config.js`:
+Set the API base URL in `config.js`:
 
 ```js
 window.DISCORD_STATS_API = "https://statsdiscordmc-api.discordstatsmc.workers.dev";
 ```
 
-If you deploy your own compatible API, update this value to point to its base URL. The API must provide the data structure expected by the dashboard scripts, including historical readings for the long-term analytics features.
+For the GitHub Actions snapshot workflow, configure the repository variable:
 
-## Running locally
+- `DISCORD_INVITE` — the Discord invite URL or invite code for the Minecraft server being monitored.
 
-The website is made up of static HTML, CSS, and JavaScript files. You can serve the repository using any local static web server.
+The standalone race page also reads the Marvel Rivals public invite at:
 
-For example, with Python installed:
+https://discord.com/invite/marvelrivals
+
+## Run locally
+
+This is a static HTML, CSS, and JavaScript website. From the repository root, run:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open [http://localhost:8000](http://localhost:8000) in your browser.
+Then open http://localhost:8000.
 
-The dashboard's live statistics still depend on the configured Cloudflare Worker API being available.
+The live dashboard and live race still depend on their external data sources being reachable. The dashboard can use its committed snapshot as a fallback; the race page builds its paired history locally as readings are collected.
 
 ## Validation
 
-The repository includes a GitHub Actions workflow that runs on pushes and pull requests to the `main` branch, as well as manual runs.
+The repository includes a GitHub Actions validation workflow that runs on pushes and pull requests to `main`, and can also be started manually. It checks JavaScript syntax and runs:
 
-It checks JavaScript syntax for the main dashboard, extended analytics, changelog scripts, and statistics script, then runs the site-structure and API-wiring validation script. This helps catch broken scripts or missing key features before changes are considered complete.
+```bash
+node scripts/validate-site.mjs
+```
 
----
+The validation script checks required dashboard assets, local-first snapshot loading, API refresh wiring and timeout handling, changelog sanitisation and saved-entry features, global search/timeline features, the sidebar race widget, and the standalone race page's required controls and behaviours.
 
 ## Credits
 
 Created and maintained by **RyanFol**.
 
-Minecraft release notes are sourced from the official Minecraft Feedback changelog sections linked above. Discord statistics are collected from the configured invite statistics source through the project's Cloudflare Worker.
+Minecraft release notes are sourced from the official Minecraft Feedback changelog sections linked above. Discord counts are obtained from the configured invite/API sources.
 
 ---
 
-*This is an independent community analytics project and is not an official Minecraft or Discord product.*
+*This is an independent community statistics project, not an official Minecraft, Mojang, Microsoft, Discord, or Marvel product.*
