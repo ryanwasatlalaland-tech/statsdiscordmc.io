@@ -261,102 +261,96 @@
       name.textContent=item[1];desc.textContent=item[2];copy.append(name,desc);el.append(icon,copy);host.append(el);
     });
   }
+  function loadCardImage(url) {
+    return new Promise(resolve=>{
+      if(!url){resolve(null);return;}
+      const img=new Image();img.crossOrigin="anonymous";
+      img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src=url;
+    });
+  }
   async function downloadShareCard() {
     if(!(ourMembers>0)||!(rivalMembers>0)){addFeed("Share card is waiting for both member counts.","normal");return;}
     const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=630;
-    const ctx=canvas.getContext("2d");
-    if(!ctx)return;
-    const night=document.body.dataset.cycle==="night";
-    const ahead=ourMembers>rivalMembers;
+    const ctx=canvas.getContext("2d");if(!ctx)return;
+    const night=document.body.dataset.cycle==="night",ahead=ourMembers>rivalMembers;
     const difference=Math.abs(ourMembers-rivalMembers);
+    const backgroundUrl="https://images.ctfassets.net/8y6ykjruobr4/4TbGiwmx9qMD6gzC3z6Wc/a6bde24f3614bdba062ba080ed09431c/1_20_cherry1.jpg";
+    const [background,minecraftIcon,marvelIcon]=await Promise.all([
+      loadCardImage(backgroundUrl),
+      loadCardImage(byId("serverIcon")?.currentSrc||byId("serverIcon")?.src),
+      loadCardImage(byId("rivalryMarvelLogo")?.currentSrc||byId("rivalryMarvelLogo")?.src)
+    ]);
     const px=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
-    const text=(value,x,y,size,color,font)=>{ctx.fillStyle=color;ctx.font=font||("bold "+size+"px 'Press Start 2P', monospace");ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(value,x,y);};
     const fit=(value,x,y,maxWidth,size,color,fontName)=>{
       let actual=size;ctx.textAlign="center";ctx.textBaseline="middle";
-      do{ctx.font="bold "+actual+"px "+fontName;}while(ctx.measureText(value).width>maxWidth&&--actual>12);
+      ctx.font="bold "+actual+"px "+fontName;
+      while(ctx.measureText(value).width>maxWidth&&actual>12){actual--;ctx.font="bold "+actual+"px "+fontName;}
       ctx.fillStyle=color;ctx.fillText(value,x,y);
     };
-    const sky=ctx.createLinearGradient(0,0,0,630);
-    if(night){sky.addColorStop(0,"#111a3b");sky.addColorStop(.58,"#35466b");sky.addColorStop(1,"#182b35");}
-    else{sky.addColorStop(0,"#75c9f0");sky.addColorStop(.58,"#c3e7e9");sky.addColorStop(1,"#557d54");}
-    ctx.fillStyle=sky;ctx.fillRect(0,0,1200,630);
-
-    // Pixel sky: stars or sun, plus chunky clouds kept to the upper horizon.
-    if(night){
-      for(let i=0;i<46;i++){
-        const x=(i*197+53)%1160+20,y=(i*83+29)%205+18,s=i%7===0?5:3;
-        px(x,y,s,s,i%4===0?"#fff2b8":"#e8f1ff");
-      }
-      px(1000,55,52,52,"#dce8ff");px(1013,43,52,52,"#182449");
-      px(1024,91,7,7,"#aebfe0");px(1060,115,6,6,"#aebfe0");
+    // Match the live page's single Cherry Grove photograph rather than inventing a separate scene.
+    if(background){
+      const scale=Math.max(1200/background.width,630/background.height);
+      const sw=1200/scale,sh=630/scale,sx=(background.width-sw)/2,sy=(background.height-sh)/2;
+      ctx.drawImage(background,sx,sy,sw,sh,0,0,1200,630);
     }else{
-      px(1000,48,58,58,"#ffe89a");px(988,60,82,34,"rgba(255,232,154,.18)");
+      const sky=ctx.createLinearGradient(0,0,0,630);
+      sky.addColorStop(0,night?"#111a3b":"#75c9f0");sky.addColorStop(1,"#1b3026");
+      ctx.fillStyle=sky;ctx.fillRect(0,0,1200,630);
     }
-    const cloud=(x,y,s)=>{const c=night?"rgba(230,239,255,.82)":"rgba(255,255,255,.9)";
-      px(x+18*s,y,54*s,13*s,c);px(x,y+13*s,95*s,18*s,c);px(x+13*s,y+31*s,68*s,8*s,c);
-      px(x+5*s,y+27*s,10*s,4*s,night?"#b8c8e9":"#d7edf2");
+    px(0,0,1200,630,night?"rgba(5,10,30,.57)":"rgba(13,29,20,.34)");
+    // Keep the page's sky effects subtle and above the information card.
+    if(night){
+      for(let i=0;i<42;i++){const x=(i*197+53)%1180+10,y=(i*83+29)%175+12,s=i%6===0?5:3;px(x,y,s,s,"#f3f2d6");}
+      px(1000,42,45,45,"#e7efff");px(1012,34,45,45,night?"#28385b":"#75c9f0");
+    }else{
+      px(1000,42,48,48,"#ffe89a");
+    }
+    const cloud=(x,y,s)=>{const c=night?"rgba(226,237,255,.75)":"rgba(255,255,255,.78)";
+      px(x+18*s,y,54*s,13*s,c);px(x,y+13*s,95*s,18*s,c);px(x+13*s,y+31*s,68*s,8*s,c);};
+    cloud(115,55,.72);cloud(455,96,.5);cloud(790,42,.62);
+
+    // Chunky framed panel, with a dark glass finish so the photograph remains visible.
+    px(62,86,1076,466,"rgba(20,29,19,.94)");
+    px(54,78,1076,466,"#59412b");
+    px(62,86,1060,450,"rgba(17,31,20,.88)");
+    px(72,96,1040,430,"rgba(8,20,13,.58)");
+    px(62,86,1060,10,"#a77943");px(62,526,1060,10,"#a77943");
+    px(62,86,10,450,"#a77943");px(1112,86,10,450,"#a77943");
+    fit("MINECRAFT  ×  MARVEL RIVALS",600,133,950,22,"#ffe29a","'Press Start 2P', monospace");
+    fit(ahead?"MINECRAFT TAKES THE LEAD":"THE CHASE IS ON",600,194,950,34,"#fff8dc","'Press Start 2P', monospace");
+
+    // Use the actual Discord server icons currently loaded by the live race page.
+    const drawIcon=(img,cx,cy)=>{
+      ctx.save();ctx.beginPath();ctx.rect(cx-39,cy-39,78,78);ctx.clip();
+      if(img)ctx.drawImage(img,cx-39,cy-39,78,78);
+      else{px(cx-39,cy-39,78,78,"#466c37");px(cx-17,cy-15,10,10,"#142414");px(cx+7,cy-15,10,10,"#142414");px(cx-11,cy+8,22,17,"#142414");}
+      ctx.restore();ctx.strokeStyle="#fff0bd";ctx.lineWidth=5;ctx.strokeRect(cx-41.5,cy-41.5,83,83);
     };
-    cloud(105,70,.8);cloud(430,125,.55);cloud(755,54,.72);
-
-    // Distant blocky hills and cherry-grove silhouettes.
-    px(0,360,1200,110,night?"#263d4a":"#6e9b70");
-    for(let i=0;i<12;i++){
-      const x=i*112-15,h=35+(i*37)%65;
-      px(x,360-h,120,h,night?"#314d5a":"#83ad78");
-      px(x+18,360-h-20,78,24,night?"#314d5a":"#83ad78");
-    }
-    for(let i=0;i<8;i++){
-      const x=i*170+25,y=325+(i%3)*22;
-      px(x+18,y-60,16,95,night?"#283b2a":"#5b7040");
-      px(x,y-75,52,28,night?"#9a769f":"#e6a9c8");
-      px(x-12,y-50,76,27,night?"#765f8d":"#f0bdd4");
-      px(x+7,y-91,36,20,night?"#b18ba9":"#ffd9e7");
-    }
-    px(0,438,1200,192,night?"#1b3026":"#355d35");
-    px(0,438,1200,18,night?"#456d4c":"#79b84c");
-    for(let x=0;x<1200;x+=48){
-      px(x,456,24,9,night?"#304d36":"#568d3e");
-      px(x+24,474,24,8,night?"#263f30":"#477a37");
-    }
-
-    // Framed parchment-and-wood race panel.
-    px(78,105,1044,438,"#172619");
-    px(70,97,1044,438,"#3b2b1d");
-    px(78,105,1028,422,"#f0dba0");
-    px(86,113,1012,406,"#fff0bd");
-    px(78,105,1028,12,"#8d6136");px(78,515,1028,12,"#8d6136");
-    px(78,105,12,422,"#8d6136");px(1094,105,12,422,"#8d6136");
-    for(let x=96;x<1090;x+=32){px(x,121,8,3,"rgba(117,78,39,.16)");px(x+13,495,5,3,"rgba(117,78,39,.13)");}
-
-    text("MINECRAFT  ×  MARVEL RIVALS",600,151,22,"#5b4528");
-    text(ahead?"CREEPER IN THE LEAD":"THE CHASE IS ON",600,207,34,"#263b27");
-
-    // Team panels with pixel badges and strong numeric hierarchy.
-    px(125,255,420,175,"#b58a4d");px(132,262,406,161,"#d8efb0");
-    px(655,255,420,175,"#9c5b54");px(662,262,406,161,"#f3c4ad");
-    // Creeper-face badge.
-    px(166,287,54,54,"#4e963c");px(177,298,10,12,"#18291b");px(199,298,10,12,"#18291b");
-    px(184,319,14,12,"#18291b");px(177,331,8,8,"#18291b");px(197,331,8,8,"#18291b");
-    // Rivals badge: stylised red shield, drawn locally to keep the PNG self-contained.
-    px(704,287,54,54,"#a82f38");px(714,297,34,8,"#f4d7c4");px(720,305,22,22,"#f4d7c4");px(727,327,8,7,"#a82f38");
-    fit("MINECRAFT",350,300,235,20,"#315b2a","'Press Start 2P', monospace");
-    fit("MARVEL RIVALS",875,300,270,17,"#792d35","'Press Start 2P', monospace");
-    fit(format(ourMembers),337,370,350,37,"#203b22","'Press Start 2P', monospace");
-    fit(format(rivalMembers),862,370,350,37,"#57272b","'Press Start 2P', monospace");
-
-    px(250,450,700,48,"#5c452b");px(258,458,684,32,"#fff0bd");
-    fit((ahead?format(difference)+" AHEAD":format(difference)+" TO CATCH"),600,474,650,17,"#4b3a24","'Press Start 2P', monospace");
-    text("LIVE ESTIMATES  •  "+new Date().toLocaleString("en-GB"),600,566,12,"#fff2c9","bold 16px 'DM Sans', sans-serif");
-    text("STATS DISCORD MC  /  LIVE RACE",600,595,10,"#e5f5cf","bold 13px 'DM Sans', sans-serif");
-
+    px(112,246,442,190,"rgba(211,239,176,.94)");
+    px(646,246,442,190,"rgba(244,204,188,.94)");
+    px(112,246,442,9,"#8ac75b");px(646,246,442,9,"#d85b54");
+    drawIcon(minecraftIcon,177,322);drawIcon(marvelIcon,711,322);
+    fit("MINECRAFT",390,286,260,19,"#315b2a","'Press Start 2P', monospace");
+    fit("MARVEL RIVALS",925,286,310,17,"#792d35","'Press Start 2P', monospace");
+    fit(format(ourMembers),390,360,350,36,"#203b22","'Press Start 2P', monospace");
+    fit(format(rivalMembers),925,360,350,36,"#57272b","'Press Start 2P', monospace");
+    px(245,456,710,48,"#5c452b");px(253,464,694,32,"#fff0bd");
+    fit(ahead?format(difference)+" MEMBERS AHEAD":format(difference)+" MEMBERS TO CATCH",600,480,660,16,"#4b3a24","'Press Start 2P', monospace");
+    fit("LIVE ESTIMATES  •  "+new Date().toLocaleString("en-GB"),600,566,1000,14,"#fff2c9","bold 16px 'DM Sans', sans-serif");
+    fit("STATS DISCORD MC  /  LIVE RACE",600,597,1000,12,"#e5f5cf","bold 13px 'DM Sans', sans-serif");
     try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;}catch{}
-    canvas.toBlob(blob=>{
-      if(!blob){addFeed("The race card could not be generated by this browser.","normal");return;}
-      const url=URL.createObjectURL(blob),link=document.createElement("a");
-      link.href=url;link.download="minecraft-discord-race-"+new Date().toISOString().slice(0,10)+".png";
-      document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
-      addFeed("A new pixel-world race card was generated.","normal");
-    },"image/png");
+    try{
+      canvas.toBlob(blob=>{
+        if(!blob){addFeed("The race card could not be exported. Check that the background and icon images allow sharing.","normal");return;}
+        const url=URL.createObjectURL(blob),link=document.createElement("a");
+        link.href=url;link.download="minecraft-discord-race-"+new Date().toISOString().slice(0,10)+".png";
+        document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+        addFeed("Race card generated with the site background and Discord server icons.","normal");
+      },"image/png");
+    }catch(error){
+      console.warn("Race card image export failed; a cross-origin image may block canvas export.",error);
+      addFeed("The race card could not be exported because an image host blocked canvas access.","normal");
+    }
   }
   function applyPayload(payload,sourceLabel) {
     const latest=latestPoint(payload);if(!latest)return false;
