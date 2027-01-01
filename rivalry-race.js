@@ -37,6 +37,27 @@
     raceSamples.push({at:now,ours:ourMembers,rivals:marvelMembers});
     raceSamples = raceSamples.filter(x => now - x.at <= 60 * 86400000).slice(-1000);
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(raceSamples)); } catch {}
+    const previousGap = last ? Math.abs(last.rivals - last.ours) : null;
+    const currentGap = Math.abs(marvelMembers - ourMembers);
+    if (previousGap != null && previousGap - currentGap >= 10000) {
+      announceAchievement("Gap reduced by 10,000!", "Minecraft is closing in.");
+    }
+    if (ourMembers - marvelMembers >= 100000 && (!last || last.ours - last.rivals < 100000)) {
+      announceAchievement("100,000-member lead!", "A huge Overworld advantage.");
+    }
+    const milestones = [1000000, 3000000, 6000000];
+    try {
+      const reached = JSON.parse(localStorage.getItem(ACHIEVEMENT_KEY) || "[]");
+      milestones.forEach(value => {
+        const title = "Minecraft reached " + number(value) + " members!";
+        if (ourMembers >= value && !reached.includes(title)) announceAchievement(title, "Community milestone unlocked.");
+      });
+      const peak = Number(localStorage.getItem("statsdiscordmc-sidebar-race-peak") || 0);
+      if (ourMembers > peak) {
+        localStorage.setItem("statsdiscordmc-sidebar-race-peak", String(ourMembers));
+        if (peak > 0) announceAchievement("New Minecraft member record!", "A new high-water mark.");
+      }
+    } catch {}
     const leader = ourMembers > marvelMembers ? "minecraft" : ourMembers < marvelMembers ? "rivals" : "tie";
     if (previousLeader && previousLeader !== leader) {
       if (leader === "minecraft") announceAchievement("Minecraft takes the lead!", "The Creeper crossed the finish line.");
