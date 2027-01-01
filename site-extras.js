@@ -221,14 +221,14 @@ function init(){
  addStyleLink();buildSearch();buildDashboard();observeChangelogs();registerAnnotationPlugin();
  const main=document.querySelector(".analytics-page main");if(main){main.setAttribute("aria-busy","true");const skip=document.createElement("a");skip.className="site-skip-link";skip.href="#overview";skip.textContent="Skip to main content";document.body.prepend(skip)}
  document.querySelectorAll("canvas").forEach(c=>{if(!c.hasAttribute("aria-label"))c.setAttribute("aria-label",(c.closest(".panel")?.querySelector("h2")?.textContent||"Statistics")+" chart")});
+ const pickHistory=source=>{
+  if(Array.isArray(source))return source;
+  if(!source||typeof source!=="object")return [];
+  return [source.history,source.data?.history,source.result?.history,source.stats?.history,source.data,source.result].find(Array.isArray)||[];
+ };
  const enhancePayload=payload=>{
   if(!payload)return;
   try{
-   const pickHistory=source=>{
-    if(Array.isArray(source))return source;
-    if(!source||typeof source!=="object")return [];
-    return [source.history,source.data?.history,source.result?.history,source.stats?.history,source.data,source.result].find(Array.isArray)||[];
-   };
    const history=pickHistory(payload);
    // Accept the same field aliases as the core dashboard plus common wrapped Worker responses.
    const rows=history.map(p=>({
