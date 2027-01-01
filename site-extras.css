@@ -58,3 +58,15 @@ html[data-theme="light"] .site-annotation-form input{background:#fff;color:#2638
 @keyframes site-loading-shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
 @media(max-width:760px){.site-extra-grid,.site-extra-grid-wide{grid-template-columns:1fr}.site-annotation-form{grid-template-columns:1fr}.release-timeline-items{grid-template-columns:1fr}.site-search-trigger{width:100%}}
 @media(prefers-reduced-motion:reduce){.quality-track span,.analytics-page [aria-busy="true"] .chart-wrap{transition:none;animation:none}}
+
+.site-toggle-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #ffffff14}
+.site-order-controls{display:flex;gap:4px}
+.site-order-controls button{width:28px;height:27px;border:1px solid #536b4c;background:#25372a;color:#eaf5df;font-weight:900;cursor:pointer}
+.site-order-controls button:hover{background:#477d36}
+.site-skip-link{position:fixed;z-index:10000;top:8px;left:8px;transform:translateY(-150%);padding:10px 14px;background:#e6f5d9;color:#152418;font-weight:900;border:2px solid #477d36}
+.site-skip-link:focus{transform:translateY(0)}
+.analytics-page main[aria-busy="true"]>.panel,.analytics-page main[aria-busy="true"]>.grid,.analytics-page main[aria-busy="true"]>.stats{opacity:.62}
+.analytics-page .error:not(.hidden){padding:14px 16px;border:2px solid #b75b4c;background:#3a211e;color:#ffe7df;font-weight:750;line-height:1.6}
+html[data-theme="light"] .site-order-controls button{background:#e6eddf;color:#25382b;border-color:#91a78b}
+html[data-theme="light"] .site-toggle-item{border-bottom-color:#344b341e}
+@media(prefers-reduced-motion:reduce){.quality-track span{transition:none}}
