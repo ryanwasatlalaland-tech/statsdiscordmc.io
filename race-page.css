@@ -654,3 +654,72 @@ body.race-weather-snow .race-weather-label{
 @media(prefers-reduced-motion:reduce){
  .race-weather-snowflake{animation:none!important;display:none}
 }
+
+
+/* Living Overworld encounters: rare mobs, falling stars and settled snow. */
+.race-moon:before{
+ content:"";position:absolute;z-index:2;inset:0;background:#10172a;
+ clip-path:var(--moon-shadow-clip,inset(0 0 0 0));pointer-events:none;
+ transition:clip-path 1s ease;
+}
+body[data-moon-phase="new-moon"] .race-moon{opacity:.14!important;filter:none}
+.race-shooting-star-layer{
+ position:fixed;z-index:0;inset:0 0 auto;height:clamp(170px,27vh,290px);
+ overflow:hidden;pointer-events:none;
+}
+.race-shooting-star{
+ position:absolute;top:var(--star-top);left:var(--star-left);width:78px;height:3px;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.95));
+ box-shadow:0 0 5px 1px rgba(205,226,255,.8);
+ transform:rotate(35deg);transform-origin:right center;
+ animation:race-shooting-star var(--star-duration,1.4s) ease-out forwards;
+}
+.race-shooting-star:after{
+ content:"";position:absolute;right:0;top:-2px;width:7px;height:7px;
+ background:#fff;border-radius:50%;box-shadow:0 0 10px 3px rgba(205,226,255,.9);
+}
+@keyframes race-shooting-star{
+ 0%{opacity:0;translate:0 0;scale:.35}
+ 12%{opacity:1}
+ 100%{opacity:0;translate:-210px 145px;scale:1}
+}
+.race-mob-layer{position:fixed;z-index:0;inset:0;overflow:hidden;pointer-events:none}
+.race-ambient-mob{
+ position:absolute;left:var(--mob-side);bottom:var(--mob-y);display:block;
+ width:34px;height:25px;font-size:29px;line-height:1;
+ image-rendering:pixelated;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.35));
+ animation:race-mob-cross 10s linear forwards;
+}
+.race-ambient-mob.mob-bee{font-size:22px;bottom:calc(var(--mob-y) + 55px);animation-duration:8s}
+.race-ambient-mob.mob-bat{font-size:28px;bottom:calc(var(--mob-y) + 85px);animation-duration:9s}
+.race-ambient-mob.mob-enderman{
+ width:13px;height:48px;background:#171326;
+ box-shadow:inset 3px 0 #29213e,0 0 12px rgba(161,111,255,.25);
+}
+.race-ambient-mob.mob-enderman i{
+ position:absolute;top:13px;left:2px;width:3px;height:2px;background:#dc8aff;
+ box-shadow:6px 0 #dc8aff,0 0 7px 2px rgba(196,113,255,.8);
+}
+@keyframes race-mob-cross{
+ 0%{translate:0 0;opacity:0}
+ 8%,85%{opacity:1}
+ 100%{translate:calc(var(--mob-direction,1)*120vw) -8px;opacity:0}
+}
+.race-snow-cover{
+ position:fixed;z-index:0;left:0;right:0;bottom:0;height:var(--snow-depth,0px);
+ pointer-events:none;opacity:.94;
+ background:linear-gradient(180deg,#f4fbff 0%,#d9eaf5 28%,#b8d2e4 100%);
+ clip-path:polygon(0 22%,5% 16%,9% 24%,15% 12%,21% 20%,28% 9%,34% 19%,42% 11%,49% 21%,57% 8%,64% 18%,72% 10%,79% 21%,87% 12%,94% 19%,100% 9%,100% 100%,0 100%);
+ box-shadow:0 -5px 16px rgba(218,240,255,.22);
+ transition:height 1.5s ease;
+}
+.race-snow-cover:before{
+ content:"";position:absolute;inset:0 0 auto;height:5px;
+ background:repeating-linear-gradient(90deg,#fff 0 18px,#e5f4ff 18px 35px);
+ opacity:.9;
+}
+@media(prefers-reduced-motion:reduce){
+ .race-moon:before{transition:none}
+ .race-shooting-star,.race-ambient-mob{animation:none!important;display:none!important}
+ .race-snow-cover{transition:none}
+}
