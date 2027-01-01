@@ -33,16 +33,10 @@
     const server = payload?.server || {};
     const iconUrl = server.iconUrl || server.icon || "";
     const sourceIcon = byId("serverIcon");
-    const pageIcon = byId("racePageMinecraftIcon");
-    const fallback = byId("racePageMinecraftFallback");
-    if (iconUrl && sourceIcon && pageIcon) {
+    // The single visible Minecraft Discord icon lives inside #rivalryCreeper.
+    // rivalry-race.js mirrors this source image once it has loaded successfully.
+    if (iconUrl && sourceIcon && sourceIcon.src !== iconUrl) {
       sourceIcon.src = iconUrl;
-      pageIcon.src = iconUrl;
-      pageIcon.hidden = false;
-      fallback.hidden = true;
-    } else {
-      pageIcon.hidden = true;
-      fallback.hidden = false;
     }
     window.dispatchEvent(new CustomEvent("discord-member-count-updated",{detail:{members:latest.members,updatedAt:latest.time}}));
     byId("racePageStatus").textContent = `Minecraft count from ${sourceLabel} · ${latest.time ? new Date(latest.time).toLocaleString() : "latest saved reading"}`;
@@ -56,10 +50,8 @@
     const iconHash = String(guild.icon || "");
     if (/^\\d+$/.test(guildId) && /^(?:a_)?[a-f0-9]+$/i.test(iconHash)) {
       const iconUrl = `https://cdn.discordapp.com/icons/${guildId}/${iconHash}.${iconHash.startsWith("a_") ? "gif" : "png"}?size=128`;
-      byId("serverIcon").src = iconUrl;
-      byId("racePageMinecraftIcon").src = iconUrl;
-      byId("racePageMinecraftIcon").hidden = false;
-      byId("racePageMinecraftFallback").hidden = true;
+      const sourceIcon = byId("serverIcon");
+      if (sourceIcon && sourceIcon.src !== iconUrl) sourceIcon.src = iconUrl;
     }
     const count = Number(invite?.approximate_member_count);
     return Number.isFinite(count) && count > 0 ? count : null;
