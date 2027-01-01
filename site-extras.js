@@ -250,7 +250,11 @@ function init(){
   enhancePayload(payload);
   document.querySelector(".analytics-page main")?.setAttribute("aria-busy","false");
  };
- window.addEventListener("discord-stats-updated",event=>window.updateSiteExtras(event.detail));
+ window.addEventListener("discord-stats-updated",event=>{
+  // The direct callback runs first on current builds; keep the event as a fallback
+  // for older app builds without rendering the same payload twice.
+  if(event.detail!==window.__discordStatsPayload)window.updateSiteExtras(event.detail);
+ });
  window.addEventListener("discord-stats-load-failed",event=>{
   const preview=$("sharePreview"),button=$("shareCardButton");
   if(preview)preview.textContent="Statistics could not be loaded: "+String(event.detail?.message||"check the API status above.");
