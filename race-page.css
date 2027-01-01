@@ -119,3 +119,221 @@ body.race-page[data-cycle="night"] .race-page-card{border-color:rgba(145,163,220
 }
 @media(max-width:390px){.race-achievements,.race-record-grid{grid-template-columns:1fr}.race-panel{padding:14px}}
 @media(prefers-reduced-motion:reduce){.race-victory-banner,.race-celebration,.race-progress-track span{animation:none!important;transition:none!important}}
+
+
+/* Pixel-party art direction: playful, chunky, deliberately game-like */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap');
+:root{
+ --race-text:#fff8d8;--race-muted:#c6bd91;--race-line:rgba(255,224,143,.24);
+ --race-green:#8fe04e;--race-gold:#ffd45e;--race-red:#ff6868;
+}
+html{background:#182b1b}
+body.race-page{
+ padding:18px 22px 30px;
+ color:#fff8d8;
+ font-family:"Silkscreen","DM Sans",monospace;
+ background-color:#243d27;
+ background-image:
+  linear-gradient(180deg,rgba(12,25,16,.18),rgba(9,17,12,.88)),
+  repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.025) 48px 49px),
+  linear-gradient(135deg,#385c34 0%,#243d27 48%,#17291d 100%);
+}
+body.race-page:before{
+ position:fixed;inset:0;opacity:.23;
+ background-image:
+  linear-gradient(90deg,transparent 0 31px,rgba(8,19,10,.22) 32px 34px,transparent 35px 63px),
+  linear-gradient(transparent 0 31px,rgba(8,19,10,.22) 32px 34px,transparent 35px 63px);
+ background-size:64px 64px;
+ mask-image:linear-gradient(#000,transparent 92%);
+}
+body.race-page:after{
+ width:180px;height:180px;right:3%;bottom:4%;
+ border:0;transform:none;opacity:.38;
+ background:
+  linear-gradient(#6da84b 0 0) 32px 0/64px 32px no-repeat,
+  linear-gradient(#456d35 0 0) 0 32px/128px 32px no-repeat,
+  linear-gradient(#29482b 0 0) 32px 64px/128px 32px no-repeat,
+  linear-gradient(#1b3424 0 0) 64px 96px/96px 32px no-repeat;
+ box-shadow:none;
+}
+.race-page-shell{width:min(100%,1050px)}
+.race-page-header{font-family:"Silkscreen",monospace}
+.race-back-link,.race-page-footer a{color:#ffe28a;text-shadow:2px 2px #28371f}
+.race-page-live{
+ border:2px solid #8ac75b;border-radius:3px;background:#203b27;
+ color:#d9ffad;box-shadow:0 3px 0 #142719, inset 0 1px rgba(255,255,255,.12);
+ font-family:"Press Start 2P",monospace;font-size:7px;letter-spacing:0;padding:11px 12px;
+}
+.race-page-live i{border-radius:0;box-shadow:2px 0 #79d65c,-2px 0 #79d65c,0 2px #79d65c,0 -2px #79d65c}
+.race-page-hero{padding:48px 0 34px}
+.race-page-kicker{
+ color:#ffe18a;font-family:"Press Start 2P",monospace;font-size:9px;letter-spacing:0;
+ text-shadow:2px 2px #49351b;margin-bottom:22px;
+}
+.race-page-kicker span{height:4px;width:26px;background:#f3bd50;box-shadow:0 3px 0 #8d5e2a}
+.race-page-hero h1{
+ font-family:"Press Start 2P",monospace;font-size:clamp(25px,5vw,49px);
+ letter-spacing:-.09em;line-height:1.55;text-shadow:4px 5px 0 #182719,7px 8px 0 rgba(0,0,0,.25);
+}
+.race-page-hero h1 span{
+ color:#b5f078;text-shadow:4px 5px 0 #234525,7px 8px 0 rgba(0,0,0,.25);
+}
+.race-page-intro{
+ color:#f0e8c5;font-family:"Silkscreen",monospace;font-size:14px;
+ max-width:690px;line-height:1.9;margin:19px auto 30px;
+}
+.race-page-card{
+ max-width:900px;padding:clamp(15px,3vw,27px);
+ border:3px solid #d5b96b;border-radius:3px;
+ background:
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+  linear-gradient(155deg,#4a5936 0%,#35472d 48%,#283b2a 100%);
+ background-size:12px 12px,12px 12px,auto;
+ box-shadow:0 7px 0 #18271b,0 12px 0 rgba(0,0,0,.24),inset 0 0 0 3px rgba(255,244,183,.09);
+}
+.race-page-card:before{
+ top:-3px;left:18%;right:18%;height:5px;
+ background:linear-gradient(90deg,#8fdc5a 0 33%,#f3d36d 33% 66%,#e85c55 66%);
+}
+.race-page-contestants{margin:0 3px 15px}
+.race-page-side-label{
+ color:#e7f4c9;font-family:"Press Start 2P",monospace;font-size:8px;letter-spacing:0;
+ text-shadow:2px 2px #182719;
+}
+.race-page-side-label i{width:11px;height:11px;border-radius:0;box-shadow:2px 2px 0 #31512b}
+.race-page-opponent{color:#ffd0c5}
+.race-page-versus{color:#ffe18a;font-family:"Press Start 2P",monospace;font-size:8px;letter-spacing:0}
+.race-page-race{
+ border:3px solid #c7a85e!important;border-radius:3px!important;
+ background:linear-gradient(180deg,#283d2a,#1a2c20)!important;
+ box-shadow:inset 0 0 0 2px rgba(255,236,170,.09),0 4px 0 #17251a;
+}
+.race-page-race .rivalry-race-heading .race-kicker{
+ color:#ffe18a;font-family:"Press Start 2P",monospace;font-size:8px;letter-spacing:0;
+}
+.race-page-race .rivalry-race-title{
+ color:#fff6d5;font-family:"Press Start 2P",monospace;font-size:clamp(10px,1.5vw,14px);
+ line-height:1.8;text-shadow:2px 2px #172719;
+}
+.race-page-race .rivalry-track{
+ border:2px solid #8c7548;border-radius:2px;
+ background:
+  linear-gradient(180deg,rgba(255,255,255,.07),transparent 45%),
+  repeating-linear-gradient(90deg,#30452e 0 24px,#273b29 24px 26px);
+ box-shadow:inset 0 4px 8px rgba(0,0,0,.35),0 3px 0 #14251a;
+}
+.race-page-race .rivalry-track-fill{
+ background:repeating-linear-gradient(90deg,#79bd49 0 13px,#8fd45a 13px 17px);
+ box-shadow:0 0 12px rgba(143,224,78,.4);
+}
+.race-page-race .rivalry-creeper{
+ border:2px solid #b5ed78;border-radius:2px;background:#65a83f;
+ box-shadow:3px 3px 0 #203a24, inset 0 0 0 2px rgba(255,255,255,.15);
+ image-rendering:pixelated;
+}
+.race-page-race .rivalry-target{
+ border:2px solid #f08b7c;border-radius:2px;background:#9d2f35;
+ box-shadow:3px 3px 0 #421e20;
+}
+.race-page-race .rivalry-race-status{
+ color:#ffe28b;font-family:"Silkscreen",monospace;font-size:12px;
+}
+.race-page-race .rivalry-counts>div{
+ border:2px solid #796944!important;border-radius:2px!important;
+ background:#263a29!important;box-shadow:0 3px 0 #17271b;
+}
+.race-page-race .rivalry-counts span{
+ color:#d7d5aa;font-family:"Press Start 2P",monospace;font-size:7px;line-height:1.8;
+}
+.race-page-race .rivalry-counts strong{
+ color:#fff5d4;font-family:"Silkscreen",monospace;font-size:clamp(21px,3vw,29px);
+ text-shadow:2px 2px #172719;
+}
+.race-page-race .rivalry-race-foot{color:#a9c49a;font-family:"Silkscreen",monospace}
+.race-live-details{gap:12px;margin-top:15px}
+.race-detail-card{
+ border:2px solid #a18a55;border-radius:2px;
+ background:#293e2b;box-shadow:0 4px 0 #17271b,inset 0 0 0 2px rgba(255,255,255,.035);
+ padding:13px 15px;
+}
+.race-detail-card>span,.race-record-grid span{
+ color:#f2d77f;font-family:"Press Start 2P",monospace;font-size:7px;letter-spacing:0;line-height:1.8;
+}
+.race-detail-card>strong{font-family:"Silkscreen",monospace;color:#fff5d4;text-shadow:2px 2px #172719}
+.race-detail-card small{color:#c2d1ae;font-family:"Silkscreen",monospace;font-size:10px;line-height:1.7}
+.race-progress-track{height:12px;border:2px solid #111e15;border-radius:0;background:#142219}
+.race-progress-track span{border-radius:0;background:repeating-linear-gradient(90deg,#78c34c 0 12px,#a0e36a 12px 16px)}
+.race-victory-banner{
+ border:3px solid #ffe17a;border-radius:2px;background:#527e36;
+ box-shadow:0 5px 0 #243b22, inset 0 0 0 2px rgba(255,255,255,.15);
+ color:#fff6c7;font-family:"Press Start 2P",monospace;font-size:10px;line-height:2;
+}
+.race-panel{
+ border:2px solid #a58d56;border-radius:3px;
+ background:linear-gradient(145deg,#3e5133,#283b2b);
+ box-shadow:0 4px 0 #18271b,inset 0 0 0 2px rgba(255,255,255,.035);
+ padding:17px;
+}
+.race-panel-heading{margin-bottom:13px}
+.race-panel-kicker{
+ color:#ffe18a;font-family:"Press Start 2P",monospace;font-size:7px;letter-spacing:0;line-height:1.8;
+}
+.race-panel h2{
+ color:#fff5d4;font-family:"Press Start 2P",monospace;font-size:13px;
+ letter-spacing:-.06em;line-height:1.8;text-shadow:2px 2px #182719;
+}
+.race-panel-tag{
+ border:1px solid #8a9e5d;border-radius:2px;background:#283c29;
+ color:#c9ef9f;font-family:"Press Start 2P",monospace;font-size:6px;letter-spacing:0;line-height:1.7;
+}
+.race-trophy{filter:drop-shadow(2px 3px 0 #392b16)}
+.race-chart-legend{font-family:"Silkscreen",monospace;color:#e4e6bd}
+.race-panel-footnote{color:#b9c5a0;font-family:"Silkscreen",monospace;font-size:9px;line-height:1.7}
+.race-record-grid>div{
+ border:1px solid #796944;border-radius:2px;background:#293c2a;
+ box-shadow:inset 0 -3px rgba(0,0,0,.15);
+}
+.race-record-grid strong{color:#fff4d0;font-family:"Silkscreen",monospace;text-shadow:2px 2px #172719}
+.race-achievement{
+ border:1px solid #82764b;border-radius:2px;background:#2b3d2b;
+ font-family:"Silkscreen",monospace;opacity:.72;filter:none;
+}
+.race-achievement.unlocked{border-color:#a9d66d;background:#3c592f;box-shadow:inset 0 0 0 1px rgba(218,255,163,.12)}
+.race-achievement>span{border-radius:1px;background:#46533a;font-family:"Press Start 2P",monospace;font-size:10px}
+.race-achievement.unlocked>span{background:#83b94e;color:#fff7ce}
+.race-achievement strong{color:#fff4d0;font-size:10px}
+.race-achievement small{color:#c6d1ad;font-size:8px;line-height:1.55}
+.race-forecast{color:#f3ebc9;font-family:"Silkscreen",monospace;font-size:12px;line-height:1.9}
+.race-activity-feed{font-family:"Silkscreen",monospace}
+.race-feed-item{
+ border-left:4px solid #8cce54;background:#263a29;
+ box-shadow:inset 0 -2px rgba(0,0,0,.16);
+}
+.race-feed-item.event{border-left-color:#f0c85e;background:#3d3a27}
+.race-feed-item.achievement{border-left-color:#b8e86e;background:#36512e}
+.race-feed-item time{color:#b5c29b;font-size:8px}
+.race-feed-item span{color:#f1edcc;font-size:9px;line-height:1.7}
+.race-page-actions button{
+ min-height:48px;border:2px solid #a5d36d;border-radius:2px;
+ background:linear-gradient(#8dce51,#5d9d39);color:#fff9dc;
+ font-family:"Press Start 2P",monospace;font-size:8px;line-height:1.8;
+ box-shadow:0 4px 0 #315626, inset 0 1px rgba(255,255,255,.2);
+}
+.race-page-actions .race-secondary-button{
+ border:2px solid #a48a54;background:linear-gradient(#526b42,#344b32);
+ color:#fff0bd;box-shadow:0 4px 0 #1b2c1e;
+}
+.race-page-note{color:#e4e3bb;font-family:"Silkscreen",monospace;line-height:1.8}
+.race-page-footnote{color:#c3c9a7;font-family:"Silkscreen",monospace;line-height:1.8}
+.race-page-footer{border-top:2px dashed rgba(255,224,143,.32);font-family:"Silkscreen",monospace}
+@media(max-width:650px){
+ .race-page-hero h1{font-size:clamp(20px,6.3vw,34px);line-height:1.8}
+ .race-page-kicker{font-size:7px;line-height:1.8}
+ .race-panel h2{font-size:11px}
+ .race-page-side-label{font-size:7px}
+ .race-page-versus{font-size:7px}
+ .race-page-live{font-size:6px}
+ .race-page-actions button{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){body.race-page{transition:none}}
