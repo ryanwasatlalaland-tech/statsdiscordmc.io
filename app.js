@@ -539,6 +539,7 @@ function ensureGrowthInsightsPanel(){
   section.innerHTML=`
     <div class="insights-heading"><div><p class="eyebrow">Realm intelligence</p><h2>Growth & activity insights</h2><p>Daily, weekly and monthly movement calculated from your collected snapshots.</p></div><span class="insights-data-note" id="insightsCoverage">Analysing history…</span></div>
     <div class="insight-period-grid" id="insightPeriods"></div>
+    <article class="panel historical-growth-panel"><div class="panel-head"><div><h2>Lifetime member growth</h2><p>Daily closing member totals across your complete stored history. Gaps remain visible rather than being filled with invented data.</p></div><span class="metric-pill" id="growthChartCoverage">All history</span></div><div class="chart-wrap large"><canvas id="lifetimeGrowthChart" aria-label="Historical daily member totals chart" role="img"></canvas></div></article>
     <div class="insight-detail-grid">
       <article class="panel insight-panel"><div class="panel-head"><div><h2>Historical records</h2><p>Highest and lowest observed readings in stored history.</p></div></div><div id="insightRecords" class="insight-list"></div></article>
       <article class="panel insight-panel"><div class="panel-head"><div><h2>Busiest community hours</h2><p>Average online members grouped by local hour.</p></div></div><div id="insightHours" class="insight-hours"></div></article>
@@ -560,8 +561,54 @@ function periodGrowth(history,days){
   const d=memberMedianNear(previous,new Date(previous.at(-1).time).getTime(),30*60000)??Number(previous.at(-1).members);
   return {current:Math.round(b-a),previous:Math.round(d-c),diff:Math.round((b-a)-(d-c))};
 }
+function renderLifetimeGrowthChart(history){
+  const valid=history.filter(p=>Number.isFinite(new Date(p.time).getTime())&&Number.isFinite(Number(p.members)));
+  const daily=new Map();
+  for(const point of valid){
+    const date=new Date(point.time);
+    const key=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+    const existing=daily.get(key);
+    if(!existing||new Date(point.time)>new Date(existing.time)) daily.set(key,point);
+  }
+  const points=[...daily.values()].sort((a,b)=>new Date(a.time)-new Date(b.time));
+  byId("growthChartCoverage").textContent=`${fmt(points.length)} daily readings`;
+  makeChart("lifetimeGrowthChart",{
+    type:"line",
+    data:{datasets:[{
+      label:"Members",
+      data:points.map(p=>({x:new Date(p.time).getTime(),y:Number(p.members)})),
+      borderColor:"#79c95a",
+      backgroundColor:"rgba(121,201,90,.16)",
+      fill:true,
+      tension:.22,
+      pointRadius:points.length>90?0:2,
+      pointHoverRadius:6,
+      spanGaps:false
+    }]},
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      interaction:{intersect:false,mode:"nearest"},
+      plugins:{legend:{display:false},tooltip:{callbacks:{
+        title:items=>items.length?new Date(items[0].raw.x).toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric"}):"",
+        label:ctx=>`Members: ${fmt(ctx.raw.y)}`,
+        afterBody:items=>{
+          const index=points.findIndex(p=>new Date(p.time).getTime()===items[0]?.raw.x);
+          if(index<=0)return "First recorded day";
+          return `Daily change: ${signed(Number(points[index].members)-Number(points[index-1].members))}`;
+        }
+      }}},
+      scales:{
+        x:{type:"linear",grid:{display:false},ticks:{maxTicksLimit:9,callback:value=>new Date(value).toLocaleDateString(undefined,{month:"short",year:"2-digit"})}},
+        y:{beginAtZero:false,ticks:{callback:value=>Number(value).toLocaleString()},title:{display:true,text:"Total members"}}
+      }
+    }
+  });
+}
+
 function renderGrowthInsights(history){
   ensureGrowthInsightsPanel();
+  renderLifetimeGrowthChart(history);
   const periods=[["24 hours",1],["7 days",7],["30 days",30]];
   byId("insightPeriods").innerHTML=periods.map(([label,days])=>{
     const result=periodGrowth(history,days);
