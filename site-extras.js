@@ -118,7 +118,6 @@ function makeShareCard(){
  }catch(error){console.error("Could not generate community share card:",error);if(preview)preview.textContent="Could not generate the share card: "+(error.message||error)}
 }
 function downloadText(name,txt){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function makeShareCard(){const r=currentRows.at(-1);if(!r)return;const c=document.createElement("canvas");c.width=1200;c.height=630;const x=c.getContext("2d");const g=x.createLinearGradient(0,0,1200,630);g.addColorStop(0,"#14271b");g.addColorStop(1,"#263b32");x.fillStyle=g;x.fillRect(0,0,1200,630);x.strokeStyle="#75bd55";x.lineWidth=12;x.strokeRect(24,24,1152,582);x.fillStyle="#b9e68a";x.font="bold 26px sans-serif";x.fillText("MINECRAFT COMMUNITY PULSE",72,105);x.fillStyle="#f3f7e9";x.font="bold 66px sans-serif";x.fillText(fmt(r.members)+" MEMBERS",72,235);x.fillStyle="#9de6c0";x.font="bold 38px sans-serif";x.fillText(fmt(r.online)+" ONLINE NOW",76,310);const w=currentReport?.week;x.fillStyle="#e9f1d9";x.font="28px sans-serif";x.fillText("7-day growth: "+(w===null||w===undefined?"—":(w>0?"+":"")+fmt(w)),76,395);x.fillStyle="#a9bea9";x.font="20px sans-serif";x.fillText("Updated "+r.time.toLocaleString("en-GB"),76,520);x.fillText("statsdiscordmc.io · Independent community statistics",76,560);const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="minecraft-community-pulse.png";a.click();$("sharePreview").textContent="Share card generated. The PNG download should now be available."}
 function registerAnnotationPlugin(){if(!window.Chart||window.__realmAnnotationPlugin)return;Chart.register({id:"realmAnnotations",afterDatasetsDraw(chart){if(!["memberChart","lifetimeGrowthChart"].includes(chart.canvas?.id))return;const notes=store.get("minecraft-stats-annotations",[]);if(!notes.length)return;const scale=chart.scales?.x,area=chart.chartArea;if(!scale||!area)return;const ctx=chart.ctx;ctx.save();ctx.beginPath();ctx.rect(area.left,area.top,area.right-area.left,area.bottom-area.top);ctx.clip();notes.forEach(note=>{const time=new Date(note.date+"T12:00:00").getTime(),x=scale.getPixelForValue(time);if(!Number.isFinite(x)||x<area.left||x>area.right)return;ctx.strokeStyle="#e7c45e";ctx.fillStyle="#f5d978";ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x,area.top);ctx.lineTo(x,area.bottom);ctx.stroke();ctx.setLineDash([]);ctx.font="bold 10px sans-serif";ctx.fillText(String(note.label).slice(0,22),Math.min(x+4,area.right-110),area.top+13)});ctx.restore()}});window.__realmAnnotationPlugin=true}
 function renderAnnotations(){const host=$("annotationList");if(!host)return;host.replaceChildren();const items=store.get("minecraft-stats-annotations",[]).slice().sort((a,b)=>b.date.localeCompare(a.date));if(!items.length)addRow(host,"No annotations yet","Add your first event","Notes are stored only in this browser.");else items.forEach(item=>{const row=document.createElement("div");row.className="site-record";const a=document.createElement("span"),b=document.createElement("strong"),c=document.createElement("button");a.textContent=item.date;b.textContent=item.label;c.type="button";c.textContent="Remove";c.className="site-remove-note";c.addEventListener("click",()=>{const all=store.get("minecraft-stats-annotations",[]);all.splice(all.findIndex(x=>x.createdAt===item.createdAt),1);store.set("minecraft-stats-annotations",all);renderAnnotations()});row.append(a,b,c);host.append(row)});if(window.Chart){["memberChart","lifetimeGrowthChart"].forEach(id=>{const chart=Chart.getChart(id);if(chart)chart.draw()})}}
 function renderDashboard(rows){
@@ -226,20 +225,24 @@ function init(){
   if(!payload)return;
   try{
    const history=Array.isArray(payload.history)?payload.history:Array.isArray(payload)?payload:[];
-   const rows=history.map(p=>({time:date(p.time||p.timestamp||p.date||p.createdAt),members:Number(p.members??p.memberCount),online:Number(p.online??p.onlineCount??0)}))
-    .filter(p=>p.time&&Number.isFinite(p.members)&&Number.isFinite(p.online)).sort((a,b)=>a.time-b.time);
+   // Match the main dashboard's complete history schema, including legacy
+   // snake_case fields. The API and local collector have used both formats.
+   const rows=history.map(p=>({
+    time:date(p.time??p.timestamp??p.date??p.createdAt),
+    members:Number(String(p.members??p.memberCount??p.member_count??"").replaceAll(",","")),
+    online:Number(String(p.online??p.onlineCount??p.presenceCount??p.online_count??0).replaceAll(",",""))
+   })).filter(p=>p.time&&Number.isFinite(p.members)&&Number.isFinite(p.online))
+    .sort((a,b)=>a.time-b.time);
    if(rows.length){renderDashboard(rows);buildDashboardToggles()}
   }catch(error){console.warn("Realm intelligence panels could not update",error)}
  };
  window.addEventListener("discord-stats-updated",event=>enhancePayload(event.detail));
- const base=window.render;
- if(typeof base==="function")window.render=function(payload){
-  let result;
-  try{result=base(payload)}finally{document.querySelector(".analytics-page main")?.setAttribute("aria-busy","false")}
-  enhancePayload(payload);
-  return result;
- };
- // The API may have responded before this enhancement script finished initialising.
+ // The main app publishes only after its own renderer accepts the payload.
+ // Replay the latest successful payload in case it arrived before this script.
+ window.addEventListener("discord-stats-updated",event=>{
+  enhancePayload(event.detail);
+  document.querySelector(".analytics-page main")?.setAttribute("aria-busy","false");
+ });
  if(window.__discordStatsPayload)enhancePayload(window.__discordStatsPayload);
  const originalSearch=$("changelogSearch");originalSearch?.addEventListener("input",()=>setTimeout(highlightSearchMatches,0));
  document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement?.tagName||"")){e.preventDefault();if($("globalSearchDialog")&&!$("globalSearchDialog").open)$("globalSearchDialog").showModal();$("globalSearchInput")?.focus()}});
