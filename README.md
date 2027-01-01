@@ -45,6 +45,11 @@ Additional panels make it easier to understand longer-term trends and unusual ch
 - **Custom date-range comparison**, allowing historical periods to be selected and compared.
 - **Milestone tracking**, with progress towards member targets up to **6 million**.
 - **PNG chart export** for saving chart visuals.
+- **Data quality score** estimating coverage against the expected five-minute collection cadence.
+- **Community records** for highest member count, online peak, biggest daily gain/loss, and recent growth direction.
+- **Growth forecasting** with conservative, expected, and optimistic milestone estimates based on recent 7-day and 30-day rates.
+- **Period overlay** comparing the latest seven days with the previous week.
+- **Milestone history** recording milestone crossings observed by the browser from the time tracking is enabled.
 
 The top status banner also shows progress towards the next member milestone. When a new milestone is crossed, the dashboard can display a Minecraft-style celebration with a glowing banner, pixel particles, and an animated notification. The previous count is stored locally in the browser to avoid replaying the same celebration on every refresh. Reduced-motion preferences are respected.
 
@@ -64,7 +69,9 @@ The changelog page collects Minecraft update information and makes it easier to 
 - A **Latest entry** shortcut that takes you directly to the newest changelog.
 - Save and unsave individual entries, with a saved-only filter. Saved entries are stored locally in the browser.
 - **Version comparison**, allowing two entries to be selected and their additions and removals compared.
-- Recently added entry indicators.
+- Recently added entry indicators, plus a release timeline and a count of entries added since the previous visit.
+- Direct share links to individual versions and highlighted matching search terms.
+- Global search across dashboard sections and the changelog archive.
 - Improved expanded-entry readability, clearer text contrast, and a Minecraft-inspired parchment and block styling.
 
 Changelog article content is sanitised before it is displayed, with unsafe elements and attributes removed and links restricted to safe HTTPS destinations.
@@ -93,7 +100,7 @@ The dashboard provides downloads of the collected statistics in:
 
 - **CSV** — useful for spreadsheets and further analysis.
 - **JSON** — useful for scripts, tools, and other data processing.
-- **PNG chart images** — available from supported analytics charts.
+- **PNG chart images** — available from supported analytics charts and the shareable community snapshot.
 
 Exports contain the statistics available to the dashboard; they do not provide access to private Discord data.
 
@@ -105,7 +112,7 @@ The dashboard uses information made available through the configured Discord inv
 
 Message activity data, when available, is displayed as a relative score supplied by the data source. It should not be interpreted as the contents or a count of members' private messages.
 
-Some interface preferences and changelog bookmarks are stored locally in the visitor's browser. The milestone celebration also uses a local browser value to remember the last displayed member count; these local values are not a replacement for the server-side historical statistics.
+Dashboard panel visibility and ordering, history annotations, changelog visit tracking and bookmarks, and milestone observations are stored locally in the visitor's browser. A weekly report can be downloaded as a text file, and a shareable community snapshot can be generated as a PNG. These tools do not write back to the Cloudflare historical store. The milestone celebration also uses a local browser value to remember the last displayed member count; these local values are not a replacement for the server-side historical statistics.
 
 ## Removed features
 
@@ -126,6 +133,8 @@ The repository is a static website with a separate data-collection API.
 | `index.html` | Main Minecraft Analytics dashboard and page structure |
 | `app.js` | Dashboard rendering, charts, statistics, API refresh, milestone progress, and standard exports |
 | `analytics-plus.js` | Extended growth analytics, daily gains/losses, acceleration, anomaly detection, date comparison, milestone insights, and chart image export |
+| `site-extras.js` | Data quality, community records, growth forecasts, milestone history, period overlays, weekly reports, local annotations, share cards, dashboard layout controls, global search, and changelog timeline |
+| `site-extras.css` | Styling for the additional analytics tools, search, timeline, accessibility, and responsive controls |
 | `config.js` | API endpoint configuration |
 | `styles.css` | Core dashboard styling |
 | `minecraft-theme.css` | Minecraft dashboard theme |
