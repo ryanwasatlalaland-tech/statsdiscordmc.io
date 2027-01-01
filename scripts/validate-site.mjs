@@ -23,9 +23,9 @@ for (const feature of ["qualityScore","periodOverlayChart","growthForecast","mil
   assert.ok(extras.includes(feature), `Missing site extra: ${feature}`);
 }
 
-assert.equal((extras.match(/function makeShareCard\\(\\)/g) || []).length, 1, "Share card must have exactly one implementation");
+assert.equal((extras.match(/function makeShareCard\(\)/g) || []).length, 1, "Share card must have exactly one implementation");
 assert.match(extras, /member_count/);
 assert.match(extras, /online_count/);
 assert.match(extras, /discord-stats-updated/);
-assert.match(app, /window\\.__discordStatsPayload = payload/);
+assert.match(app, /window\.__discordStatsPayload = payload/);
 console.log("Website validation passed.");
