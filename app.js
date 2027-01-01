@@ -564,6 +564,7 @@ function render(payload) {
   // Keep the headline milestone visible in the top status banner.
   const milestoneTargets = [1000,2500,5000,10000,25000,50000,100000,250000,500000,750000,1000000,1500000,2000000,3000000,4000000,5000000,6000000];
   const currentMembers = Number(latest.members);
+  window.dispatchEvent(new CustomEvent("discord-member-count-updated", {detail:{members:currentMembers, updatedAt:latest.time}}));
   const nextMilestone = milestoneTargets.find(target => target > currentMembers);
   const previousMilestone = [...milestoneTargets].reverse().find(target => target <= currentMembers) || 0;
   const milestoneText = byId("bannerMilestoneText");
