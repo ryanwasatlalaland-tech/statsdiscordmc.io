@@ -8,7 +8,7 @@ const app = read("app.js");
 const archive = read("changelogs.js");
 const extras = read("site-extras.js");
 
-for (const asset of ["analytics-plus.js", "site-extras.js", "site-extras.css", "config.js"]) {
+for (const asset of ["analytics-plus.js", "site-extras.js", "site-extras.css", "config.js", "rivalry-race.js", "rivalry-race.css"]) {
   assert.ok(index.includes(asset), `Missing dashboard asset: ${asset}`);
 }
 for (const asset of ["site-extras.js", "site-extras.css"]) {
@@ -39,4 +39,8 @@ for (const feature of ["Community insights", "qualityScore", "growthForecast", "
   assert.ok(!extras.includes(feature), `Removed insights code remains in site-extras.js: ${feature}`);
 }
 
+for (const feature of ["rivalryRace", "rivalryTrackFill", "rivalryCreeper", "marvelrivals"]) {
+  assert.ok(index.includes(feature) || app.includes(feature), `Missing sidebar rivalry race feature: ${feature}`);
+}
+assert.ok(app.includes("discord-member-count-updated"), "The live member count must be sent to the rivalry widget.");
 console.log("Website validation passed.");
