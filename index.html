@@ -105,8 +105,12 @@
     </section>
 
     <section class="status-banner" id="statusBanner">
-      <div><i class="pulse" id="bannerDot"></i><strong id="bannerStatus">Checking tracker</strong></div>
-      <span id="bannerAge">Waiting for data…</span>
+      <div class="status-live"><i class="pulse" id="bannerDot"></i><strong id="bannerStatus">Checking tracker</strong></div>
+      <div class="status-milestone" aria-live="polite" aria-label="Member milestone progress">
+        <div class="status-milestone-copy"><span class="milestone-kicker">Next member milestone</span><strong id="bannerMilestoneText">Loading milestone…</strong></div>
+        <div class="status-milestone-track" role="progressbar" aria-label="Progress to next member milestone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bannerMilestoneProgress"><span id="bannerMilestoneFill"></span></div>
+      </div>
+      <span class="status-age" id="bannerAge">Waiting for data…</span>
     </section>
     <div class="error hidden" id="errorBox"></div>
 
