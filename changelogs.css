@@ -432,3 +432,50 @@ html[data-theme="light"] .changelog-page .changelog-body td{background:#202a2d!i
  .changelog-page .article-footer{gap:13px}
  .changelog-page .article-footer a{width:100%;justify-content:center}
 }
+
+
+/* Expanded card header: force high-contrast text over the dark stone surface */
+.changelog-page .changelog-card[open]>summary,
+.changelog-page .changelog-card[open]>summary .changelog-summary-main,
+.changelog-page .changelog-card[open]>summary .changelog-summary-main h2,
+.changelog-page .changelog-card[open]>summary .changelog-summary-main p,
+.changelog-page .changelog-card[open]>summary .changelog-summary-meta,
+.changelog-page .changelog-card[open]>summary .changelog-summary-meta time{
+  color:#f4f7ed!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+.changelog-page .changelog-card[open]>summary .changelog-summary-main h2{
+  font-size:clamp(20px,2.2vw,25px)!important;
+  font-weight:850!important;
+  line-height:1.35!important;
+  letter-spacing:-.025em;
+}
+.changelog-page .changelog-card[open]>summary .changelog-summary-main p{
+  color:#d5e1d6!important;
+  font-size:14px!important;
+  font-weight:500!important;
+  line-height:1.7!important;
+  margin-top:10px!important;
+  max-width:1050px;
+}
+.changelog-page .changelog-card[open]>summary .changelog-summary-meta{
+  color:#d5e1d6!important;
+  font-size:12px!important;
+  font-weight:700!important;
+}
+.changelog-page .changelog-card[open]>summary .edition-badge.java{
+  background:#397b3d!important;color:#fff!important;border-color:#8acb78!important;
+}
+.changelog-page .changelog-card[open]>summary .edition-badge.bedrock{
+  background:#286b91!important;color:#fff!important;border-color:#82c9ed!important;
+}
+.changelog-page .changelog-card[open]>summary .track-badge.snapshot{
+  background:#70408e!important;color:#fff!important;border-color:#d0a2ed!important;
+}
+.changelog-page .changelog-card[open]>summary .track-badge.beta-preview{
+  background:#276b83!important;color:#fff!important;border-color:#8bd5e8!important;
+}
+.changelog-page .changelog-card[open]>summary .hotfix-badge{
+  background:#85501e!important;color:#fff!important;border-color:#e8b56d!important;
+}
