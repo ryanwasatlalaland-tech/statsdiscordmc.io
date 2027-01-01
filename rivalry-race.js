@@ -9,12 +9,110 @@
   let marvelMembers = null;
   let marvelUpdatedAt = null;
   let marvelIconUrl = null;
+  let minecraftUpdatedAt = null;
   let lastAttempt = 0;
+  let soundEnabled = false;
+  let previousLeader = null;
+  let raceSamples = readRaceSamples();
   let requestInFlight = null;
 
   const byId = id => document.getElementById(id);
   const number = value => Number(value || 0).toLocaleString();
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+  const HISTORY_KEY = "statsdiscordmc-sidebar-race-history-v1";
+  const ACHIEVEMENT_KEY = "statsdiscordmc-sidebar-race-achievements-v1";
+
+  function readRaceSamples() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      return Array.isArray(saved) ? saved.filter(x => Number.isFinite(x.at) && x.ours > 0 && x.rivals > 0).slice(-1000) : [];
+    } catch { return []; }
+  }
+
+  function saveRaceSample() {
+    if (!(ourMembers > 0) || !(marvelMembers > 0)) return;
+    const now = Date.now(), last = raceSamples[raceSamples.length - 1];
+    if (last && now - last.at < 4 * 60 * 1000) return;
+    raceSamples.push({at:now,ours:ourMembers,rivals:marvelMembers});
+    raceSamples = raceSamples.filter(x => now - x.at <= 60 * 86400000).slice(-1000);
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(raceSamples)); } catch {}
+    const leader = ourMembers > marvelMembers ? "minecraft" : ourMembers < marvelMembers ? "rivals" : "tie";
+    if (previousLeader && previousLeader !== leader) {
+      if (leader === "minecraft") announceAchievement("Minecraft takes the lead!", "The Creeper crossed the finish line.");
+      else if (leader === "tie") showToast("IT'S A TIE! The race is neck and neck.");
+      else showToast("Marvel Rivals has retaken the lead.");
+    }
+    previousLeader = leader;
+    updateCatchup();
+  }
+
+  function showToast(message) {
+    const toast = byId("rivalryToast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    toast.classList.remove("is-visible");
+    void toast.offsetWidth;
+    toast.classList.add("is-visible");
+    window.clearTimeout(showToast.timer);
+    showToast.timer = window.setTimeout(() => { toast.classList.remove("is-visible"); toast.hidden = true; }, 4200);
+  }
+
+  function announceAchievement(title, detail) {
+    const achievement = byId("rivalryAchievement");
+    if (achievement) achievement.textContent = title;
+    showToast("✦ ACHIEVEMENT UNLOCKED · " + title + " " + (detail || ""));
+    try {
+      const seen = JSON.parse(localStorage.getItem(ACHIEVEMENT_KEY) || "[]");
+      if (!seen.includes(title)) { seen.push(title); localStorage.setItem(ACHIEVEMENT_KEY, JSON.stringify(seen)); }
+    } catch {}
+    if (soundEnabled) playRaceSound();
+  }
+
+  function playRaceSound() {
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      const ctx = new Audio();
+      [659.25, 783.99, 987.77].forEach((hz, i) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain(), start = ctx.currentTime + i * .11;
+        osc.type = "square"; osc.frequency.value = hz;
+        gain.gain.setValueAtTime(.0001, start);
+        gain.gain.exponentialRampToValueAtTime(.045, start + .015);
+        gain.gain.exponentialRampToValueAtTime(.0001, start + .13);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(start); osc.stop(start + .14);
+      });
+      window.setTimeout(() => ctx.close(), 700);
+    } catch {}
+  }
+
+  function updateCatchup() {
+    const output = byId("rivalryCatchup");
+    if (!output) return;
+    if (ourMembers >= marvelMembers && ourMembers > 0) { output.textContent = "Minecraft is in the lead!"; return; }
+    const recent = raceSamples.filter(x => Date.now() - x.at <= 7 * 86400000);
+    if (recent.length < 2 || recent[recent.length - 1].at - recent[0].at < 86400000) {
+      output.textContent = "Collecting 24h+ of paired readings";
+      return;
+    }
+    const first = recent[0], last = recent[recent.length - 1];
+    const days = (last.at - first.at) / 86400000;
+    const daily = ((last.ours - first.ours) - (last.rivals - first.rivals)) / days;
+    const gap = last.rivals - last.ours;
+    if (daily <= 0) { output.textContent = "Gap isn't closing yet"; return; }
+    const remaining = gap / daily;
+    if (!Number.isFinite(remaining) || remaining > 3650) { output.textContent = "Trend too uncertain"; return; }
+    output.textContent = "About " + Math.max(1, Math.round(remaining)) + " days at recent pace";
+  }
+
+  function updateDayNight() {
+    const hour = new Date().getHours(), night = hour < 6 || hour >= 18;
+    const race = byId("rivalryRace");
+    if (race) race.dataset.cycle = night ? "night" : "day";
+    const label = byId("rivalryDayNight");
+    if (label) label.textContent = night ? "Overworld · Night" : "Overworld · Day";
+  }
 
   function readCachedMarvelCount() {
     try {
@@ -70,6 +168,10 @@
     ourCount.textContent = ourMembers == null ? "—" : number(ourMembers);
     theirCount.textContent = marvelMembers == null ? "—" : number(marvelMembers);
     freshness.textContent = freshnessLabel();
+    const progressLabel = byId("rivalryProgressPercent");
+    const gapLabel = byId("rivalryGapLabel");
+    const bothFreshness = byId("rivalryBothFreshness");
+    if (bothFreshness) bothFreshness.textContent = "Minecraft " + (minecraftUpdatedAt ? new Date(minecraftUpdatedAt).toLocaleTimeString("en-GB", {hour:"2-digit",minute:"2-digit"}) : "—") + " · Rivals " + (marvelUpdatedAt ? new Date(marvelUpdatedAt).toLocaleTimeString("en-GB", {hour:"2-digit",minute:"2-digit"}) : "—");
     window.dispatchEvent(new CustomEvent("discord-rival-count-updated", {
       detail: {members: marvelMembers, updatedAt: marvelUpdatedAt, cached: true}
     }));
@@ -88,20 +190,29 @@
       status.textContent = ourMembers > 0 ? "Creeper is gearing up…" : "Waiting for our member count…";
       fill.style.width = "0%";
       creeper.style.left = "0%";
+      if (progressLabel) progressLabel.textContent = "—";
+      if (gapLabel) gapLabel.textContent = "Waiting for both member counts";
       return;
     }
 
     const ratio = ourMembers / marvelMembers;
     const progress = clamp(ratio * 82, 0, 82);
+    if (progressLabel) progressLabel.textContent = (ratio * 100).toFixed(1) + "%";
+    if (gapLabel) gapLabel.textContent = ourMembers >= marvelMembers ? number(ourMembers - marvelMembers) + " ahead" : number(marvelMembers - ourMembers) + " to catch";
     const race = byId("rivalryRace");
     race?.classList.toggle("is-close", ratio >= 0.9 && ratio <= 1.1);
     race?.classList.toggle("is-winning", ourMembers > marvelMembers);
+    race?.classList.toggle("is-sprinting", ratio >= 0.8 && ratio < 1);
+    race?.classList.toggle("is-exploding", ratio >= 0.97 && ratio <= 1.03);
     fill.style.width = `${progress}%`;
     creeper.style.left = `${progress}%`;
     const difference = Math.abs(ourMembers - marvelMembers);
 
     if (ourMembers > marvelMembers) {
       status.textContent = `WE'VE OVERTAKEN THEM! ${number(difference)} members ahead 🎉`;
+      const achievement = byId("rivalryAchievement");
+      if (achievement) achievement.textContent = "Creeper takes the crown!";
+      
       status.classList.add("is-winning");
       byId("rivalryRace")?.classList.add("is-winning");
     } else if (ourMembers === marvelMembers) {
@@ -113,6 +224,7 @@
       status.classList.remove("is-winning");
       byId("rivalryRace")?.classList.remove("is-winning");
     }
+    saveRaceSample();
   }
 
   async function refreshMarvelCount(force = false) {
@@ -161,6 +273,7 @@
     const count = Number(event.detail?.members);
     if (Number.isFinite(count) && count > 0) {
       ourMembers = count;
+      minecraftUpdatedAt = event.detail?.updatedAt ? new Date(event.detail.updatedAt).getTime() : Date.now();
       render();
     }
   });
@@ -175,6 +288,21 @@
     }
     syncMinecraftServerIcon();
     render();
+    const expand = byId("rivalryExpandToggle"), extra = byId("rivalryExtra");
+    expand?.addEventListener("click", () => {
+      const open = expand.getAttribute("aria-expanded") !== "true";
+      expand.setAttribute("aria-expanded", String(open));
+      expand.textContent = open ? "－ Hide race details" : "＋ Race details";
+      if (extra) extra.hidden = !open;
+    });
+    byId("rivalrySoundToggle")?.addEventListener("click", event => {
+      soundEnabled = !soundEnabled;
+      event.currentTarget.setAttribute("aria-pressed", String(soundEnabled));
+      event.currentTarget.textContent = soundEnabled ? "♫ Sound: on" : "♫ Sound: off";
+      if (soundEnabled) playRaceSound();
+    });
+    updateDayNight();
+    window.setInterval(updateDayNight, 60000);
     refreshMarvelCount(true);
     window.setInterval(() => refreshMarvelCount(), REFRESH_MS);
   }, {once:true});
