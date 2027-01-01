@@ -8,6 +8,7 @@
   let ourMembers = null;
   let marvelMembers = null;
   let marvelUpdatedAt = null;
+  let marvelIconUrl = null;
   let lastAttempt = 0;
   let requestInFlight = null;
 
@@ -21,6 +22,7 @@
       if (Number.isFinite(Number(saved?.count)) && Number(saved.count) > 0) {
         marvelMembers = Number(saved.count);
         marvelUpdatedAt = Number(saved.savedAt) || null;
+        marvelIconUrl = typeof saved.iconUrl === "string" ? saved.iconUrl : null;
       }
     } catch {}
   }
@@ -43,11 +45,23 @@
     const fill = byId("rivalryTrackFill");
     const creeper = byId("rivalryCreeper");
     const freshness = byId("rivalryRaceFreshness");
+    const logo = byId("rivalryMarvelLogo");
+    const wordmark = byId("rivalryMarvelWordmark");
     if (!status || !ourCount || !theirCount || !fill || !creeper || !freshness) return;
 
     ourCount.textContent = ourMembers == null ? "—" : number(ourMembers);
     theirCount.textContent = marvelMembers == null ? "—" : number(marvelMembers);
     freshness.textContent = freshnessLabel();
+    if (logo && wordmark) {
+      if (marvelIconUrl) {
+        logo.src = marvelIconUrl;
+        logo.hidden = false;
+        wordmark.hidden = true;
+      } else {
+        logo.hidden = true;
+        wordmark.hidden = false;
+      }
+    }
 
     if (!(ourMembers > 0) || !(marvelMembers > 0)) {
       status.textContent = ourMembers > 0 ? "Creeper is gearing up…" : "Waiting for our member count…";
@@ -99,8 +113,13 @@
 
         marvelMembers = count;
         marvelUpdatedAt = Date.now();
+        const guildId = String(invite?.guild?.id || "");
+        const iconHash = String(invite?.guild?.icon || "");
+        marvelIconUrl = /^\d+$/.test(guildId) && /^(?:a_)?[a-f0-9]+$/i.test(iconHash)
+          ? `https://cdn.discordapp.com/icons/${guildId}/${iconHash}.${iconHash.startsWith("a_") ? "gif" : "png"}?size=64`
+          : null;
         try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify({count, savedAt:marvelUpdatedAt}));
+          localStorage.setItem(CACHE_KEY, JSON.stringify({count, savedAt:marvelUpdatedAt, iconUrl:marvelIconUrl}));
         } catch {}
       } catch (error) {
         console.warn("Marvel Rivals invite count unavailable; retaining the last saved estimate.", error);
