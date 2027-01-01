@@ -1,0 +1,48 @@
+:root{color-scheme:dark;--race-bg:#09110c;--race-panel:#121d15;--race-text:#f2f7ed;--race-muted:#a4b4a5;--race-line:rgba(196,225,187,.15)}
+*{box-sizing:border-box}
+body.race-page{margin:0;min-height:100vh;color:var(--race-text);font:500 15px/1.55 "DM Sans",system-ui,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(91,151,59,.28),transparent 52%),linear-gradient(180deg,#0b160e,#070b08 72%);padding:24px}
+.race-page-shell{width:min(100%,920px);margin:0 auto}
+.race-page-header,.race-page-footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.race-back-link,.race-page-footer a{color:#c6e5b7;text-decoration:none;font-weight:750}
+.race-back-link:hover,.race-page-footer a:hover{text-decoration:underline}
+.race-page-live{display:flex;align-items:center;gap:9px;color:#b9e69e;font-size:11px;font-weight:900;letter-spacing:.14em}
+.race-page-live i{width:8px;height:8px;border-radius:50%;background:#79d65c;box-shadow:0 0 12px #79d65c}
+.race-page-hero{text-align:center;padding:clamp(38px,8vh,82px) 0 36px}
+.race-page-kicker{margin:0 0 12px;color:#a9d28e;font-size:11px;font-weight:900;letter-spacing:.2em}
+.race-page-hero h1{margin:0;font-size:clamp(34px,7vw,66px);font-weight:900;letter-spacing:-.065em;line-height:1.08}
+.race-page-hero h1 span{color:#8ebd70}
+.race-page-intro{max-width:590px;margin:17px auto 32px;color:var(--race-muted);font-size:clamp(14px,2vw,17px)}
+.race-page-card{max-width:760px;margin:0 auto;padding:clamp(18px,4vw,34px);text-align:left;border:1px solid var(--race-line);border-radius:8px;background:linear-gradient(145deg,rgba(31,53,34,.86),rgba(12,21,15,.97));box-shadow:0 24px 80px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.05)}
+.race-page-matchup{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin-bottom:25px}
+.race-page-team{display:flex;align-items:center;gap:12px;min-width:0;color:inherit;text-decoration:none}
+.race-page-team img,.race-page-team-fallback{width:52px;height:52px;flex:none;object-fit:cover;border-radius:10px;border:2px solid rgba(195,225,180,.28);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.race-page-team img[hidden]{display:none}
+.race-page-team-fallback{display:grid;place-items:center;background:#5b9a3d;color:white;font-weight:1000;font-size:22px}
+.race-page-marvel-fallback{background:#b51f32;font-size:17px}
+.race-page-team div{min-width:0}
+.race-page-team strong,.race-page-team small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.race-page-team strong{font-size:15px;font-weight:900}
+.race-page-team small{margin-top:3px;color:var(--race-muted);font-size:11px}
+.race-page-versus{color:#a7ba9e;font-size:12px;font-weight:1000;letter-spacing:.12em}
+.race-page-race{display:block!important;width:100%;padding:18px 16px 15px}
+.race-page-race .rivalry-race-title{font-size:15px}
+.race-page-race .rivalry-track{height:70px}
+.race-page-race .rivalry-creeper{width:36px;height:36px}
+.race-page-race .rivalry-target{width:42px;height:34px;top:35px}
+.race-page-race .rivalry-target img{width:34px;height:34px}
+.race-page-race .rivalry-track-fill{top:33px}
+.race-page-race .rivalry-race-status{font-size:13px;min-height:30px}
+.race-page-race .rivalry-counts span{font-size:10px}
+.race-page-race .rivalry-counts strong{font-size:20px}
+.race-page-race .rivalry-race-foot{font-size:10px}
+.race-page-actions{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.race-page-actions button{min-height:43px;padding:0 18px;border:1px solid #78a95b;border-radius:4px;background:#5b963e;color:#fff;font:800 13px "DM Sans",sans-serif;cursor:pointer}
+.race-page-actions button:hover{filter:brightness(1.12)}
+.race-page-actions .race-secondary-button{background:#1c2b20;border-color:#496348;color:#dcebd4}
+.race-page-note{text-align:center;min-height:20px;margin:12px 0 0;color:#93a692;font-size:11px}
+.race-page-footnote{max-width:680px;margin:22px auto 0;color:#819184;font-size:11px;text-align:center}
+.race-page-footer{padding:20px 0;border-top:1px solid var(--race-line);color:#829284;font-size:12px}
+.race-page-source-icon{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.race-page-source-icon[hidden]{display:none}
+@media(max-width:560px){body.race-page{padding:17px}.race-page-matchup{grid-template-columns:1fr;gap:12px}.race-page-versus{padding-left:64px}.race-page-team img,.race-page-team-fallback{width:46px;height:46px}.race-page-footer{align-items:flex-start;flex-direction:column}.race-page-live{font-size:9px}.race-page-actions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
