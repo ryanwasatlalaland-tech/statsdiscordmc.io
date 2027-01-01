@@ -1,0 +1,16 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+const read = path => fs.readFileSync(path, "utf8");
+const index = read("index.html");
+const app = read("app.js");
+const archive = read("changelogs.js");
+assert.match(index, /analytics-plus\.js/);
+assert.match(index, /config\.js/);
+assert.match(app, /\/refresh/);
+assert.match(app, /\/stats/);
+assert.match(app, /renderLifetimeGrowthChart/);
+assert.match(archive, /sanitiseArticleHtml/);
+assert.match(archive, /safeArticleUrl/);
+assert.match(archive, /minecraft-changelog-saved/);
+assert.match(archive, /addVersionCompare/);
+console.log("Website validation passed.");
