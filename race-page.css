@@ -122,7 +122,7 @@ body.race-page[data-cycle="night"] .race-page-card{border-color:rgba(145,163,220
 
 
 /* Pixel-party art direction: playful, chunky, deliberately game-like */
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap');
+
 :root{
  --race-text:#fff8d8;--race-muted:#c6bd91;--race-line:rgba(255,224,143,.24);
  --race-green:#8fe04e;--race-gold:#ffd45e;--race-red:#ff6868;
