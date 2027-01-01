@@ -122,13 +122,88 @@ function makeShareCard(){const r=currentRows.at(-1);if(!r)return;const c=documen
 function registerAnnotationPlugin(){if(!window.Chart||window.__realmAnnotationPlugin)return;Chart.register({id:"realmAnnotations",afterDatasetsDraw(chart){if(!["memberChart","lifetimeGrowthChart"].includes(chart.canvas?.id))return;const notes=store.get("minecraft-stats-annotations",[]);if(!notes.length)return;const scale=chart.scales?.x,area=chart.chartArea;if(!scale||!area)return;const ctx=chart.ctx;ctx.save();ctx.beginPath();ctx.rect(area.left,area.top,area.right-area.left,area.bottom-area.top);ctx.clip();notes.forEach(note=>{const time=new Date(note.date+"T12:00:00").getTime(),x=scale.getPixelForValue(time);if(!Number.isFinite(x)||x<area.left||x>area.right)return;ctx.strokeStyle="#e7c45e";ctx.fillStyle="#f5d978";ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x,area.top);ctx.lineTo(x,area.bottom);ctx.stroke();ctx.setLineDash([]);ctx.font="bold 10px sans-serif";ctx.fillText(String(note.label).slice(0,22),Math.min(x+4,area.right-110),area.top+13)});ctx.restore()}});window.__realmAnnotationPlugin=true}
 function renderAnnotations(){const host=$("annotationList");if(!host)return;host.replaceChildren();const items=store.get("minecraft-stats-annotations",[]).slice().sort((a,b)=>b.date.localeCompare(a.date));if(!items.length)addRow(host,"No annotations yet","Add your first event","Notes are stored only in this browser.");else items.forEach(item=>{const row=document.createElement("div");row.className="site-record";const a=document.createElement("span"),b=document.createElement("strong"),c=document.createElement("button");a.textContent=item.date;b.textContent=item.label;c.type="button";c.textContent="Remove";c.className="site-remove-note";c.addEventListener("click",()=>{const all=store.get("minecraft-stats-annotations",[]);all.splice(all.findIndex(x=>x.createdAt===item.createdAt),1);store.set("minecraft-stats-annotations",all);renderAnnotations()});row.append(a,b,c);host.append(row)});if(window.Chart){["memberChart","lifetimeGrowthChart"].forEach(id=>{const chart=Chart.getChart(id);if(chart)chart.draw()})}}
 function renderDashboard(rows){
- if(!rows.length)return;const first=rows[0],last=rows.at(-1),signature=rows.length+"|"+first.time.getTime()+"|"+last.time.getTime()+"|"+last.members+"|"+last.online;if(signature===lastDashboardSignature)return;lastDashboardSignature=signature;currentRows=rows;const span=last.time-first.time,expected=Math.max(1,Math.floor(span/300000)+1),observed=rows.length,score=Math.max(0,Math.min(100,observed/expected*100)),host=$("communityRecords");$("qualityScore").textContent=Math.round(score)+"%";$("qualityFill").style.width=score+"%";$("qualityDetail").textContent=span<3600000?"Early sample — allow more readings for a meaningful coverage estimate.":fmt(observed)+" readings across "+(span/86400000).toFixed(1)+" days; estimated cadence coverage against five-minute intervals. Long collection gaps reduce the score.";$("extrasFreshness").textContent="Updated "+last.time.toLocaleTimeString("en-GB");
- host.replaceChildren();const maxMembers=rows.reduce((a,p)=>!a||p.members>a.members?p:a,null),maxOnline=rows.reduce((a,p)=>!a||p.online>a.online?p:a,null),gain=rows.length>1?last.members-first.members:null;
- addRow(host,"Highest recorded members",fmt(maxMembers.members),maxMembers.time.toLocaleString("en-GB"));addRow(host,"Highest online count",fmt(maxOnline.online),maxOnline.time.toLocaleString("en-GB"));const dm=dailyMap(rows),dailyChanges=[...dm.keys()].sort().slice(1).map((k,i,a)=>{const prevKey=[...dm.keys()].sort()[i],cur=dm.get(k),prev=dm.get(prevKey);return {change:cur.members-prev.members,date:k}}),bestDay=dailyChanges.reduce((a,x)=>!a||x.change>a.change?x:a,null),worstDay=dailyChanges.reduce((a,x)=>!a||x.change<a.change?x:a,null);addRow(host,"Biggest daily gain",bestDay?(bestDay.change>0?"+":"")+fmt(bestDay.change):"—",bestDay?.date||"Need multiple days");addRow(host,"Biggest daily loss",worstDay?(worstDay.change>0?"+":"")+fmt(worstDay.change):"—",worstDay?.date||"Need multiple days");const recent=rows.filter(p=>p.time.getTime()>=last.time.getTime()-86400000),pulse=recent.length>1?recent.at(-1).members-recent[0].members:null;addRow(host,"Live activity trend",pulse===null?"Not enough data":pulse>0?"Growing":pulse<0?"Declining":"Stable",pulse===null?"Need more recent readings":(pulse>0?"+":"")+fmt(pulse)+" members in the last 24 hours");
- const forecast=$("growthForecast");forecast.replaceChildren();const rate=(days)=>{const t=last.time.getTime()-days*86400000;let p=null,d=Infinity;rows.forEach(x=>{const n=Math.abs(x.time.getTime()-t);if(n<d){d=n;p=x}});return p&&d<45*60000?(last.members-p.members)/days:null};const r7=rate(7),r30=rate(30),avg=[r7,r30].filter(Number.isFinite);if(!avg.length||avg.every(x=>x<=0)){addRow(forecast,"Projection unavailable","—","Need reliable positive 7-day or 30-day growth.");}else{const base=avg.reduce((a,b)=>a+b,0)/avg.length;const targets=MILESTONES.filter(n=>n>last.members).slice(0,3);targets.forEach(t=>{const gap=t-last.members;[["Conservative",base*.5],["Expected",base],["Optimistic",base*1.5]].forEach(([label,daily])=>{const days=daily>0?gap/daily:null;addRow(forecast,fmt(t)+" · "+label,days===null?"—":Math.ceil(days)+" days",days===null?"No positive trend":"Estimated "+new Date(last.time.getTime()+days*86400000).toLocaleDateString("en-GB")+" · "+daily.toFixed(1)+" members/day")})})}
- updateMilestones(last);renderAnnotations();currentReport=makeReport(rows);const report=$("weeklyReport");report.replaceChildren();if(currentReport){const r=currentReport;addRow(report,"7-day member change",r.week===null?"Insufficient data":(r.week>0?"+":"")+fmt(r.week),r.readings+" readings");addRow(report,"Previous 7-day change",r.previous===null?"Insufficient data":(r.previous>0?"+":"")+fmt(r.previous),"Comparison period");addRow(report,"Weekly online peak",r.peak?fmt(r.peak.online):"—",r.peak?.time.toLocaleString("en-GB")||"No data");$("shareCardButton").disabled=false;$("sharePreview").textContent=fmt(last.members)+" members · "+fmt(last.online)+" online · "+(r.week===null?"7-day growth unavailable":(r.week>0?"+":"")+fmt(r.week)+" this week")}
- const daily=dailyMap(rows),keys=[...daily.keys()].sort(),labels=[],now=[],before=[];for(let i=6;i>=0;i--){const d=new Date(last.time);d.setDate(d.getDate()-i);const k=d.toISOString().slice(0,10),prev=new Date(d);prev.setDate(prev.getDate()-7);const p=daily.get(k),q=daily.get(prev.toISOString().slice(0,10));labels.push(d.toLocaleDateString("en-GB",{weekday:"short"}));now.push(p?.members??null);before.push(q?.members??null)}if(window.Chart&&$("periodOverlayChart")){const old=Chart.getChart("periodOverlayChart");old?.destroy();new Chart($("periodOverlayChart"),{type:"line",data:{labels,datasets:[{label:"Latest 7 days",data:now,borderColor:"#79c95a",backgroundColor:"rgba(121,201,90,.12)",spanGaps:false,tension:.25},{label:"Previous 7 days",data:before,borderColor:"#55b8d8",backgroundColor:"rgba(85,184,216,.08)",borderDash:[6,4],spanGaps:false,tension:.25}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{labels:{color:getComputedStyle(document.documentElement).getPropertyValue("--text")||"#ddd"}},tooltip:{callbacks:{label:c=>c.dataset.label+": "+(c.raw==null?"No reading":fmt(c.raw))}}},scales:{y:{ticks:{callback:v=>fmt(v)}}}}})}
+ if(!Array.isArray(rows)||!rows.length)return;
+ const ordered=rows.filter(p=>p?.time instanceof Date&&!Number.isNaN(p.time.getTime())&&Number.isFinite(Number(p.members))).slice().sort((a,b)=>a.time-b.time);
+ if(!ordered.length)return;
+ const first=ordered[0],last=ordered.at(-1);
+ const signature=ordered.length+"|"+first.time.getTime()+"|"+last.time.getTime()+"|"+last.members+"|"+last.online;
+ currentRows=ordered;
+ const safePanel=(name,fn)=>{try{fn()}catch(error){console.error("Could not update "+name+":",error);const host=$(name);if(host){host.replaceChildren();addRow(host,"Temporarily unavailable","—",error.message||"An error occurred while updating this panel.")}}};
+
+ safePanel("communityRecords",()=>{
+  const span=last.time-first.time,expected=Math.max(1,Math.floor(span/300000)+1),score=Math.max(0,Math.min(100,ordered.length/expected*100));
+  $("qualityScore").textContent=Math.round(score)+"%";$("qualityFill").style.width=score+"%";
+  $("qualityDetail").textContent=span<3600000?"Early sample — allow more readings for a meaningful coverage estimate.":fmt(ordered.length)+" readings across "+(span/86400000).toFixed(1)+" days; estimated coverage against five-minute intervals.";
+  $("extrasFreshness").textContent="Updated "+last.time.toLocaleTimeString("en-GB");
+  const host=$("communityRecords");host.replaceChildren();
+  const maxMembers=ordered.reduce((a,p)=>!a||p.members>a.members?p:a,null),maxOnline=ordered.reduce((a,p)=>!a||p.online>a.online?p:a,null);
+  addRow(host,"Highest recorded members",fmt(maxMembers.members),maxMembers.time.toLocaleString("en-GB"));
+  addRow(host,"Highest online count",fmt(maxOnline.online),maxOnline.time.toLocaleString("en-GB"));
+  const dm=dailyMap(ordered),keys=[...dm.keys()].sort(),changes=keys.slice(1).map((key,i)=>({change:dm.get(key).members-dm.get(keys[i]).members,date:key}));
+  const best=changes.reduce((a,x)=>!a||x.change>a.change?x:a,null),worst=changes.reduce((a,x)=>!a||x.change<a.change?x:a,null);
+  addRow(host,"Biggest daily gain",best?(best.change>0?"+":"")+fmt(best.change):"—",best?.date||"Need multiple days");
+  addRow(host,"Biggest daily loss",worst?(worst.change>0?"+":"")+fmt(worst.change):"—",worst?.date||"Need multiple days");
+  const recent=ordered.filter(p=>p.time>=new Date(last.time.getTime()-86400000)),pulse=recent.length>1?recent.at(-1).members-recent[0].members:null;
+  addRow(host,"Live activity trend",pulse===null?"Not enough data":pulse>0?"Growing":pulse<0?"Declining":"Stable",pulse===null?"Need more recent readings":(pulse>0?"+":"")+fmt(pulse)+" members in the last 24 hours");
+ });
+
+ safePanel("growthForecast",()=>{
+  const host=$("growthForecast");host.replaceChildren();
+  const rate=days=>{
+   const target=last.time.getTime()-days*86400000;let point=null,distance=Infinity;
+   ordered.forEach(item=>{const d=Math.abs(item.time.getTime()-target);if(d<distance){distance=d;point=item}});
+   return point&&distance<=2*60*60*1000?(last.members-point.members)/days:null;
+  };
+  const rates=[rate(7),rate(30)].filter(Number.isFinite);
+  if(!rates.length||rates.every(value=>value<=0)){addRow(host,"Projection unavailable","—","Need a reading within two hours of the 7-day or 30-day comparison point and positive growth.");return}
+  const average=rates.reduce((sum,value)=>sum+value,0)/rates.length,targets=MILESTONES.filter(target=>target>last.members).slice(0,3);
+  if(!targets.length){addRow(host,"All listed milestones reached","6,000,000+","No higher target is currently configured.");return}
+  targets.forEach(target=>{
+   const gap=target-last.members;
+   [["Conservative",average*.5],["Expected",average],["Optimistic",average*1.5]].forEach(([label,daily])=>{
+    const days=gap/daily;
+    addRow(host,fmt(target)+" · "+label,Math.ceil(days)+" days","Estimated "+new Date(last.time.getTime()+days*86400000).toLocaleDateString("en-GB")+" · "+daily.toFixed(1)+" members/day");
+   });
+  });
+ });
+
+ safePanel("milestoneHistory",()=>updateMilestones(ordered));
+ safePanel("weeklyReport",()=>{
+  currentReport=makeReport(ordered);const host=$("weeklyReport");host.replaceChildren();
+  if(!currentReport){addRow(host,"Report unavailable","—","Waiting for collected readings.");return}
+  const r=currentReport,change=value=>value===null?"Insufficient data":(value>0?"+":"")+fmt(value);
+  addRow(host,"7-day member change",change(r.week),r.readings+" readings");
+  addRow(host,"Previous 7-day change",change(r.previous),"Comparison period");
+  addRow(host,"Week-on-week difference",r.week===null||r.previous===null?"Insufficient data":change(r.week-r.previous),"Current week minus previous week");
+  addRow(host,"Average online",r.average===null?"—":fmt(Math.round(r.average)),"Across the latest seven days");
+  addRow(host,"Weekly online peak",r.peak?fmt(r.peak.online):"—",r.peak?.time.toLocaleString("en-GB")||"No data");
+  addRow(host,"Weekly online low",r.low?fmt(r.low.online):"—",r.low?.time.toLocaleString("en-GB")||"No data");
+  const button=$("weeklyReportDownload");if(button)button.disabled=false;
+ });
+
+ safePanel("annotationList",renderAnnotations);
+ safePanel("sharePreview",()=>{
+  const button=$("shareCardButton");if(button)button.disabled=!ordered.length;
+  const preview=$("sharePreview");
+  if(preview&&!preview.querySelector("img"))preview.textContent=fmt(last.members)+" members · "+fmt(last.online)+" online · "+(currentReport?.week===null||currentReport?.week===undefined?"7-day growth unavailable":(currentReport.week>0?"+":"")+fmt(currentReport.week)+" this week");
+ });
+
+ safePanel("periodOverlayChart",()=>{
+  if(!window.Chart||!$("periodOverlayChart"))return;
+  const daily=dailyMap(ordered),labels=[],now=[],before=[];
+  for(let i=6;i>=0;i--){
+   const day=new Date(last.time);day.setDate(day.getDate()-i);const key=day.toISOString().slice(0,10),prior=new Date(day);prior.setDate(prior.getDate()-7);
+   labels.push(day.toLocaleDateString("en-GB",{weekday:"short"}));now.push(daily.get(key)?.members??null);before.push(daily.get(prior.toISOString().slice(0,10))?.members??null);
+  }
+  Chart.getChart("periodOverlayChart")?.destroy();
+  new Chart($("periodOverlayChart"),{type:"line",data:{labels,datasets:[
+   {label:"Latest 7 days",data:now,borderColor:"#79c95a",backgroundColor:"rgba(121,201,90,.12)",spanGaps:false,tension:.25},
+   {label:"Previous 7 days",data:before,borderColor:"#55b8d8",backgroundColor:"rgba(85,184,216,.08)",borderDash:[6,4],spanGaps:false,tension:.25}
+  ]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{labels:{color:getComputedStyle(document.documentElement).getPropertyValue("--text")||"#ddd"}},tooltip:{callbacks:{label:c=>c.dataset.label+": "+(c.raw==null?"No reading":fmt(c.raw))}}},scales:{y:{ticks:{callback:value=>fmt(value)}}}}});
+ });
+ lastDashboardSignature=signature;
 }
+
 function buildChangelogExtras(){
  const list=$("changelogList");if(!list)return;
  const articles=[...list.querySelectorAll(".changelog-card")];if(!articles.length)return;
