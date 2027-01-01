@@ -55,10 +55,12 @@ for (const feature of ["race-page.css", "race-page.js", "rivalry-race.css", "riv
 for (const feature of ["rivalryRace", "rivalryMinecraftLogo", "rivalryMarvelLogo", "rivalryTrackFill", "rivalryOurCount", "rivalryTheirCount"]) {
   assert.ok(racePage.includes(feature), `Missing standalone race element: ${feature}`);
 }
-for (const feature of ["DISCORD_STATS_API", "./data/data.json", "discord-member-count-updated", "discord-rival-count-updated", "navigator.clipboard", "refreshRaceData", "raceHistoryChart", "raceAchievements", "raceActivityFeed", "raceForecast", "raceShareCardButton", "raceSoundButton", "raceVictoryBanner", "HISTORY_KEY", "RECORDS_KEY", "downloadShareCard", "updateDayNight", "setWeather", "triggerSecretInteraction", "raceWeatherLayer", "raceSecretToast", "race-ambient-light", "race-firefly-layer", "data-phase", "race-firefly-drift"]) {
+for (const feature of ["DISCORD_STATS_API", "./data/data.json", "discord-member-count-updated", "discord-rival-count-updated", "navigator.clipboard", "refreshRaceData", "raceHistoryChart", "raceAchievements", "raceActivityFeed", "raceForecast", "raceShareCardButton", "raceSoundButton", "raceVictoryBanner", "HISTORY_KEY", "RECORDS_KEY", "downloadShareCard", "updateDayNight", "setWeather", "triggerSecretInteraction", "raceWeatherLayer", "raceSecretToast", "data-phase"]) {
   assert.ok(raceScript.includes(feature), `Missing standalone race behavior: ${feature}`);
 }
 assert.ok(index.includes("Open shareable live race"), "The sidebar must link to the shareable race page.");
+assert.ok(racePage.includes("race-ambient-light") && racePage.includes("race-firefly-layer"), "The standalone race page must include ambient light and firefly layers.");
+assert.ok(read("race-page.css").includes("race-firefly-drift") && read("race-page.css").includes('data-phase="sunset"'), "The race atmosphere must style fireflies and golden-hour transitions.");
 for (const feature of ["raceGapValue", "raceProgressBar", "raceRecordPeak", "raceRecordLead", "raceRecordClosest", "raceRecordFirst", "raceHistoryChart", "raceAchievements", "raceActivityFeed", "raceForecast", "raceShareCardButton", "raceSoundButton"]) {
   assert.ok(racePage.includes(feature), `Missing standalone race feature: ${feature}`);
 }
