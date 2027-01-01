@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#14291b"/><stop offset=".55" stop-color="#0b1710"/><stop offset="1" stop-color="#07100b"/></linearGradient>
+  <linearGradient id="track" x2="1"><stop stop-color="#78d34e"/><stop offset="1" stop-color="#d7a34c"/></linearGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#a9d39a" stroke-opacity=".08" stroke-width="2"/></pattern>
+  <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/>
+<circle cx="150" cy="80" r="250" fill="#4d8e3e" opacity=".14"/><circle cx="1090" cy="580" r="300" fill="#9b2939" opacity=".12"/>
+<path d="M0 475 170 415 300 450 430 380 570 430 720 370 860 430 1010 370 1200 420V630H0Z" fill="#193a22"/>
+<path d="M0 520 170 460 300 495 430 425 570 475 720 415 860 475 1010 415 1200 465V630H0Z" fill="#244a2b"/>
+<g opacity=".9"><rect x="70" y="500" width="180" height="130" fill="#3d7136"/><path d="M70 500h180v26H70z" fill="#79a94c"/><rect x="930" y="475" width="200" height="155" fill="#73303a"/><path d="M930 475h200v25H930z" fill="#b24c50"/></g>
+<text x="600" y="100" text-anchor="middle" fill="#a9d991" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="8">THE GREAT DISCORD SERVER RACE</text>
+<text x="600" y="205" text-anchor="middle" fill="#f4f8ed" font-family="Arial,sans-serif" font-size="76" font-weight="900" letter-spacing="-3">MINECRAFT <tspan fill="#8fbd72">VS.</tspan></text>
+<text x="600" y="292" text-anchor="middle" fill="#f4f8ed" font-family="Arial,sans-serif" font-size="70" font-weight="900" letter-spacing="-2">MARVEL RIVALS</text>
+<g filter="url(#glow)"><rect x="190" y="370" width="820" height="16" rx="8" fill="#07110a" stroke="#7e9c71" stroke-opacity=".6"/><rect x="190" y="370" width="500" height="16" rx="8" fill="url(#track)"/></g>
+<g transform="translate(190 340)"><rect width="76" height="76" rx="15" fill="#477e3c" stroke="#c0e5a7" stroke-width="3"/><path d="M17 17h17v17H17zm25 0h17v17H42zM25 34h34v16H25zm-8 16h17v17H17zm25 0h17v17H42z" fill="#17291a"/></g>
+<g transform="translate(936 340)"><rect width="76" height="76" rx="15" fill="#a52d3c" stroke="#efb3a9" stroke-width="3"/><text x="38" y="33" fill="#fff" font-family="Arial,sans-serif" font-size="15" font-weight="900" text-anchor="middle">MARVEL</text><text x="38" y="53" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="900" text-anchor="middle">RIVALS</text></g>
+<text x="600" y="490" text-anchor="middle" fill="#d7e8cf" font-family="Arial,sans-serif" font-size="27" font-weight="700">Two communities. One finish line.</text>
+<text x="600" y="545" text-anchor="middle" fill="#9db49a" font-family="Arial,sans-serif" font-size="19" letter-spacing="3">FOLLOW THE LIVE MEMBER COUNT</text>
+<text x="600" y="598" text-anchor="middle" fill="#73916f" font-family="Arial,sans-serif" font-size="15">statsdiscordmc.io</text>
+</svg>
