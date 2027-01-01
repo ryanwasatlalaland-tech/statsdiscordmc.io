@@ -261,31 +261,101 @@
       name.textContent=item[1];desc.textContent=item[2];copy.append(name,desc);el.append(icon,copy);host.append(el);
     });
   }
-  function downloadShareCard() {
+  async function downloadShareCard() {
     if(!(ourMembers>0)||!(rivalMembers>0)){addFeed("Share card is waiting for both member counts.","normal");return;}
     const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=630;
     const ctx=canvas.getContext("2d");
-    const gradient=ctx.createLinearGradient(0,0,1200,630);gradient.addColorStop(0,"#142b18");gradient.addColorStop(1,"#080e0a");
-    ctx.fillStyle=gradient;ctx.fillRect(0,0,1200,630);
-    ctx.strokeStyle="rgba(150,210,115,.15)";ctx.lineWidth=1;
-    for(let x=0;x<1200;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,630);ctx.stroke();}
-    for(let y=0;y<630;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1200,y);ctx.stroke();}
-    ctx.fillStyle="#a5d783";ctx.font="900 25px sans-serif";ctx.textAlign="center";ctx.fillText("THE GREAT DISCORD SERVER RACE",600,85);
-    ctx.fillStyle="#f2f7ed";ctx.font="900 62px sans-serif";ctx.fillText(ourMembers>rivalMembers?"MINECRAFT TAKES THE LEAD":"THE CHASE IS ON",600,180);
-    ctx.fillStyle="#91d96b";ctx.font="900 30px sans-serif";ctx.fillText("MINECRAFT",310,285);
-    ctx.fillStyle="#ed7777";ctx.fillText("MARVEL RIVALS",890,285);
-    ctx.fillStyle="#fff";ctx.font="900 58px sans-serif";ctx.fillText(format(ourMembers),310,375);ctx.fillText(format(rivalMembers),890,375);
-    ctx.fillStyle="#b9c9b7";ctx.font="700 25px sans-serif";
+    if(!ctx)return;
+    const night=document.body.dataset.cycle==="night";
+    const ahead=ourMembers>rivalMembers;
     const difference=Math.abs(ourMembers-rivalMembers);
-    ctx.fillText(ourMembers>rivalMembers?format(difference)+" MEMBERS AHEAD":format(difference)+" MEMBERS TO CATCH",600,475);
-    ctx.fillStyle="#819184";ctx.font="18px sans-serif";ctx.fillText("Live estimates · "+new Date().toLocaleString("en-GB"),600,555);
-    ctx.fillStyle="#a5d783";ctx.font="700 17px sans-serif";ctx.fillText("ryanwasatlalaland-tech.github.io/statsdiscordmc.io/race.html",600,590);
+    const px=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
+    const text=(value,x,y,size,color,font)=>{ctx.fillStyle=color;ctx.font=font||("bold "+size+"px 'Press Start 2P', monospace");ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(value,x,y);};
+    const fit=(value,x,y,maxWidth,size,color,fontName)=>{
+      let actual=size;ctx.textAlign="center";ctx.textBaseline="middle";
+      do{ctx.font="bold "+actual+"px "+fontName;}while(ctx.measureText(value).width>maxWidth&&--actual>12);
+      ctx.fillStyle=color;ctx.fillText(value,x,y);
+    };
+    const sky=ctx.createLinearGradient(0,0,0,630);
+    if(night){sky.addColorStop(0,"#111a3b");sky.addColorStop(.58,"#35466b");sky.addColorStop(1,"#182b35");}
+    else{sky.addColorStop(0,"#75c9f0");sky.addColorStop(.58,"#c3e7e9");sky.addColorStop(1,"#557d54");}
+    ctx.fillStyle=sky;ctx.fillRect(0,0,1200,630);
+
+    // Pixel sky: stars or sun, plus chunky clouds kept to the upper horizon.
+    if(night){
+      for(let i=0;i<46;i++){
+        const x=(i*197+53)%1160+20,y=(i*83+29)%205+18,s=i%7===0?5:3;
+        px(x,y,s,s,i%4===0?"#fff2b8":"#e8f1ff");
+      }
+      px(1000,55,52,52,"#dce8ff");px(1013,43,52,52,"#182449");
+      px(1024,91,7,7,"#aebfe0");px(1060,115,6,6,"#aebfe0");
+    }else{
+      px(1000,48,58,58,"#ffe89a");px(988,60,82,34,"rgba(255,232,154,.18)");
+    }
+    const cloud=(x,y,s)=>{const c=night?"rgba(230,239,255,.82)":"rgba(255,255,255,.9)";
+      px(x+18*s,y,54*s,13*s,c);px(x,y+13*s,95*s,18*s,c);px(x+13*s,y+31*s,68*s,8*s,c);
+      px(x+5*s,y+27*s,10*s,4*s,night?"#b8c8e9":"#d7edf2");
+    };
+    cloud(105,70,.8);cloud(430,125,.55);cloud(755,54,.72);
+
+    // Distant blocky hills and cherry-grove silhouettes.
+    px(0,360,1200,110,night?"#263d4a":"#6e9b70");
+    for(let i=0;i<12;i++){
+      const x=i*112-15,h=35+(i*37)%65;
+      px(x,360-h,120,h,night?"#314d5a":"#83ad78");
+      px(x+18,360-h-20,78,24,night?"#314d5a":"#83ad78");
+    }
+    for(let i=0;i<8;i++){
+      const x=i*170+25,y=325+(i%3)*22;
+      px(x+18,y-60,16,95,night?"#283b2a":"#5b7040");
+      px(x,y-75,52,28,night?"#9a769f":"#e6a9c8");
+      px(x-12,y-50,76,27,night?"#765f8d":"#f0bdd4");
+      px(x+7,y-91,36,20,night?"#b18ba9":"#ffd9e7");
+    }
+    px(0,438,1200,192,night?"#1b3026":"#355d35");
+    px(0,438,1200,18,night?"#456d4c":"#79b84c");
+    for(let x=0;x<1200;x+=48){
+      px(x,456,24,9,night?"#304d36":"#568d3e");
+      px(x+24,474,24,8,night?"#263f30":"#477a37");
+    }
+
+    // Framed parchment-and-wood race panel.
+    px(78,105,1044,438,"#172619");
+    px(70,97,1044,438,"#3b2b1d");
+    px(78,105,1028,422,"#f0dba0");
+    px(86,113,1012,406,"#fff0bd");
+    px(78,105,1028,12,"#8d6136");px(78,515,1028,12,"#8d6136");
+    px(78,105,12,422,"#8d6136");px(1094,105,12,422,"#8d6136");
+    for(let x=96;x<1090;x+=32){px(x,121,8,3,"rgba(117,78,39,.16)");px(x+13,495,5,3,"rgba(117,78,39,.13)");}
+
+    text("MINECRAFT  ×  MARVEL RIVALS",600,151,22,"#5b4528");
+    text(ahead?"CREEPER IN THE LEAD":"THE CHASE IS ON",600,207,34,"#263b27");
+
+    // Team panels with pixel badges and strong numeric hierarchy.
+    px(125,255,420,175,"#b58a4d");px(132,262,406,161,"#d8efb0");
+    px(655,255,420,175,"#9c5b54");px(662,262,406,161,"#f3c4ad");
+    // Creeper-face badge.
+    px(166,287,54,54,"#4e963c");px(177,298,10,12,"#18291b");px(199,298,10,12,"#18291b");
+    px(184,319,14,12,"#18291b");px(177,331,8,8,"#18291b");px(197,331,8,8,"#18291b");
+    // Rivals badge: stylised red shield, drawn locally to keep the PNG self-contained.
+    px(704,287,54,54,"#a82f38");px(714,297,34,8,"#f4d7c4");px(720,305,22,22,"#f4d7c4");px(727,327,8,7,"#a82f38");
+    fit("MINECRAFT",350,300,235,20,"#315b2a","'Press Start 2P', monospace");
+    fit("MARVEL RIVALS",875,300,270,17,"#792d35","'Press Start 2P', monospace");
+    fit(format(ourMembers),337,370,350,37,"#203b22","'Press Start 2P', monospace");
+    fit(format(rivalMembers),862,370,350,37,"#57272b","'Press Start 2P', monospace");
+
+    px(250,450,700,48,"#5c452b");px(258,458,684,32,"#fff0bd");
+    fit((ahead?format(difference)+" AHEAD":format(difference)+" TO CATCH"),600,474,650,17,"#4b3a24","'Press Start 2P', monospace");
+    text("LIVE ESTIMATES  •  "+new Date().toLocaleString("en-GB"),600,566,12,"#fff2c9","bold 16px 'DM Sans', sans-serif");
+    text("STATS DISCORD MC  /  LIVE RACE",600,595,10,"#e5f5cf","bold 13px 'DM Sans', sans-serif");
+
+    try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;}catch{}
     canvas.toBlob(blob=>{
-      if(!blob)return;
+      if(!blob){addFeed("The race card could not be generated by this browser.","normal");return;}
       const url=URL.createObjectURL(blob),link=document.createElement("a");
       link.href=url;link.download="minecraft-discord-race-"+new Date().toISOString().slice(0,10)+".png";
       document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
-      addFeed("A shareable race card was generated.","normal");
+      addFeed("A new pixel-world race card was generated.","normal");
     },"image/png");
   }
   function applyPayload(payload,sourceLabel) {
