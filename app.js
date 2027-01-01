@@ -128,6 +128,7 @@ function renderMessageActivity(payload) {
 }
 
 function applyChartTheme(){
+  if (!window.Chart) return;
   const light = document.documentElement.dataset.theme === "light";
   Chart.defaults.color = light ? "#244f45" : "#e8fff5";
   Chart.defaults.borderColor = light ? "rgba(36,105,92,.20)" : "rgba(154,224,206,.22)";
@@ -198,8 +199,16 @@ function readablePlugins(canvas, extra = {}){
 
 function makeChart(id, config) {
   if (charts[id]) charts[id].destroy();
-
   const canvas = byId(id);
+  if (!window.Chart || !canvas) {
+    if (canvas) {
+      const note = document.createElement("p");
+      note.className = "chart-unavailable";
+      note.textContent = "Charts are temporarily unavailable. Refresh the page or check your connection.";
+      canvas.replaceWith(note);
+    }
+    return;
+  }
   const palette = chartPaletteForCanvas(canvas);
   config.options = config.options || {};
   config.options.plugins = config.options.plugins || {};
@@ -562,47 +571,36 @@ function periodGrowth(history,days){
   return {current:Math.round(b-a),previous:Math.round(d-c),diff:Math.round((b-a)-(d-c))};
 }
 function renderLifetimeGrowthChart(history){
-  const valid=history.filter(p=>Number.isFinite(new Date(p.time).getTime())&&Number.isFinite(Number(p.members)));
   const daily=new Map();
-  for(const point of valid){
-    const date=new Date(point.time);
-    const key=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+  for(const point of history.filter(p=>Number.isFinite(new Date(p.time).getTime())&&Number.isFinite(Number(p.members)))){
+    const key=new Date(point.time).toISOString().slice(0,10);
     const existing=daily.get(key);
     if(!existing||new Date(point.time)>new Date(existing.time)) daily.set(key,point);
   }
-  const points=[...daily.values()].sort((a,b)=>new Date(a.time)-new Date(b.time));
-  byId("growthChartCoverage").textContent=`${fmt(points.length)} daily readings`;
+  const keys=[...daily.keys()].sort(),points=[];
+  if(keys.length){
+    const first=new Date(keys[0]+"T00:00:00Z").getTime();
+    const last=new Date(keys.at(-1)+"T00:00:00Z").getTime();
+    for(let day=first;day<=last;day+=86400000){
+      const key=new Date(day).toISOString().slice(0,10),point=daily.get(key);
+      points.push({time:day,members:point?Number(point.members):null,record:point||null});
+    }
+  }
+  const observed=points.filter(p=>p.record);
+  byId("growthChartCoverage").textContent=`${fmt(observed.length)} daily readings · ${fmt(points.length-observed.length)} missing days`;
   makeChart("lifetimeGrowthChart",{
     type:"line",
-    data:{datasets:[{
-      label:"Members",
-      data:points.map(p=>({x:new Date(p.time).getTime(),y:Number(p.members)})),
-      borderColor:"#79c95a",
-      backgroundColor:"rgba(121,201,90,.16)",
-      fill:true,
-      tension:.22,
-      pointRadius:points.length>90?0:2,
-      pointHoverRadius:6,
-      spanGaps:false
-    }]},
-    options:{
-      responsive:true,
-      maintainAspectRatio:false,
-      interaction:{intersect:false,mode:"nearest"},
-      plugins:{legend:{display:false},tooltip:{callbacks:{
-        title:items=>items.length?new Date(items[0].raw.x).toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric"}):"",
-        label:ctx=>`Members: ${fmt(ctx.raw.y)}`,
-        afterBody:items=>{
-          const index=points.findIndex(p=>new Date(p.time).getTime()===items[0]?.raw.x);
-          if(index<=0)return "First recorded day";
-          return `Daily change: ${signed(Number(points[index].members)-Number(points[index-1].members))}`;
-        }
-      }}},
-      scales:{
-        x:{type:"linear",grid:{display:false},ticks:{maxTicksLimit:9,callback:value=>new Date(value).toLocaleDateString(undefined,{month:"short",year:"2-digit"})}},
-        y:{beginAtZero:false,ticks:{callback:value=>Number(value).toLocaleString()},title:{display:true,text:"Total members"}}
+    data:{datasets:[{label:"Members",data:points.map(p=>({x:p.time,y:p.members})),borderColor:"#79c95a",backgroundColor:"rgba(121,201,90,.16)",fill:true,tension:.22,pointRadius:points.length>90?0:2,pointHoverRadius:6,spanGaps:false}]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{intersect:false,mode:"nearest"},plugins:{legend:{display:false},tooltip:{callbacks:{
+      title:items=>items.length?new Date(items[0].raw.x).toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}):"",
+      label:ctx=>ctx.raw.y==null?"No reading recorded":`Members: ${fmt(ctx.raw.y)}`,
+      afterBody:items=>{
+        const index=points.findIndex(p=>p.time===items[0]?.raw.x);
+        if(index<0||!points[index].record)return "Missing day — no value inferred";
+        const previous=points.slice(0,index).reverse().find(p=>p.record);
+        return previous?`Change since previous recorded day: ${signed(points[index].members-previous.members)}`:"First recorded day";
       }
-    }
+    }}},scales:{x:{type:"linear",grid:{display:false},ticks:{maxTicksLimit:9,callback:value=>new Date(value).toLocaleDateString(undefined,{month:"short",year:"2-digit",timeZone:"UTC"})},y:{beginAtZero:false,ticks:{callback:value=>Number(value).toLocaleString()},title:{display:true,text:"Total members"}}}}
   });
 }
 
