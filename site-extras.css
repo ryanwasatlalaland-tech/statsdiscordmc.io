@@ -70,3 +70,9 @@ html[data-theme="light"] .site-annotation-form input{background:#fff;color:#2638
 html[data-theme="light"] .site-order-controls button{background:#e6eddf;color:#25382b;border-color:#91a78b}
 html[data-theme="light"] .site-toggle-item{border-bottom-color:#344b341e}
 @media(prefers-reduced-motion:reduce){.quality-track span{transition:none}}
+
+.analytics-page main[aria-busy="true"] .stats article>strong{min-width:78px;color:transparent!important;background:linear-gradient(90deg,#26362b 25%,#40553c 42%,#26362b 65%);background-size:300% 100%;border-radius:3px;animation:site-loading-shimmer 1.35s ease infinite}
+.analytics-page main[aria-busy="true"] .chart-wrap{position:relative;overflow:hidden}
+.analytics-page main[aria-busy="true"] .chart-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff0b,transparent);transform:translateX(-100%);animation:site-loading-sweep 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes site-loading-sweep{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.analytics-page main[aria-busy="true"] .stats article>strong,.analytics-page main[aria-busy="true"] .chart-wrap:after{animation:none}}
