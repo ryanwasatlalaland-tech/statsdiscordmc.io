@@ -59,3 +59,7 @@ for (const feature of ["DISCORD_STATS_API", "./data/data.json", "discord-member-
   assert.ok(raceScript.includes(feature), `Missing standalone race behavior: ${feature}`);
 }
 assert.ok(index.includes("Open shareable live race"), "The sidebar must link to the shareable race page.");
+for (const feature of ["og:image", "og:image:width", "twitter:card", "race-share.svg"]) {
+  assert.ok(racePage.includes(feature), `Missing race social preview metadata: ${feature}`);
+}
+assert.ok(read("race-share.svg").includes('width="1200" height="630"'), "The race share banner must use a 1200×630 social preview size.");
