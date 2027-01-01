@@ -30,5 +30,7 @@ assert.match(extras, /function renderInsights/);
 assert.doesNotMatch(extras, /Records, forecasts & tools/);
 assert.doesNotMatch(extras, /Dashboard layout/);
 assert.match(app, /const combinedHistory = mergeHistory\(localHistory, apiHistory\)/);
+assert.match(app, /apiBaseValid \? fetchApiJson/);
+assert.match(app, /Always load the committed snapshot/);
 assert.match(app, /\.\/data\/data\.json/);
 console.log("Website validation passed.");
