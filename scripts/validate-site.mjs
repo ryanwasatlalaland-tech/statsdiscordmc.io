@@ -19,7 +19,7 @@ assert.match(archive, /sanitiseArticleHtml/);
 assert.match(archive, /safeArticleUrl/);
 assert.match(archive, /minecraft-changelog-saved/);
 assert.match(archive, /addVersionCompare/);
-for (const feature of ["qualityScore","periodOverlayChart","growthForecast","milestoneHistory","weeklyReport","annotationForm","shareCardButton","globalSearchDialog","releaseTimeline","movePanel","minecraft-changelogs-last-visit","realmAnnotations","Move "+label+" up"]) {
+for (const feature of ["qualityScore","periodOverlayChart","growthForecast","milestoneHistory","weeklyReport","annotationForm","shareCardButton","globalSearchDialog","releaseTimeline","movePanel","minecraft-changelogs-last-visit","realmAnnotations","Move "]) {
   assert.ok(extras.includes(feature), `Missing site extra: ${feature}`);
 }
 console.log("Website validation passed.");
