@@ -446,33 +446,40 @@ body.race-page[data-cycle="day"] .race-blossom-drift{opacity:.3}
 @media(prefers-reduced-motion:reduce){.race-blossom-drift,.race-sky-decor:before{animation:none}.race-blossom-drift{display:none}}
 
 
-/* Real in-game Cherry Grove screenshot, with a slow cinematic camera drift. */
+/* One real Minecraft screenshot: a single cover layer, never tiled. */
 .race-sky-decor{
- background-image:linear-gradient(180deg,rgba(16,38,55,.08) 0%,rgba(11,27,25,.10) 42%,rgba(7,18,13,.48) 100%),url("https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/cherry-carousel1.jpg?v=1712645214487");
- background-size:100% 100%,112% 112%;
- background-position:50% 50%,46% 50%;
- background-repeat:no-repeat;
- animation:race-photo-camera-drift 76s ease-in-out infinite alternate;
- transition:background-image 1.2s ease,filter 1.2s ease;
+ background-color:#172d4b;
+ background-image:linear-gradient(180deg,rgba(16,38,55,.10) 0%,rgba(11,27,25,.12) 42%,rgba(7,18,13,.48) 100%),url("https://images.ctfassets.net/8y6ykjruobr4/4TbGiwmx9qMD6gzC3z6Wc/a6bde24f3614bdba062ba080ed09431c/1_20_cherry1.jpg");
+ background-size:100% 100%,cover;
+ background-position:center center,center 48%;
+ background-repeat:no-repeat,no-repeat;
+ animation:race-world-camera 38s ease-in-out infinite alternate;
+ transition:filter 1.2s ease;
 }
-@keyframes race-photo-camera-drift{
- from{background-position:50% 50%,46% 50%}
- to{background-position:50% 50%,54% 50%}
+@keyframes race-world-camera{
+ from{background-position:center center,center 48%}
+ to{background-position:center center,center 54%}
 }
 body.race-page[data-cycle="day"] .race-sky-decor{
- background-image:linear-gradient(180deg,rgba(36,112,160,.02) 0%,rgba(17,47,53,.08) 48%,rgba(8,24,16,.46) 100%),url("https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/cherry-carousel1.jpg?v=1712645214487");
+ background-image:linear-gradient(180deg,rgba(36,112,160,.02) 0%,rgba(17,47,53,.08) 48%,rgba(8,24,16,.46) 100%),url("https://images.ctfassets.net/8y6ykjruobr4/4TbGiwmx9qMD6gzC3z6Wc/a6bde24f3614bdba062ba080ed09431c/1_20_cherry1.jpg");
+ background-size:100% 100%,cover;
+ background-position:center center,center 48%;
+ background-repeat:no-repeat,no-repeat;
 }
 body.race-page[data-cycle="night"] .race-sky-decor{
- background-image:linear-gradient(180deg,rgba(5,10,37,.70) 0%,rgba(13,22,54,.62) 48%,rgba(4,10,25,.82) 100%),url("https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/cherry-carousel1.jpg?v=1712645214487");
+ background-image:linear-gradient(180deg,rgba(5,10,37,.66) 0%,rgba(13,22,54,.56) 48%,rgba(4,10,25,.78) 100%),url("https://images.ctfassets.net/8y6ykjruobr4/4TbGiwmx9qMD6gzC3z6Wc/a6bde24f3614bdba062ba080ed09431c/1_20_cherry1.jpg");
+ background-size:100% 100%,cover;
+ background-position:center center,center 48%;
+ background-repeat:no-repeat,no-repeat;
 }
 .race-biome-horizon{display:none}
 .race-sky-decor .race-cloud-layer{mix-blend-mode:screen}
 .race-page-shell{position:relative;z-index:1}
 @media(max-width:650px){
- .race-sky-decor{background-size:100% 100%,auto 112%;background-position:50% 50%,52% 50%}
+ .race-sky-decor{background-size:100% 100%,cover;background-position:center center,center center}
  body.race-page[data-cycle="day"] .race-sky-decor,
- body.race-page[data-cycle="night"] .race-sky-decor{background-size:100% 100%,auto 112%}
+ body.race-page[data-cycle="night"] .race-sky-decor{background-size:100% 100%,cover;background-repeat:no-repeat,no-repeat}
 }
 @media(prefers-reduced-motion:reduce){
- .race-sky-decor{animation:none;background-position:50% 50%,50% 50%}
+ .race-sky-decor{animation:none;background-position:center center,center center}
 }
