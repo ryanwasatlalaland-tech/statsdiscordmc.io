@@ -224,9 +224,12 @@ function init(){
  const enhancePayload=payload=>{
   if(!payload)return;
   try{
-   const history=Array.isArray(payload.history)?payload.history:Array.isArray(payload)?payload:[];
-   // Match the main dashboard's complete history schema, including legacy
-   // snake_case fields. The API and local collector have used both formats.
+   const history=Array.isArray(payload.history)?payload.history:
+    Array.isArray(payload.data?.history)?payload.data.history:
+    Array.isArray(payload.result?.history)?payload.result.history:
+    Array.isArray(payload.stats?.history)?payload.stats.history:
+    Array.isArray(payload)?payload:[];
+   // Accept the same field aliases as the core dashboard plus common wrapped Worker responses.
    const rows=history.map(p=>({
     time:date(p.time??p.timestamp??p.date??p.createdAt),
     members:Number(String(p.members??p.memberCount??p.member_count??"").replaceAll(",","")),
@@ -234,16 +237,28 @@ function init(){
    })).filter(p=>p.time&&Number.isFinite(p.members)&&Number.isFinite(p.online))
     .sort((a,b)=>a.time-b.time);
    if(rows.length){renderDashboard(rows);buildDashboardToggles()}
+   else{
+    const preview=$("sharePreview"),button=$("shareCardButton");
+    if(preview)preview.textContent="The dashboard responded, but no usable member-history rows were found. Check the API response format and data history.";
+    if(button)button.disabled=true;
+   }
   }catch(error){console.warn("Realm intelligence panels could not update",error)}
  };
- window.addEventListener("discord-stats-updated",event=>enhancePayload(event.detail));
- // The main app publishes only after its own renderer accepts the payload.
- // Replay the latest successful payload in case it arrived before this script.
- window.addEventListener("discord-stats-updated",event=>{
-  enhancePayload(event.detail);
+ // Direct callback avoids depending on event-listener timing between deferred scripts.
+ // The app also retains the last accepted payload so late script loads can replay it.
+ window.updateSiteExtras = payload => {
+  enhancePayload(payload);
+  document.querySelector(".analytics-page main")?.setAttribute("aria-busy","false");
+ };
+ window.addEventListener("discord-stats-updated",event=>window.updateSiteExtras(event.detail));
+ window.addEventListener("discord-stats-load-failed",event=>{
+  const preview=$("sharePreview"),button=$("shareCardButton");
+  if(preview)preview.textContent="Statistics could not be loaded: "+String(event.detail?.message||"check the API status above.");
+  if(button)button.disabled=true;
   document.querySelector(".analytics-page main")?.setAttribute("aria-busy","false");
  });
- if(window.__discordStatsPayload)enhancePayload(window.__discordStatsPayload);
+ if(window.__discordStatsPayload)window.updateSiteExtras(window.__discordStatsPayload);
+ else if($("sharePreview"))$("sharePreview").textContent="Connected to dashboard. Waiting for the first valid statistics response…";
  const originalSearch=$("changelogSearch");originalSearch?.addEventListener("input",()=>setTimeout(highlightSearchMatches,0));
  document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement?.tagName||"")){e.preventDefault();if($("globalSearchDialog")&&!$("globalSearchDialog").open)$("globalSearchDialog").showModal();$("globalSearchInput")?.focus()}});
 }
