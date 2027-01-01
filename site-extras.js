@@ -224,11 +224,12 @@ function init(){
  const enhancePayload=payload=>{
   if(!payload)return;
   try{
-   const history=Array.isArray(payload.history)?payload.history:
-    Array.isArray(payload.data?.history)?payload.data.history:
-    Array.isArray(payload.result?.history)?payload.result.history:
-    Array.isArray(payload.stats?.history)?payload.stats.history:
-    Array.isArray(payload)?payload:[];
+   const pickHistory=source=>{
+    if(Array.isArray(source))return source;
+    if(!source||typeof source!=="object")return [];
+    return [source.history,source.data?.history,source.result?.history,source.stats?.history,source.data,source.result].find(Array.isArray)||[];
+   };
+   const history=pickHistory(payload);
    // Accept the same field aliases as the core dashboard plus common wrapped Worker responses.
    const rows=history.map(p=>({
     time:date(p.time??p.timestamp??p.date??p.createdAt),
@@ -236,7 +237,7 @@ function init(){
     online:Number(String(p.online??p.onlineCount??p.presenceCount??p.online_count??0).replaceAll(",",""))
    })).filter(p=>p.time&&Number.isFinite(p.members)&&Number.isFinite(p.online))
     .sort((a,b)=>a.time-b.time);
-   if(rows.length){renderDashboard(rows);buildDashboardToggles()}
+   if(rows.length){renderDashboard(rows);buildDashboardToggles();const button=$("shareCardButton");if(button)button.disabled=false}
    else{
     const preview=$("sharePreview"),button=$("shareCardButton");
     if(preview)preview.textContent="The dashboard responded, but no usable member-history rows were found. Check the API response format and data history.";
@@ -250,6 +251,40 @@ function init(){
   enhancePayload(payload);
   document.querySelector(".analytics-page main")?.setAttribute("aria-busy","false");
  };
+ // Load the committed Pages snapshot independently of the Worker. This makes
+ // the tools work even if the API never responds or only returns stale data.
+ const loadCommittedSnapshot=async()=>{
+  for(const path of ["./data/data.json","./data.json"]){
+   try{
+    const response=await fetch(path+"?snapshot="+Date.now(),{cache:"no-store"});
+    if(!response.ok)continue;
+    const data=await response.json();
+    const history=pickHistory(data);
+    if(history.length){
+     const current=window.__discordStatsPayload||{};
+     const merged=new Map();
+     [...history,...pickHistory(current)].forEach(point=>{
+      const stamp=point.time??point.timestamp??point.date??point.createdAt;
+      const key=new Date(stamp).getTime();
+      const members=Number(String(point.members??point.memberCount??point.member_count??"").replaceAll(",",""));
+      const online=Number(String(point.online??point.onlineCount??point.presenceCount??point.online_count??0).replaceAll(",",""));
+      if(Number.isFinite(key)&&Number.isFinite(members))merged.set(key,{...point,time:new Date(key),members,online:Number.isFinite(online)?online:0});
+     });
+     const rows=[...merged.values()].sort((a,b)=>a.time-b.time);
+     if(rows.length){
+      renderDashboard(rows);
+      buildDashboardToggles();
+      const button=$("shareCardButton");if(button)button.disabled=false;
+      const preview=$("sharePreview");
+      if(preview&&preview.textContent.includes("Waiting"))preview.textContent="Loaded "+fmt(rows.length)+" saved readings · latest "+rows.at(-1).time.toLocaleString("en-GB")+" · waiting for newer live data.";
+      if(!window.__discordStatsPayload)window.__discordStatsPayload={...data,history:rows};
+     }
+     return;
+    }
+   }catch(error){console.warn("Could not load committed snapshot for analytics tools:",error)}
+  }
+ };
+ loadCommittedSnapshot();
  window.addEventListener("discord-stats-updated",event=>{
   // The direct callback runs first on current builds; keep the event as a fallback
   // for older app builds without rendering the same payload twice.
