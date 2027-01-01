@@ -991,6 +991,10 @@ async function load(showSpinner = false) {
       throw apiError || new Error("The API responded, but no usable history was returned and no local backup is available.");
     }
 
+    // Publish the successful payload so enhancement scripts can initialise
+    // even when their DOM-ready callback runs after the first API response.
+    window.__discordStatsPayload = payload;
+    window.dispatchEvent(new CustomEvent("discord-stats-updated", {detail: payload}));
     render(payload);
 
     const warnings = [];
