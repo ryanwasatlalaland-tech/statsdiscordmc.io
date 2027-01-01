@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./rivalry-race.css?v=20270101-single-icon">
-  <link rel="stylesheet" href="./race-page.css?v=20270101-racefeatures1">
+  <link rel="stylesheet" href="./race-page.css?v=20270101-pixelparty1">
   <script src="./config.js" defer></script>
   <script src="./rivalry-race.js?v=20270101-racefeatures1" defer></script>
   <script src="./race-page.js?v=20270101-racefeatures2" defer></script>
@@ -32,17 +32,17 @@
       <span class="race-page-live"><i></i> LIVE COMMUNITY RACE</span>
     </header>
     <section class="race-page-hero">
-      <p class="race-page-kicker"><span></span> THE GREAT DISCORD SERVER RACE <span></span></p>
-      <h1>ONE RACE.<br><span>TWO DISCORD GIANTS.</span></h1>
-      <p class="race-page-intro">Minecraft is chasing Marvel Rivals. Watch the member counts move, follow the progress and see who reaches the finish line first.</p>
+      <p class="race-page-kicker"><span></span> THE OVERWORLD SHOWDOWN <span></span></p>
+      <h1>CREEPER VS.<br><span>THE RIVALS.</span></h1>
+      <p class="race-page-intro">Two giant communities. One very determined Creeper. Keep an eye on the scoreboard — the next big moment could be just around the corner.</p>
       <div class="race-page-card">
         <div class="race-page-contestants" aria-label="Minecraft versus Marvel Rivals">
-          <span class="race-page-side-label"><i></i> OUR COMMUNITY</span>
-          <span class="race-page-versus">THE CHASE IS ON</span>
-          <a class="race-page-side-label race-page-opponent" href="https://discord.com/invite/marvelrivals" target="_blank" rel="noopener noreferrer">RIVAL COMMUNITY ↗</a>
+          <span class="race-page-side-label"><i></i> <b>TEAM OVERWORLD</b></span>
+          <span class="race-page-versus">⚔ VS ⚔</span>
+          <a class="race-page-side-label race-page-opponent" href="https://discord.com/invite/marvelrivals" target="_blank" rel="noopener noreferrer">TEAM RIVALS ↗</a>
         </div>
         <section class="rivalry-race race-page-race" id="rivalryRace" aria-label="Live member race between Minecraft and Marvel Rivals">
-          <div class="rivalry-race-heading"><span class="race-kicker">MEMBER COUNT PROGRESS</span><span class="race-live-dot" aria-hidden="true"></span></div>
+          <div class="rivalry-race-heading"><span class="race-kicker">🏁 THE BIG RACE</span><span class="race-live-dot" aria-hidden="true"></span></div>
           <div class="rivalry-race-title" id="racePageLiveTitle">Minecraft is chasing the finish line</div>
           <div class="rivalry-track" role="img" aria-label="Minecraft Discord server icon progressing toward the Marvel Rivals Discord server">
             <span class="rivalry-track-fill" id="rivalryTrackFill"></span>
@@ -67,13 +67,13 @@
         <div class="race-celebration" id="raceCelebration" hidden aria-hidden="true">✦ ✧ ✦ ✧ ✦ ✧ ✦</div>
         <div class="race-feature-grid">
           <section class="race-panel race-chart-panel">
-            <div class="race-panel-heading"><div><span class="race-panel-kicker">THE LONG GAME</span><h2>Race history</h2></div><span class="race-panel-tag" id="raceCycleLabel">OVERWORLD</span></div>
+            <div class="race-panel-heading"><div><span class="race-panel-kicker">THE LONG GAME</span><h2>Race replay</h2></div><span class="race-panel-tag" id="raceCycleLabel">OVERWORLD</span></div>
             <div class="race-chart-legend"><span><i class="minecraft-dot"></i>Minecraft</span><span><i class="marvel-dot"></i>Marvel Rivals</span></div>
             <canvas id="raceHistoryChart" height="260" role="img" aria-label="Historical line chart comparing saved Minecraft and Marvel Rivals member counts"></canvas>
             <p class="race-panel-footnote">History starts collecting on this page from the first paired readings. It is saved in this browser.</p>
           </section>
           <section class="race-panel race-record-panel">
-            <div class="race-panel-heading"><div><span class="race-panel-kicker">HALL OF FAME</span><h2>Race records</h2></div><span class="race-trophy">🏆</span></div>
+            <div class="race-panel-heading"><div><span class="race-panel-kicker">HALL OF FAME</span><h2>High scores</h2></div><span class="race-trophy">🏆</span></div>
             <div class="race-record-grid">
               <div><span>Highest Minecraft count</span><strong id="raceRecordPeak">Collecting…</strong></div>
               <div><span>Biggest Minecraft lead</span><strong id="raceRecordLead">Not yet</strong></div>
@@ -82,16 +82,16 @@
             </div>
           </section>
           <section class="race-panel race-achievements-panel">
-            <div class="race-panel-heading"><div><span class="race-panel-kicker">UNLOCK YOUR BADGES</span><h2>Community achievements</h2></div><span class="race-panel-tag">MILESTONES</span></div>
+            <div class="race-panel-heading"><div><span class="race-panel-kicker">UNLOCK YOUR BADGES</span><h2>Unlocked loot</h2></div><span class="race-panel-tag">MILESTONES</span></div>
             <div id="raceAchievements" class="race-achievements"></div>
           </section>
           <section class="race-panel race-forecast-panel">
-            <div class="race-panel-heading"><div><span class="race-panel-kicker">THE ROAD AHEAD</span><h2>Catch-up outlook</h2></div><span class="race-panel-tag">7-DAY TREND</span></div>
+            <div class="race-panel-heading"><div><span class="race-panel-kicker">THE ROAD AHEAD</span><h2>Crystal ball</h2></div><span class="race-panel-tag">7-DAY TREND</span></div>
             <p id="raceForecast" class="race-forecast">Collecting readings before estimating a trend.</p>
             <p class="race-panel-footnote">Estimates use locally collected paired readings. They are not guarantees and are withheld when the data is too thin or the gap is not closing.</p>
           </section>
           <section class="race-panel race-feed-panel">
-            <div class="race-panel-heading"><div><span class="race-panel-kicker">WHAT'S HAPPENING</span><h2>Race activity</h2></div><span class="race-panel-tag">LATEST EVENTS</span></div>
+            <div class="race-panel-heading"><div><span class="race-panel-kicker">WHAT'S HAPPENING</span><h2>World chat</h2></div><span class="race-panel-tag">LATEST EVENTS</span></div>
             <div id="raceActivityFeed" class="race-activity-feed" aria-live="polite"></div>
           </section>
         </div>
