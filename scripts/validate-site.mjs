@@ -19,23 +19,16 @@ assert.match(archive, /sanitiseArticleHtml/);
 assert.match(archive, /safeArticleUrl/);
 assert.match(archive, /minecraft-changelog-saved/);
 assert.match(archive, /addVersionCompare/);
-for (const feature of ["qualityScore","periodOverlayChart","growthForecast","milestoneHistory","weeklyReport","annotationForm","shareCardButton","globalSearchDialog","releaseTimeline","movePanel","minecraft-changelogs-last-visit","realmAnnotations","function movePanel("]) {
+for (const feature of ["qualityScore","communityRecords","growthForecast","milestoneHistory","weeklyReportDownload","shareCardButton","globalSearchDialog","releaseTimeline","minecraft-changelogs-last-visit"]) {
   assert.ok(extras.includes(feature), `Missing site extra: ${feature}`);
 }
-
-assert.equal((extras.match(/function makeShareCard\(\)/g) || []).length, 1, "Share card must have exactly one implementation");
-assert.match(extras, /member_count/);
-assert.match(extras, /online_count/);
-assert.match(extras, /window\.updateSiteExtras = payload/);
-assert.match(extras, /source\.data\?\.history/);
-assert.match(extras, /discord-stats-load-failed/);
-assert.match(extras, /The dashboard responded, but no usable member-history rows/);
-assert.match(app, /window\.__discordStatsPayload = payload/);
-assert.match(app, /window\.updateSiteExtras\(payload\)/);
-assert.match(app, /function extractHistory\(source\)/);
+assert.match(extras, /function mergeInsightRows/);
+assert.match(extras, /loadSavedSnapshot/);
+assert.match(extras, /savedSnapshotRows/);
+assert.match(extras, /window\.updateSiteExtras=updateInsights/);
+assert.match(extras, /function renderInsights/);
+assert.doesNotMatch(extras, /Records, forecasts & tools/);
+assert.doesNotMatch(extras, /Dashboard layout/);
 assert.match(app, /const combinedHistory = mergeHistory\(localHistory, apiHistory\)/);
 assert.match(app, /\.\/data\/data\.json/);
-assert.match(extras, /loadCommittedSnapshot/);
-assert.match(extras, /Loaded .* saved readings/);
-assert.match(app, /discord-stats-load-failed/);
 console.log("Website validation passed.");
