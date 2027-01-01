@@ -139,3 +139,67 @@ html[data-theme="light"] .analytics-page .plus-controls{background:#263235}
 @media(max-width:760px){.analytics-page .status-banner{grid-template-columns:1fr auto;gap:10px}.analytics-page .status-banner .status-milestone{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,1fr) minmax(90px,.6fr)}.analytics-page .status-banner .status-age{grid-column:2;grid-row:1}}
 @media(max-width:420px){.analytics-page .status-banner .status-milestone{grid-template-columns:1fr;gap:8px}.analytics-page .status-banner #bannerMilestoneText{white-space:normal}.analytics-page .status-banner .status-age{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.analytics-page .status-milestone-track>span{transition:none}}
+
+
+/* Pixel-style celebration when a new member milestone is crossed */
+.analytics-page .status-milestone{position:relative;isolation:isolate}
+.analytics-page .status-milestone.milestone-celebrating{
+  animation:milestone-banner-pop .72s cubic-bezier(.2,.9,.25,1.25),milestone-banner-glow 2.2s ease-out;
+  border-color:#b9ed72;
+  box-shadow:0 0 0 2px rgba(185,237,114,.2),0 0 24px rgba(132,220,79,.42),inset 0 0 20px rgba(132,220,79,.12);
+}
+.analytics-page .status-milestone.milestone-celebrating #bannerMilestoneText{
+  color:#d9ff9a;
+  text-shadow:0 0 12px rgba(180,255,105,.75);
+}
+.analytics-page .status-milestone.milestone-celebrating .status-milestone-track>span{
+  filter:brightness(1.65);
+  box-shadow:0 0 14px rgba(190,255,117,.9);
+}
+.analytics-page .milestone-celebration{
+  position:absolute;z-index:5;left:50%;top:50%;pointer-events:none;
+  padding:9px 15px;border:2px solid #e0ff9b;border-radius:3px;
+  background:linear-gradient(135deg,#315f2d,#172d1d);
+  color:#f4ffd9;font-size:clamp(10px,1.3vw,14px);font-weight:1000;
+  letter-spacing:.08em;text-align:center;white-space:nowrap;
+  text-shadow:2px 2px 0 #183318,0 0 12px rgba(211,255,143,.8);
+  box-shadow:4px 4px 0 rgba(0,0,0,.35),0 0 25px rgba(161,232,95,.6);
+  transform:translate(-50%,-50%) scale(.45);opacity:0;
+  animation:milestone-toast-burst 2.25s cubic-bezier(.16,.8,.25,1) forwards;
+}
+.analytics-page .milestone-spark{
+  position:absolute;left:50%;top:50%;width:7px;height:7px;
+  background:#d9ff83;border:1px solid #f4ffd2;
+  box-shadow:0 0 9px rgba(215,255,135,.9);
+  opacity:0;pointer-events:none;
+  animation:milestone-pixel-burst 1.05s ease-out forwards;
+  animation-delay:calc(var(--spark)*18ms);
+}
+.analytics-page .milestone-spark:nth-child(3n){background:#8ce7ff;border-color:#d8f8ff}
+.analytics-page .milestone-spark:nth-child(3n + 1){background:#fff0a1;border-color:#fff9d5}
+@keyframes milestone-banner-pop{
+  0%{transform:scale(1)}
+  28%{transform:scale(1.035) rotate(-.4deg)}
+  55%{transform:scale(.99) rotate(.3deg)}
+  100%{transform:scale(1)}
+}
+@keyframes milestone-banner-glow{
+  0%,100%{background-color:transparent}
+  35%{background-color:rgba(154,226,88,.2)}
+}
+@keyframes milestone-toast-burst{
+  0%{opacity:0;transform:translate(-50%,-35%) scale(.45)}
+  16%{opacity:1;transform:translate(-50%,-55%) scale(1.08)}
+  28%{transform:translate(-50%,-50%) scale(1)}
+  78%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-70%) scale(.92)}
+}
+@keyframes milestone-pixel-burst{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+  15%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + (var(--spark) - 7)*13px),calc(-50% - (var(--spark)%4)*15px - 24px)) rotate(135deg) scale(.2)}
+}
+@media(prefers-reduced-motion:reduce){
+  .analytics-page .status-milestone.milestone-celebrating{animation:none;box-shadow:0 0 0 2px rgba(185,237,114,.35)}
+  .analytics-page .milestone-celebration,.analytics-page .milestone-spark{animation:none;display:none}
+}
