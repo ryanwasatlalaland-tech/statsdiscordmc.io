@@ -591,16 +591,28 @@ function renderLifetimeGrowthChart(history){
   makeChart("lifetimeGrowthChart",{
     type:"line",
     data:{datasets:[{label:"Members",data:points.map(p=>({x:p.time,y:p.members})),borderColor:"#79c95a",backgroundColor:"rgba(121,201,90,.16)",fill:true,tension:.22,pointRadius:points.length>90?0:2,pointHoverRadius:6,spanGaps:false}]},
-    options:{responsive:true,maintainAspectRatio:false,interaction:{intersect:false,mode:"nearest"},plugins:{legend:{display:false},tooltip:{callbacks:{
-      title:items=>items.length?new Date(items[0].raw.x).toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}):"",
-      label:ctx=>ctx.raw.y==null?"No reading recorded":`Members: ${fmt(ctx.raw.y)}`,
-      afterBody:items=>{
-        const index=points.findIndex(p=>p.time===items[0]?.raw.x);
-        if(index<0||!points[index].record)return "Missing day — no value inferred";
-        const previous=points.slice(0,index).reverse().find(p=>p.record);
-        return previous?`Change since previous recorded day: ${signed(points[index].members-previous.members)}`:"First recorded day";
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      interaction:{intersect:false,mode:"nearest"},
+      plugins:{
+        legend:{display:false},
+        tooltip:{callbacks:{
+          title:items=>items.length?new Date(items[0].raw.x).toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}):"",
+          label:ctx=>ctx.raw.y==null?"No reading recorded":`Members: ${fmt(ctx.raw.y)}`,
+          afterBody:items=>{
+            const index=points.findIndex(p=>p.time===items[0]?.raw.x);
+            if(index<0||!points[index].record)return "Missing day — no value inferred";
+            const previous=points.slice(0,index).reverse().find(p=>p.record);
+            return previous?`Change since previous recorded day: ${signed(points[index].members-previous.members)}`:"First recorded day";
+          }
+        }}
+      },
+      scales:{
+        x:{type:"linear",grid:{display:false},ticks:{maxTicksLimit:9,callback:value=>new Date(value).toLocaleDateString(undefined,{month:"short",year:"2-digit",timeZone:"UTC"})}},
+        y:{beginAtZero:false,ticks:{callback:value=>Number(value).toLocaleString()},title:{display:true,text:"Total members"}}
       }
-    }}},scales:{x:{type:"linear",grid:{display:false},ticks:{maxTicksLimit:9,callback:value=>new Date(value).toLocaleDateString(undefined,{month:"short",year:"2-digit",timeZone:"UTC"})}},y:{beginAtZero:false,ticks:{callback:value=>Number(value).toLocaleString()},title:{display:true,text:"Total members"}}}}
+    }
   });
 }
 
