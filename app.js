@@ -688,6 +688,41 @@ function render(payload) {
     milestoneFill.style.width = `${progress}%`;
     milestoneProgress.setAttribute("aria-valuenow", String(Math.round(progress)));
     milestoneProgress.setAttribute("aria-valuetext", `${progress.toFixed(1)}% complete`);
+
+    // Celebrate only a newly crossed milestone, not the initial page load.
+    const milestoneStorageKey = "statsdiscordmc-last-banner-members";
+    let previousMembers = null;
+    try {
+      const stored = Number(localStorage.getItem(milestoneStorageKey));
+      if (Number.isFinite(stored) && stored > 0) previousMembers = stored;
+      localStorage.setItem(milestoneStorageKey, String(currentMembers));
+    } catch {}
+    const crossed = previousMembers === null
+      ? []
+      : milestoneTargets.filter(value => previousMembers < value && currentMembers >= value);
+    if (crossed.length) {
+      const reached = crossed.at(-1);
+      const banner = milestoneProgress.closest(".status-milestone");
+      if (banner) {
+        banner.classList.remove("milestone-celebrating");
+        banner.querySelector(".milestone-celebration")?.remove();
+        const celebration = document.createElement("div");
+        celebration.className = "milestone-celebration";
+        celebration.setAttribute("role", "status");
+        celebration.textContent = `✦ ${fmt(reached)} MEMBERS REACHED! ✦`;
+        for (let i = 0; i < 14; i++) {
+          const spark = document.createElement("i");
+          spark.className = "milestone-spark";
+          spark.style.setProperty("--spark", String(i));
+          celebration.append(spark);
+        }
+        banner.append(celebration);
+        void banner.offsetWidth;
+        banner.classList.add("milestone-celebrating");
+        celebration.addEventListener("animationend", () => celebration.remove(), { once: true });
+        window.setTimeout(() => banner.classList.remove("milestone-celebrating"), 2400);
+      }
+    }
   }
 
   byId("totalMembers").textContent = fmt(latest.members);
