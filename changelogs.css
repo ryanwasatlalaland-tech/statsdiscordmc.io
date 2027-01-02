@@ -889,3 +889,70 @@ html[data-theme="light"] .changelog-reader-dialog .reader-header{background:line
 html[data-theme="light"] .changelog-reader-dialog .reader-header h2{color:#203326}
 html[data-theme="light"] .changelog-reader-dialog .reader-header p{color:#536b50}
 html[data-theme="light"] .changelog-reader-dialog .reader-close{background:#e4efdf;color:#203326;border-color:#a8c39b}
+
+
+/* High-contrast text for the changelog filter and toolbar controls. */
+.changelog-page .changelog-toolbar .filter-row button,
+.changelog-page .changelog-toolbar .hotfix-toggle{
+  color:#302719!important;
+  background:#ead8ad!important;
+  border:2px solid #92754b!important;
+  font-size:12px;
+  font-weight:900;
+  line-height:1.25;
+  text-shadow:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(43,32,18,.35);
+}
+.changelog-page .changelog-toolbar .filter-row button.active{
+  color:#fff!important;
+  background:linear-gradient(180deg,#579847,#347536)!important;
+  border-color:#244e29!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.65)!important;
+}
+.changelog-page .changelog-toolbar .filter-row button:hover:not(.active),
+.changelog-page .changelog-toolbar .hotfix-toggle:hover{
+  color:#211b12!important;
+  background:#f5e7c5!important;
+  border-color:#b18a4d!important;
+}
+.changelog-page .changelog-toolbar .filter-row button:focus-visible,
+.changelog-page .changelog-toolbar .hotfix-toggle:focus-within,
+.changelog-page .changelog-toolbar .collapse-actions button:focus-visible{
+  outline:3px solid #a8db76!important;
+  outline-offset:3px;
+}
+.changelog-page .changelog-toolbar .hotfix-toggle span{
+  color:#302719!important;
+  font-size:12px;
+  font-weight:900;
+}
+.changelog-page .changelog-toolbar .collapse-actions button{
+  min-height:42px;
+  padding:8px 13px;
+  border:2px solid #718077!important;
+  border-radius:3px!important;
+  background:linear-gradient(180deg,#34443c,#202e28)!important;
+  color:#fff!important;
+  font-size:12px;
+  font-weight:900;
+  line-height:1.25;
+  text-shadow:0 1px 2px rgba(0,0,0,.9)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #101a15!important;
+}
+.changelog-page .changelog-toolbar .collapse-actions button:hover{
+  background:linear-gradient(180deg,#49634e,#2d4434)!important;
+  border-color:#a4d77d!important;
+  color:#fff!important;
+}
+.changelog-page .changelog-toolbar .collapse-actions button:active{transform:translateY(1px)}
+.changelog-page .changelog-toolbar .filter-label,
+.changelog-page .changelog-toolbar .changelog-search>span{
+  color:#d9e5cf;
+  font-weight:950;
+  text-shadow:0 1px 2px #111b14;
+}
+@media(max-width:760px){
+  .changelog-page .changelog-toolbar .filter-row button,
+  .changelog-page .changelog-toolbar .collapse-actions button,
+  .changelog-page .changelog-toolbar .hotfix-toggle span{font-size:13px}
+}
