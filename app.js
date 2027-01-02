@@ -1100,3 +1100,40 @@ function refreshAllChartContrast(){
 
 setTimeout(refreshAllChartContrast, 300);
 setTimeout(refreshAllChartContrast, 1200);
+
+// History is presented as a focused modal, opened from either navigation.
+(() => {
+  const dialog = byId("history");
+  if (!dialog) return;
+  let lastTrigger = null;
+  const open = trigger => {
+    if (dialog.open) return;
+    lastTrigger = trigger || document.activeElement;
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    document.body.classList.add("history-modal-open");
+    dialog.querySelector("[data-close-history]")?.focus();
+  };
+  const close = () => {
+    if (typeof dialog.close === "function" && dialog.open) dialog.close();
+    else dialog.removeAttribute("open");
+    document.body.classList.remove("history-modal-open");
+    lastTrigger?.focus?.();
+  };
+  document.addEventListener("click", event => {
+    const link = event.target.closest('a[href$="#history"], a[href*="#history"]');
+    if (link && new URL(link.href, location.href).pathname === location.pathname && new URL(link.href, location.href).hash === "#history") {
+      event.preventDefault();
+      open(link);
+      return;
+    }
+    if (event.target.closest("[data-close-history]")) close();
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) close();
+  });
+  dialog.addEventListener("close", () => {
+    document.body.classList.remove("history-modal-open");
+    lastTrigger?.focus?.();
+  });
+})();
