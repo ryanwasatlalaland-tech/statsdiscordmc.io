@@ -5,7 +5,29 @@
   const status = document.getElementById("statsShareStatus");
   const downloadButton = document.getElementById("downloadStatsCard");
   const shareButton = document.getElementById("shareStatsCard");
+  const notice = document.getElementById("statsShareNotice");
+  const noticeTitle = document.getElementById("statsShareNoticeTitle");
+  const noticeMessage = document.getElementById("statsShareNoticeMessage");
+  const closeNoticeButton = document.getElementById("closeStatsShareNotice");
   if (!canvas || !downloadButton || !shareButton) return;
+
+  function showNotice(title, message) {
+    if (!notice || !noticeTitle || !noticeMessage) {
+      status.textContent = message;
+      return;
+    }
+    noticeTitle.textContent = title;
+    noticeMessage.textContent = message;
+    notice.hidden = false;
+    document.body.classList.add("stats-share-dialog-open");
+    closeNoticeButton?.focus();
+  }
+  function closeNotice() {
+    if (!notice || notice.hidden) return;
+    notice.hidden = true;
+    document.body.classList.remove("stats-share-dialog-open");
+    shareButton.focus();
+  }
 
   const ctx = canvas.getContext("2d");
   let latestCard = null;
@@ -167,9 +189,9 @@
       }
       const copied=await copyDashboardLink(shareUrl);
       if(copied) {
-        status.textContent="No share feature is available on this device, so the dashboard link has been copied to your clipboard. Use Download PNG to save the image itself.";
+        showNotice("Link copied!", "No share feature is available on this device, so the dashboard link has been copied to your clipboard. Paste it into a message or post to share your community stats. Use Download PNG if you want to share the image itself.");
       } else {
-        status.textContent="This device cannot open a share menu or copy automatically. Please copy the dashboard URL from your browser's address bar.";
+        showNotice("Copy the dashboard link", "This device could not open a share menu or copy automatically. Copy the dashboard URL from your browser's address bar, then paste it wherever you want to share your stats.");
       }
       return;
     } catch(error) {
@@ -179,6 +201,9 @@
 
   downloadButton.addEventListener("click",download);
   shareButton.addEventListener("click",share);
+  closeNoticeButton?.addEventListener("click",closeNotice);
+  notice?.querySelectorAll("[data-close-share-notice]").forEach(button=>button.addEventListener("click",closeNotice));
+  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeNotice();});
   window.addEventListener("discord-stats-updated",event=>update(event.detail));
   document.addEventListener("DOMContentLoaded",()=>{
     const payload=window.__discordStatsPayload || window.__discordStatsPayload;
