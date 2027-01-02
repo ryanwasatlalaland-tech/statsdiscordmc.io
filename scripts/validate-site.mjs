@@ -35,7 +35,7 @@ for (const feature of ["loadLocalHistory", "mergeHistory", "fetchApiJson", "/ref
   assert.ok(app.includes(feature), `Missing core data feature: ${feature}`);
 }
 assert.ok(
-  app.indexOf("const localData = await loadLocalHistory()") <
+  app.indexOf("const localData = await loadLocalHistory(showSpinner)") <
     app.indexOf("payload = await fetchApiJson"),
   "The committed snapshot must be loaded before the live API request."
 );
@@ -84,9 +84,9 @@ assert.ok(read("app.js").includes('icon.textContent = dark ? "☀" : "☾"') && 
 assert.ok(index.includes('class="utility-actions"') && index.includes("refresh-icon") && index.includes('title="Open community widget"'), "The utility bar must group polished refresh/theme actions and provide a labelled mobile widget control.");
 assert.ok(read("mobile-experience.css").includes("@media(min-width:921px)") && read("mobile-experience.css").includes(".mobile-widget-toggle{display:none}"), "The widget quick-toggle must remain hidden on desktop.");
 assert.ok(archive.includes('byId("statusDot")?.classList.add("live")') && archive.includes('if (trackerStatus) trackerStatus.textContent') && archive.includes('if (statusSmall) statusSmall.textContent'), "Changelog loading must tolerate tracker and status controls being removed from the utility bar.");
-assert.ok(archivePage.includes("changelogs.js?v=20270102-load-resilience1"), "Individual changelog sharing must bust cached JavaScript.");
+assert.ok(archivePage.includes("changelogs.js?v=20270102-reliability-speed1"), "Individual changelog sharing must bust cached JavaScript.");
 assert.ok(read("app.js").includes('if (trackerStatus) trackerStatus.textContent') && read("app.js").includes('if (statusBanner) statusBanner.className'), "Tracker status rendering must tolerate the optional duplicate status controls being absent.");
-assert.ok(index.includes('app.js?v=20270102-hidden-mobs3'), "The dashboard must bust stale cached app.js assets after the hidden encounter update.");
+assert.ok(index.includes('app.js?v=20270102-reliability-speed1'), "The dashboard must bust stale cached app.js assets after the hidden encounter update.");
 assert.ok(read("app.js").includes('"./data/data.json"') && read("app.js").includes('const localData = await loadLocalHistory()') && read("app.js").includes('render(savedPayload)'), "The dashboard must render the committed snapshot before attempting the live API.");
 assert.ok(read("app.js").includes('refreshButton.classList.add("is-refreshing")') && read("app.js").includes('refreshButton.classList.toggle("refresh-success", !failed)'), "Manual refresh must show animated loading and completion feedback.");
 assert.ok(index.includes('id="refreshButton"') && index.indexOf('id="refreshButton"') < index.indexOf('id="themeToggle"') && index.slice(index.indexOf('class="mobile-utility-bar"'), index.indexOf('class="mobile-sidebar-backdrop"')).includes('id="refreshButton"'), "Refresh data must sit in the floating utility bar alongside the theme toggle.");
@@ -205,6 +205,7 @@ assert.ok(app.includes("if (!document.hidden) load()") && app.includes("lastLoad
 assert.ok(archive.includes("fetchChangelogFeed") && archive.includes("ARCHIVE_TIMEOUT_MS") && archive.includes("AbortController") && archive.includes("await response.json()"), "Changelog API requests must remain timed out through response-body parsing.");
 assert.ok(!archive.includes("changelogBadgeObserver") && archive.includes("classifyRenderedChangelogBadges();"), "Changelog badges must be classified after rendering without a document-wide mutation observer.");
 assert.ok(read("site-extras.js").includes("minecraft-changelogs-cache-v1") && read("site-extras.js").includes("setTimeout(()=>controller.abort(),8000)"), "Global search must reuse the saved archive and bound its optional remote request.");
+assert.ok(read("site-extras.js").includes("items.slice(0,18)") && read("site-extras.js").includes("remoteChangelogs.forEach"), "Global search must continue rendering remote changelog matches.");
 assert.ok(raceScript.includes('getJson("./data/data.json","no-cache")') && raceScript.includes("invitePromise||loadMinecraftInvite()"), "The race page must revalidate its saved snapshot and avoid duplicate invite fallback requests.");
 assert.ok(read("rivalry-race.js").includes("if (!document.hidden) refreshMarvelCount()"), "The sidebar race must pause external polling in hidden tabs.");
 assert.ok(archive.includes("ARCHIVE_CACHE_KEY") && archive.includes("Showing the last saved archive"), "Changelogs must retain a device-local fallback when the live feed is unavailable.");
