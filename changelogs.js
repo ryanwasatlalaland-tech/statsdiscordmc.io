@@ -136,6 +136,15 @@ function makeArticle(article,index){
       </div>
     </div>`;
 
+  details.querySelector("summary").addEventListener("click",event=>{
+    if(!window.matchMedia("(max-width: 760px)").matches)return;
+    if(event.target.closest("button,a"))return;
+    event.preventDefault();
+    event.stopPropagation();
+    const sorted=[...state.articles].sort((a,b)=>new Date(b.createdAt||b.updatedAt||0)-new Date(a.createdAt||a.updatedAt||0));
+    openReader(sorted.findIndex(item=>String(item.id)===String(article.id)));
+  });
+
   details.addEventListener("toggle",()=>{
     if(details.open){
       enhanceArticleContent(details.querySelector(".changelog-body"));
