@@ -231,3 +231,7 @@ for (const [pagePath, pageHtml] of [["index.html", index], ["changelogs.html", a
   const ids = [...pageHtml.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, `${pagePath} contains duplicate element IDs.`);
 }
+
+assert.ok(read("app.js").includes("for (let i = 0; i < 24; i++)") && read("app.js").includes("Math.cos(angle) * 112"), "Member milestone celebrations must use a wider, denser pixel burst.");
+assert.ok(read("analytics-enhancements.css").includes("milestone-rays") && read("analytics-enhancements.css").includes("milestone-frame-spin") && read("analytics-enhancements.css").includes("milestone-frame-pulse") && read("analytics-enhancements.css").includes("prefers-reduced-motion:reduce"), "Member milestone celebrations must have layered emerald flares and reduced-motion support.");
+assert.ok(index.includes("analytics-enhancements.css?v=20270102-milestone-flare1"), "Member milestone visual enhancements must bust the dashboard stylesheet cache.");
