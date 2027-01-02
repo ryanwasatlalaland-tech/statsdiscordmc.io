@@ -802,3 +802,6 @@ html[data-theme="light"] .changelog-page .changelog-card:not([open]){
 .notify-shell>label{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid rgba(151,195,128,.2);border-radius:11px;background:#1d3023;font-weight:750}
 .notify-shell input{accent-color:#91c96d;width:18px;height:18px}.notify-enable{min-height:44px;border:1px solid #7ba95e;border-radius:11px;background:#365a38;color:#f2f8ed;font-weight:900;cursor:pointer}
 .notify-status{font-size:12px!important;color:#a9d68b!important}.notify-shell small{color:#9eaf99;line-height:1.5}
+
+/* Keep the reading action visible in the collapsed article header. */
+.changelog-badges .header-read-article{min-height:30px;padding:5px 10px;font-size:11px;white-space:nowrap}
