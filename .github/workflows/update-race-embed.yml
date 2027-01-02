@@ -1,0 +1,49 @@
+name: Update Discord race embed
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Keep the same Discord message fresh on the existing five-minute data cadence.
+    - cron: "4-59/5 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-discord-race-embed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: ${{ secrets.DISCORD_RACE_WEBHOOK_URL != '' && vars.DISCORD_INVITE != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Update the persistent race embed
+        env:
+          DISCORD_INVITE: ${{ vars.DISCORD_INVITE }}
+          DISCORD_RACE_WEBHOOK_URL: ${{ secrets.DISCORD_RACE_WEBHOOK_URL }}
+        run: node scripts/update-race-embed.mjs
+
+      - name: Save Discord message ID
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/race-discord-message.json
+          if git diff --cached --quiet; then
+            echo "The race message ID is already up to date."
+          else
+            git commit -m "Save live Discord race message ID"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
