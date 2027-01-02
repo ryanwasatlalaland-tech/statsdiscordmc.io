@@ -202,3 +202,18 @@ assert.ok(archive.includes("fetchChangelogFeed") && archive.includes("ARCHIVE_TI
 assert.ok(archive.includes("ARCHIVE_CACHE_KEY") && archive.includes("Showing the last saved archive"), "Changelogs must retain a device-local fallback when the live feed is unavailable.");
 assert.ok(archivePage.includes("changelogs.js?v=20270102-load-resilience1"), "Changelog resilience changes must bust cached JavaScript.");
 assert.ok(raceScript.includes("if(!document.hidden)refreshRaceData(false)") && raceScript.includes("visibilitychange"), "The standalone race page must avoid unnecessary background refreshes and catch up when visible.");
+
+
+// Every local script and stylesheet referenced by the three public pages must exist.
+for (const [pagePath, pageHtml] of [["index.html", index], ["changelogs.html", archivePage], ["race.html", racePage]]) {
+  const seen = new Set();
+  for (const match of pageHtml.matchAll(/(?:src|href)=["'](\\.{1,2}\\/[^"']+)["']/g)) {
+    const asset = match[1].split(/[?#]/)[0];
+    if (!/\\.(?:js|css|png|svg|json|webp|woff2?)$/i.test(asset)) continue;
+    if (seen.has(asset)) continue;
+    seen.add(asset);
+    assert.ok(fs.existsSync(asset), `${pagePath} references a missing local asset: ${asset}`);
+  }
+  const ids = [...pageHtml.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+  assert.equal(new Set(ids).size, ids.length, `${pagePath} contains duplicate element IDs.`);
+}
