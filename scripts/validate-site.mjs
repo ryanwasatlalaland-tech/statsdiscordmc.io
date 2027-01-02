@@ -73,7 +73,8 @@ const shareCard = read("share-card.js");
 for (const feature of ["statsShareCanvas", "discord-stats-updated", "downloadStatsCard", "shareStatsCard", "toBlob", "navigator.share", "TOTAL MEMBERS", "GROWTH · 24 HOURS"]) {
   assert.ok(shareCard.includes(feature), `Missing shareable dashboard card feature: ${feature}`);
 }
-assert.ok(index.includes("statsShareCanvas") && index.includes("Community stats card"), "The main dashboard must show the shareable community stats card.");
+assert.ok(index.includes("statsShareCanvas") && index.includes('id="statsShareDialog"') && index.includes('id="openStatsShareDialog"'), "The share card must open from a top-level button into its own modal.");
+assert.ok(!index.includes('id="shareCardSection"') && !index.includes('>Share stats card</a>'), "The share card must not remain as an inline panel or sidebar destination.");
 assert.ok(index.includes('id="mobileWidgetToggle"') && index.includes('id="mobileSidebarBackdrop"'), "The dashboard must provide a widget quick-toggle and backdrop, not a navigation hamburger.");
 assert.ok(index.includes('id="mobileSidebar"') && index.includes("mobile-sidebar-open") && index.includes('aria-expanded'), "The dashboard widget panel must expose its expanded state.");
 assert.ok(index.includes('class="mobile-utility-bar"') && index.includes('id="themeToggle"') && index.includes('id="trackerStatus"'), "The dashboard must show floating theme and tracker controls.");
@@ -85,7 +86,7 @@ assert.ok(index.includes("statsShareNotice") && index.includes("statsShareNotice
 for (const feature of ["showNotice(\"Link copied!\"", "closeStatsShareNotice", "data-close-share-notice"]) {
   assert.ok(shareCard.includes(feature) || index.includes(feature), `Missing share notification modal behavior: ${feature}`);
 }
-for (const feature of ["stats-share-dialog-panel", "share-notice-pop", "stats-share-dialog-open"]) {
+for (const feature of ["stats-card-dialog", "stats-card-close", "share-notice-pop", "stats-share-dialog-open"]) {
   assert.ok(read("analytics-enhancements.css").includes(feature), `Missing share notification modal styling: ${feature}`);
 }
 
