@@ -38,6 +38,7 @@
   <script src="./config.js" defer></script>
   <script src="./app.js?v=20270102-mobile-data-recovery1" defer></script>
   <script src="./share-card.js?v=20270102-share-modal1" defer></script>
+  <script src="./invite-details.js?v=20270102-invite-modal1" defer></script>
   <script src="./rivalry-race.js?v=20270101-pixel-match1" defer></script>
   <script src="./analytics-plus.js?v=20270102-daily-chart-contrast1" defer></script>
   <script src="./site-extras.js?v=20270101-instant-snapshot1" defer></script>
@@ -142,7 +143,10 @@
           <div><span>Members</span><strong id="heroMembers">—</strong></div>
           <div><span>Online</span><strong id="heroOnline">—</strong></div>
         </div>
-        <a class="invite-button" id="inviteButton" href="#" target="_blank" rel="noopener noreferrer">Open Discord invite ↗</a>
+        <div class="invite-actions">
+          <a class="invite-button" id="inviteButton" href="#" target="_blank" rel="noopener noreferrer">Open Discord invite ↗</a>
+          <button class="secondary mc-button invite-details-button" id="openInviteDetails" type="button" aria-haspopup="dialog" aria-controls="inviteDetailsDialog">ⓘ Invite details</button>
+        </div>
       </div>
     </section>
 
@@ -224,14 +228,7 @@
         <div><dt>Next expected run</dt><dd id="nextRun">—</dd></div>
         <div><dt>Missing intervals</dt><dd id="missingIntervals">—</dd></div>
       </dl></article>
-      <article class="panel summary chest-panel"><div class="panel-head"><div><h2>Invite details</h2><p>The Discord server source being monitored</p></div></div><dl>
-        <div><dt>Server</dt><dd id="serverName">—</dd></div>
-        <div><dt>Invite code</dt><dd id="inviteCode">—</dd></div>
-        <div><dt>Channel</dt><dd id="channelName">—</dd></div>
-        <div><dt>First stored reading</dt><dd id="firstReading">—</dd></div>
-        <div><dt>Last stored reading</dt><dd id="lastChecked">—</dd></div>
-        <div><dt>Collection source</dt><dd>Discord invite counts</dd></div>
-      </dl></article>
+
     </section>
 
     
@@ -241,6 +238,20 @@
       <div class="stats-share-preview"><canvas id="statsShareCanvas" width="1200" height="630" role="img" aria-label="Shareable Minecraft community statistics card preview."></canvas></div>
       <p class="stats-share-status" id="statsShareStatus" role="status" aria-live="polite">Waiting for the latest saved or live server statistics…</p>
       <div class="stats-share-actions"><button class="secondary mc-button" id="shareStatsCard" type="button" disabled>↗ Share card</button><button class="secondary mc-button" id="downloadStatsCard" type="button" disabled>▣ Download PNG</button></div>
+    </dialog>
+    <dialog class="stats-card-dialog invite-details-dialog" id="inviteDetailsDialog" aria-labelledby="inviteDetailsTitle">
+      <div class="stats-card-dialog-head">
+        <div><p class="eyebrow">SERVER CONNECTION</p><h2 id="inviteDetailsTitle">Invite details</h2><p>The Discord invite source and collection information for this world.</p></div>
+        <button class="stats-card-close" type="button" data-close-invite-details aria-label="Close invite details">×</button>
+      </div>
+      <dl class="invite-details-list">
+        <div><dt>Server</dt><dd id="serverName">—</dd></div>
+        <div><dt>Invite code</dt><dd id="inviteCode">—</dd></div>
+        <div><dt>Channel</dt><dd id="channelName">—</dd></div>
+        <div><dt>First stored reading</dt><dd id="firstReading">—</dd></div>
+        <div><dt>Last stored reading</dt><dd id="lastChecked">—</dd></div>
+        <div><dt>Collection source</dt><dd>Discord invite counts</dd></div>
+      </dl>
     </dialog>
 
     <footer>Made by RyanFol</footer>
