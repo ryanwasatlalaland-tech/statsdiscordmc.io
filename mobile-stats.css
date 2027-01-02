@@ -289,3 +289,14 @@
  body.analytics-page .minecraft-easter-toast{bottom:calc(82px + env(safe-area-inset-bottom));font-size:9px}
  body.analytics-page .pickaxe-loader{top:66px;padding:10px 12px}
 }
+
+
+/* Keep rare Minecraft encounters clear of the mobile utility controls. */
+@media(max-width:760px){
+ body.analytics-page .easter-chicken{bottom:22%;font-size:20px}
+ body.analytics-page .easter-slime{right:5%;bottom:23%}
+ body.analytics-page .easter-tnt{left:5%;top:48%}
+ body.analytics-page .easter-jukebox{right:5%;top:38%}
+ body.analytics-page .easter-portal{top:25%}
+ body.analytics-page .minecraft-easter-encounter{min-width:40px;height:42px}
+}
