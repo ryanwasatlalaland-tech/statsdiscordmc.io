@@ -713,13 +713,6 @@ function render(payload) {
     showFallback();
   }
 
-  const banner = byId("serverBanner");
-  if (server.bannerUrl) {
-    banner.style.backgroundImage = `url("${server.bannerUrl}")`;
-  } else {
-    banner.style.backgroundImage = "";
-  }
-
   byId("serverDescription").textContent = server.description || "";
   const inviteUrl = server.inviteUrl || (server.inviteCode ? `https://discord.gg/${server.inviteCode}` : "#");
   const inviteButton = byId("inviteButton");
