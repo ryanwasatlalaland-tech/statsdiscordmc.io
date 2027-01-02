@@ -29,6 +29,8 @@ function searchAll(q){
      .catch(()=>{remoteChangelogs=[]}).finally(()=>{clearTimeout(timeout);remoteChangelogsLoading=false;if($("globalSearchInput")?.value.trim())searchAll($("globalSearchInput").value)});
    }else remoteChangelogs=[];
   }
+  if(Array.isArray(remoteChangelogs)){remoteChangelogs.forEach(article=>{const title=String(article.title||"Minecraft update"),desc=String(article.summary||article.body||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").slice(0,125),hay=(title+" "+desc+" "+String(article.body||"").replace(/<[^>]*>/g," ")).toLowerCase();if(hay.includes(q))items.push({title,desc,url:"./changelogs.html#changelog-"+String(article.id??"").replace(/[^a-zA-Z0-9_-]/g,"-")})})}
+  items.slice(0,18).forEach(item=>{const a=document.createElement("a");a.className="site-search-result";a.href=item.url;const strong=document.createElement("strong"),small=document.createElement("small");strong.textContent=item.title;small.textContent=item.desc;a.append(strong,small);a.addEventListener("click",()=>{if($("globalSearchDialog")?.open)$("globalSearchDialog").close();if(item.url.startsWith("#")){const target=$(item.url.slice(1));if(target?.classList.contains("changelog-card")){target.open=true;target.scrollIntoView({behavior:"smooth",block:"start"})}}});out.append(a)});
  if(!items.length)out.textContent="No matching sections or updates found.";
 }
 function buildChangelogExtras(){
