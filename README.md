@@ -84,8 +84,11 @@ The changelog library brings Minecraft update notes together in a searchable int
 - Compare two versions and review additions and removals.
 - Recently added entry indicators and a release timeline.
 - A count of entries added since the previous visit.
-- Direct links to individual updates and highlighted search matches.
-- Improved expanded-entry contrast, readable parchment styling, and responsive layout.
+- Direct links to individual updates and highlighted search matches, with a native device share sheet on supported browsers and a clipboard/manual-copy fallback.
+- A dedicated **Reading View** modal with a focused article layout, reading progress, original-source link, and previous/next navigation. On mobile, tapping a changelog card opens this modal by default; the separate **Open reading view** launcher is hidden on mobile. The modal remains available and fully functional.
+- A **Jump to version** control for quickly locating a specific archived update.
+- Optional **Update alerts** for Java and/or Bedrock. When enabled, the archive checks for new entries while the page is open and can display browser notifications; notification clicks open the relevant changelog.
+- Improved expanded-entry contrast, readable parchment styling, and a bespoke app-like mobile layout that is deliberately independent of the desktop composition.
 
 Article HTML is sanitised before display. Unsafe elements and attributes are removed, and external article links are restricted to safe HTTPS destinations.
 
@@ -183,8 +186,10 @@ The project is an independent community tool and is not affiliated with or endor
 | `race-page.js` | Standalone race data loading, local history, chart, records, achievements, activity feed, forecast, effects, and exports. |
 | `race-page.css` | Standalone race page layout and pixel-game art direction. |
 | `changelogs.html` | Minecraft changelog archive page. |
-| `changelogs.js` | Changelog loading, filtering, saved entries, version comparison, and safe article rendering. |
-| `changelogs.css` | Changelog page styling and readability improvements. |
+| `changelogs.js` | Changelog loading, filtering, saved entries, version comparison/jump, Reading View modal, native sharing, update alerts, and safe article rendering. |
+| `changelogs.css` | Desktop changelog page styling, Reading View and notification modal presentation, and readability improvements. |
+| `mobile-changelogs.css` | Bespoke mobile changelog layout, including mobile-default Reading View behavior presentation and responsive modal styling. |
+| `changelog-sw.js` | Service worker used to display changelog notifications and open the related update when a notification is selected. | |
 | `site-extras.js` | Global search, release timeline, recently added updates, and changelog extras. |
 | `site-extras.css` | Search, timeline, accessibility, and changelog extra styling. |
 | `scripts/update-stats.mjs` | Fetches public invite counts and updates the committed snapshot. |
@@ -230,7 +235,9 @@ The repository includes a GitHub Actions validation workflow that runs on pushes
 node scripts/validate-site.mjs
 ```
 
-The validation script checks required dashboard assets, local-first snapshot loading, API refresh wiring and timeout handling, changelog sanitisation and saved-entry features, global search/timeline features, the dashboard share-card controls, the sidebar race widget and its Discord setup modal, and the standalone race page's required controls and behaviours.
+The validation script checks required dashboard assets, local-first snapshot loading, API refresh wiring and timeout handling, changelog sanitisation and saved-entry features, Reading View, version navigation and notification wiring, global search/timeline features, the dashboard share-card controls, the sidebar race widget and its Discord setup modal, and the standalone race page's required controls and behaviours.
+
+**Notification note:** changelog alerts are checked while the archive page is open. The service worker displays notifications and handles notification clicks, but the current implementation does not use a push subscription or deliver background alerts after the page has been closed.
 
 ## Credits
 
