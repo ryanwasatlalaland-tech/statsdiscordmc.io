@@ -304,8 +304,8 @@
 <script>
   // The bottom tab bar handles navigation; this control opens only the dashboard widget.
   (()=>{const sidebar=document.getElementById("mobileSidebar"),toggle=document.getElementById("mobileWidgetToggle"),backdrop=document.getElementById("mobileSidebarBackdrop");if(!sidebar||!backdrop)return;
-  const close=()=>{sidebar.classList.remove("mobile-sidebar-open");backdrop.hidden=true;toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open widget");document.body.classList.remove("mobile-menu-active");};
-  const open=()=>{sidebar.classList.add("mobile-sidebar-open");backdrop.hidden=false;toggle?.setAttribute("aria-expanded","true");toggle?.setAttribute("aria-label","Close widget");document.body.classList.add("mobile-menu-active");};
+  const close=()=>{sidebar.classList.remove("mobile-sidebar-open");backdrop.hidden=true;toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open community widget");toggle?.setAttribute("title","Open community widget");document.body.classList.remove("mobile-menu-active");};
+  const open=()=>{sidebar.classList.add("mobile-sidebar-open");backdrop.hidden=false;toggle?.setAttribute("aria-expanded","true");toggle?.setAttribute("aria-label","Close community widget");toggle?.setAttribute("title","Close community widget");document.body.classList.add("mobile-menu-active");};
   toggle?.addEventListener("click",()=>sidebar.classList.contains("mobile-sidebar-open")?close():open());backdrop.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sidebar.classList.contains("mobile-sidebar-open"))close();});window.matchMedia("(min-width: 921px)").addEventListener?.("change",e=>{if(e.matches)close();});})();
 </script>
 
