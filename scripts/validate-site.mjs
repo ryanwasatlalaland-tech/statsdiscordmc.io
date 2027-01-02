@@ -114,7 +114,9 @@ assert.ok(archivePage.includes("mobile-changelogs.css") && read("mobile-changelo
 assert.ok(archivePage.includes("mobile-experience.css") && archivePage.includes('class="mobile-utility-bar"') && archivePage.includes('id="themeToggle"') && !archivePage.slice(archivePage.indexOf('class="mobile-utility-bar"'), archivePage.indexOf('class="mobile-sidebar-backdrop"')).includes('mobile-status-card'), "The changelog utility bar must not duplicate the page live indicator.");
 assert.ok(racePage.includes("mobile-experience.css"), "The standalone race must load the bespoke mobile experience stylesheet.");
 const mobileExperience = read("mobile-experience.css");
-const mobileStats = read("mobile-stats.css");
+assert.ok(read("analytics-enhancements.css").includes("Overworld-inspired resource blocks") && read("analytics-enhancements.css").includes('font-family:"Press Start 2P",monospace'), "Headline statistic cards must use the Minecraft resource-block treatment.");
+  assert.ok(read("mobile-stats.css").includes("Keep the resource-block treatment tactile and readable on phones"), "Mobile statistic cards must retain the Minecraft resource-block treatment.");
+  const mobileStats = read("mobile-stats.css");
 for (const feature of [".server-hero", ".status-banner", ".range-buttons", ".stats article", ".member-chart-summary", ".stats-share-preview", "max-width:520px"]) {
   assert.ok(mobileStats.includes(feature), `Missing bespoke mobile dashboard feature: ${feature}`);
 }
