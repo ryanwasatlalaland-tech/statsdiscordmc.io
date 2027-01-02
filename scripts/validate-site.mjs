@@ -83,7 +83,7 @@ assert.ok(index.includes("statsShareCanvas") && index.includes('id="statsShareDi
 assert.ok(!index.includes('id="shareCardSection"') && !index.includes('>Share stats card</a>'), "The share card must not remain as an inline panel or sidebar destination.");
 assert.ok(index.includes('id="mobileWidgetToggle"') && index.includes('id="mobileSidebarBackdrop"'), "The dashboard must provide a widget quick-toggle and backdrop, not a navigation hamburger.");
 assert.ok(index.includes('id="mobileSidebar"') && index.includes("mobile-sidebar-open") && index.includes('aria-expanded'), "The dashboard widget panel must expose its expanded state.");
-assert.ok(index.includes('class="mobile-utility-bar"') && index.includes('id="themeToggle"') && index.includes('id="trackerStatus"'), "The dashboard must show floating theme and tracker controls.");
+assert.ok(index.includes('class="mobile-utility-bar"') && index.includes('id="themeToggle"') && !index.slice(index.indexOf('class="mobile-utility-bar"'), index.indexOf('class="mobile-sidebar-backdrop"')).includes('mobile-status-card'), "The dashboard utility bar must keep theme and refresh controls without duplicating the page live indicator.");
 assert.ok(!index.includes('mobileMenuToggle') && !archivePage.includes('mobileMenuToggle'), "Mobile pages must not retain the redundant hamburger navigation.");
 for (const feature of [".mobile-utility-bar", ".mobile-widget-toggle", ".mobile-status-card", ".mobile-theme-toggle", ".mobile-sidebar-backdrop", ".mobile-sidebar-open", "prefers-reduced-motion:reduce"]) {
   assert.ok(read("mobile-experience.css").includes(feature), `Missing mobile quick-control styling: ${feature}`);
@@ -98,7 +98,7 @@ for (const feature of ["stats-card-dialog", "stats-card-close", "share-notice-po
 
 assert.ok(index.includes("mobile-experience.css"), "The main dashboard must load the bespoke mobile experience stylesheet.");
 assert.ok(archivePage.includes("mobile-changelogs.css") && read("mobile-changelogs.css").includes("@media (max-width:760px)") && read("mobile-changelogs.css").includes("NATIVE MOBILE APP LAYOUT"), "The changelog must use its dedicated native mobile app layout.");
-assert.ok(archivePage.includes("mobile-experience.css") && archivePage.includes('class="mobile-utility-bar"') && archivePage.includes('id="themeToggle"') && archivePage.includes('id="trackerStatus"'), "The changelog archive must load mobile styling and show floating theme and tracker controls.");
+assert.ok(archivePage.includes("mobile-experience.css") && archivePage.includes('class="mobile-utility-bar"') && archivePage.includes('id="themeToggle"') && !archivePage.slice(archivePage.indexOf('class="mobile-utility-bar"'), archivePage.indexOf('class="mobile-sidebar-backdrop"')).includes('mobile-status-card'), "The changelog utility bar must not duplicate the page live indicator.");
 assert.ok(racePage.includes("mobile-experience.css"), "The standalone race must load the bespoke mobile experience stylesheet.");
 const mobileExperience = read("mobile-experience.css");
 const mobileStats = read("mobile-stats.css");
