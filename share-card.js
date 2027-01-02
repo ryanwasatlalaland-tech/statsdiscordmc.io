@@ -124,6 +124,30 @@
     document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
     status.textContent="Your Minecraft stats card has been downloaded.";
   }
+  async function copyDashboardLink(url) {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(url);
+        return true;
+      } catch (_) {
+        // Fall through to the legacy copy method for browsers that block Clipboard API.
+      }
+    }
+    const field=document.createElement("textarea");
+    field.value=url;
+    field.setAttribute("readonly","");
+    field.style.position="fixed";
+    field.style.opacity="0";
+    field.style.pointerEvents="none";
+    document.body.append(field);
+    field.select();
+    field.setSelectionRange(0,field.value.length);
+    let copied=false;
+    try { copied=document.execCommand("copy"); } catch (_) {}
+    field.remove();
+    return copied;
+  }
+
   async function share() {
     if(!latestCard)return;
     const blob=await makeBlob();
@@ -141,12 +165,13 @@
         status.textContent="Dashboard link shared. Download the PNG separately to share the image itself.";
         return;
       }
-      if(navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(shareUrl);
-        status.textContent="Dashboard link copied. Use Download PNG to save the image itself.";
-        return;
+      const copied=await copyDashboardLink(shareUrl);
+      if(copied) {
+        status.textContent="No share feature is available on this device, so the dashboard link has been copied to your clipboard. Use Download PNG to save the image itself.";
+      } else {
+        status.textContent="This device cannot open a share menu or copy automatically. Please copy the dashboard URL from your browser's address bar.";
       }
-      status.textContent="Link sharing is unavailable in this browser. Use Download PNG to save the image.";
+      return;
     } catch(error) {
       if(error.name!=="AbortError") status.textContent="Sharing was unavailable. You can still download the PNG or copy the page link.";
     }
