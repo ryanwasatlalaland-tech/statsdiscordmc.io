@@ -260,22 +260,53 @@ byId("latestEntryLink").addEventListener("click",event=>{
   }
 });
 
-async function copyArticlePermalink(button){
+async function shareArticlePermalink(button){
   const card=button.closest(".changelog-card");
   if(!card)return;
+  const article=state.articles.find(item=>String(item.id)===card.id.replace(/^changelog-/,""));
   const url=new URL(location.href);
   url.hash=card.id;
-  const text=url.href;
+  const shareData={
+    title:article?.title || "Minecraft changelog",
+    text:article?.summary || "Read this Minecraft community changelog.",
+    url:url.href
+  };
+  const original=button.textContent;
+  button.disabled=true;
+  button.setAttribute("aria-live","polite");
+
+  // Invoke the native share sheet directly from the user's click.
+  if(typeof navigator.share==="function"){
+    try{
+      await navigator.share(shareData);
+      button.textContent="✓ Shared";
+      button.classList.add("copied");
+      window.setTimeout(()=>{
+        button.textContent=original;
+        button.classList.remove("copied");
+        button.disabled=false;
+      },2600);
+      return;
+    }catch(error){
+      if(error?.name==="AbortError"){
+        button.textContent=original;
+        button.disabled=false;
+        return;
+      }
+      // Fall through to copying if the native share sheet is unavailable.
+    }
+  }
+
   let copied=false;
   try{
     if(navigator.clipboard?.writeText){
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(url.href);
       copied=true;
     }
   }catch{}
   if(!copied){
     const field=document.createElement("textarea");
-    field.value=text;
+    field.value=url.href;
     field.setAttribute("readonly","");
     field.style.position="fixed";
     field.style.opacity="0";
@@ -284,10 +315,10 @@ async function copyArticlePermalink(button){
     try{copied=document.execCommand("copy")}catch{}
     field.remove();
   }
-  const original=button.textContent;
   button.textContent=copied?"✓ Link copied":"Copy link manually";
   button.classList.toggle("copied",copied);
-  if(!copied) button.title=text;
+  if(!copied) button.title=url.href;
+  button.disabled=false;
   window.setTimeout(()=>{
     button.textContent=original;
     button.classList.remove("copied");
@@ -300,7 +331,7 @@ byId("changelogList").addEventListener("click",event=>{
   if(shareButton){
     event.preventDefault();
     event.stopPropagation();
-    copyArticlePermalink(shareButton);
+    shareArticlePermalink(shareButton);
     return;
   }
   const button=event.target.closest("[data-save-id]");if(!button)return;
