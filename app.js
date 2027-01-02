@@ -1261,7 +1261,28 @@ byId("themeToggle")?.addEventListener("click", () => {
   applySiteTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
 });
 
-load();
+const STARTUP_RECOVERY_KEY = "discord-stats-startup-recovery-v1";
+const startupRecoveryTimer = window.setTimeout(() => {
+  if (fullPayload?.history?.length) {
+    try { sessionStorage.removeItem(STARTUP_RECOVERY_KEY); } catch {}
+    return;
+  }
+  try {
+    // Allow only one automatic recovery per tab session to prevent reload loops.
+    if (sessionStorage.getItem(STARTUP_RECOVERY_KEY) === "attempted") return;
+    sessionStorage.setItem(STARTUP_RECOVERY_KEY, "attempted");
+    window.location.reload();
+  } catch (error) {
+    console.warn("Automatic startup recovery was blocked by browser storage settings.", error);
+  }
+}, 3000);
+
+load().then(() => {
+  if (fullPayload?.history?.length) {
+    clearTimeout(startupRecoveryTimer);
+    try { sessionStorage.removeItem(STARTUP_RECOVERY_KEY); } catch {}
+  }
+}).catch(error => console.warn("Initial dashboard load did not complete:", error));
 setInterval(()=>fullPayload?.history?.length && setStatus(fullPayload.history.at(-1).time), 30_000);
 setInterval(() => { if (!document.hidden) load(); }, 60_000);
 document.addEventListener("visibilitychange", () => {
