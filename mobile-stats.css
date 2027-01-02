@@ -159,3 +159,6 @@
 
 /* Keep the history launcher grouped with the other dashboard header actions. */
 @media(max-width:920px){body.analytics-page #openHistoryFromHeader{min-height:44px;width:100%;justify-content:center;border-radius:12px;font-size:11px}}
+
+@media(max-width:920px){body.analytics-page .mobile-utility-bar{gap:5px}body.analytics-page .mobile-refresh-button{font-size:9px;padding-inline:7px}}
+@media(max-width:380px){body.analytics-page .mobile-refresh-button span{display:none}}
