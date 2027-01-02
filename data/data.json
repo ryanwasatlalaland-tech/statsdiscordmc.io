@@ -5,7 +5,7 @@
     "channel": "general",
     "guildId": "1588847594753491059"
   },
-  "updatedAt": "2027-01-02T14:48:27.042Z",
+  "updatedAt": "2027-01-02T19:42:16.993Z",
   "history": [
     {
       "time": "2026-07-23T00:36:10.142Z",
@@ -11070,6 +11070,12 @@
       "members": 1,
       "online": 1,
       "change": -4542155
+    },
+    {
+      "time": "2027-01-02T19:42:16.993Z",
+      "members": 1,
+      "online": 0,
+      "change": 0
     }
   ]
 }
