@@ -26,8 +26,11 @@ function applySiteTheme(theme, rerender = false) {
   if (button) {
     button.classList.toggle("is-light", !dark);
     button.setAttribute("aria-pressed", String(dark));
-    const label = button.querySelector("span");
-    if (label) label.textContent = dark ? "Dark mode" : "Light mode";
+    const icon = button.querySelector(".theme-icon");
+    const nextLabel = dark ? "Switch to light mode" : "Switch to dark mode";
+    if (icon) icon.textContent = dark ? "☀" : "☾";
+    button.setAttribute("aria-label", nextLabel);
+    button.setAttribute("title", nextLabel);
   }
 
   if (window.Chart) {
