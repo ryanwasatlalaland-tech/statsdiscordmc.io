@@ -8,11 +8,11 @@ assert.ok(index.includes('id="openInviteDetails"') && index.includes('id="invite
 assert.ok(read("invite-details.js").includes("showModal") && read("invite-details.js").includes("data-close-invite-details"), "Invite details modal must support opening and closing.");
 assert.ok(index.includes('id="invitePreviewDialog"') && index.includes('id="exportDialog"') && index.includes('id="joinDiscordServer"'), "Discord invite preview and export options must use accessible dialogs.");
 assert.ok(read("invite-preview.js").includes("api/v10/invites") && read("invite-preview.js").includes("showModal") && read("invite-preview.js").includes("approximate_member_count"), "Invite preview must load public Discord invite details and present them in a modal.");
-assert.ok(app.includes('const dialog=byId("exportDialog")') && app.includes("dialog.showModal()") && index.includes('data-export="csv"') && index.includes('data-export="json"'), "Export options must open in a dialog and retain CSV and JSON downloads.");
 const racePage = read("race.html");
 const raceScript = read("race-page.js");
 const archivePage = read("changelogs.html");
 const app = read("app.js");
+assert.ok(app.includes('const dialog=byId("exportDialog")') && app.includes("dialog.showModal()") && index.includes('data-export="csv"') && index.includes('data-export="json"'), "Export options must open in a dialog and retain CSV and JSON downloads.");
 const archive = read("changelogs.js");
 const extras = read("site-extras.js");
 
@@ -30,7 +30,7 @@ assert.ok(index.includes("light-mode-contrast.css?v=20270102-seasonal-banner1") 
 assert.ok(!app.includes("server.bannerUrl") && index.includes("Banner artwork by <strong>Zobie</strong>") && index.includes("https://www.youtube.com/@Zobi_3") && index.includes(">🧟</a>") && app.includes("green-pixel-screen-flare"), "The permanent custom banner must not depend on the Discord banner API and must credit Zobie.");
 assert.ok(read("app.js").includes("setupSeasonalBannerEffects") && read("app.js").includes("dataset.season") && read("light-mode-contrast.css").includes("seasonal-banner-drift") && read("light-mode-contrast.css").includes("prefers-reduced-motion:reduce"), "The banner must show subtle date-aware seasonal particles with reduced-motion support.");
 assert.ok(read("light-mode-contrast.css").includes("2026-12-25_14.51.06.png") && read("light-mode-contrast.css").includes("aspect-ratio:16 / 5") && read("light-mode-contrast.css").includes("background-size:cover!important") && read("light-mode-contrast.css").includes("opacity:1!important") && read("light-mode-contrast.css").includes("server-banner-credit") && read("light-mode-contrast.css").includes("banner-credit-green-glow") && read("light-mode-contrast.css").includes("animation:none!important") && read("light-mode-contrast.css").includes("banner-credit-secret") && read("light-mode-contrast.css").includes("Apple Color Emoji") && read("light-mode-contrast.css").includes("green-pixel-flare") && read("light-mode-contrast.css").includes("world-cloud") && read("light-mode-contrast.css").includes("banner-enchantment-shimmer") && read("light-mode-contrast.css").includes("bottom:0;height:2px") && read("light-mode-contrast.css").includes("background-size:220% 100%") && read("light-mode-contrast.css").includes("prefers-reduced-motion"), "The permanent custom banner must retain the Minecraft hero styling and visible artwork credit.");
-for (const asset of ["invite-details.js", "analytics-plus.js", "share-card.js", "site-extras.js", "site-extras.css", "config.js", "rivalry-race.js", "rivalry-race.css"]) {
+for (const asset of ["invite-details.js", "invite-preview.js", "analytics-plus.js", "share-card.js", "site-extras.js", "site-extras.css", "config.js", "rivalry-race.js", "rivalry-race.css"]) {
   assert.ok(index.includes(asset), `Missing dashboard asset: ${asset}`);
 }
 for (const asset of ["site-extras.js", "site-extras.css"]) {
@@ -190,12 +190,12 @@ assert.ok(read("analytics-enhancements.css").includes("@keyframes stat-block-dro
 
 assert.ok(read("app.js").includes("setAnimatedStatValue") && read("app.js").includes("requestAnimationFrame(tick)") && read("app.js").includes("prefers-reduced-motion: reduce"), "Headline stat values must animate like XP when they load or change and respect reduced motion.");
 assert.ok(read("analytics-enhancements.css").includes("Subtle Minecraft XP polish") && read("analytics-enhancements.css").includes("repeating-linear-gradient(90deg,#58d83e") && read("analytics-enhancements.css").includes("xp-number-glint"), "The milestone meter must use a Minecraft XP-bar treatment and stat cards a gentle value-update glow.");
-assert.ok(index.includes("analytics-enhancements.css?v=20270102-jukebox-icon1") && index.includes("mobile-stats.css?v=20270102-hidden-mobs3") && index.includes("app.js?v=20270102-jukebox-icon1"), "The dashboard styling and scripts must bust cached assets after the latest visual update.");
+assert.ok(index.includes("analytics-enhancements.css?v=20270102-invite-preview1") && index.includes("mobile-stats.css?v=20270102-hidden-mobs3") && index.includes("app.js?v=20270102-jukebox-icon1"), "The dashboard styling and scripts must bust cached assets after the latest visual update.");
 
 assert.ok(index.includes('id="pickaxeLoader"') && index.includes('id="minecraftEasterToast"') && index.includes('id="creeperPeek"') && index.includes('id="secretCube"'), "The dashboard must include the pickaxe loader and discoverable Minecraft easter-egg targets.");
 assert.ok(read("app.js").includes("setPickaxeLoading(true)") && read("app.js").includes("setPickaxeLoading(false)") && read("app.js").includes("setupMinecraftEasterEggs") && read("app.js").includes("Legendary Grass Block"), "Loading feedback and both Minecraft easter eggs must be wired to real interactions.");
 assert.ok(read("analytics-enhancements.css").includes("@keyframes pickaxe-mine") && read("analytics-enhancements.css").includes("creeper-peeking") && read("analytics-enhancements.css").includes("easter-toast-pop") && read("analytics-enhancements.css").includes("prefers-reduced-motion:reduce"), "Pickaxe loading and easter eggs must be styled and respect reduced motion.");
-assert.ok(index.includes("analytics-enhancements.css?v=20270102-jukebox-icon1") && index.includes("mobile-stats.css?v=20270102-hidden-mobs3") && index.includes("app.js?v=20270102-jukebox-icon1"), "Pickaxe and all hidden encounter assets must bust browser caches.");
+assert.ok(index.includes("analytics-enhancements.css?v=20270102-invite-preview1") && index.includes("mobile-stats.css?v=20270102-hidden-mobs3") && index.includes("app.js?v=20270102-jukebox-icon1"), "Pickaxe and all hidden encounter assets must bust browser caches.");
 
 
 assert.ok(!/easterChicken|easterSlime|easterTnt|easter-chicken|easter-slime|easter-tnt|chicken-wander|slime-hop|tnt-rumble|tnt-pixel-rumble/.test(read("app.js") + read("analytics-enhancements.css")), "Chicken, slime and TNT encounters must be fully removed.");
@@ -210,7 +210,7 @@ for (const feature of ["portal-ripple", "easter-jukebox"]) {
 assert.ok(read("app.js").includes("konamiCode") && read("app.js").includes('"ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"') && read("app.js").includes("konami-unlocked"), "The classic Konami code must unlock the temporary secret mode.");
 assert.ok(read("app.js").includes("playJukeboxDiscoverySound") && read("app.js").includes("AudioContextClass") && read("app.js").includes("oscillator.type = \"square\""), "The jukebox must play its original synthesised discovery sound only after interaction.");
 assert.ok(read("light-mode-contrast.css").includes("Minecraft-green glint") && read("light-mode-contrast.css").includes("background-position:-130% 0") && read("light-mode-contrast.css").includes("prefers-reduced-motion:reduce"), "Interactive cards and controls must have a restrained enchanted hover glint with reduced-motion support.");
-assert.ok(index.includes("analytics-enhancements.css?v=20270102-jukebox-icon1") && index.includes("mobile-stats.css?v=20270102-hidden-mobs3") && index.includes("app.js?v=20270102-jukebox-icon1"), "Dashboard asset changes must bust browser caches.");
+assert.ok(index.includes("analytics-enhancements.css?v=20270102-invite-preview1") && index.includes("mobile-stats.css?v=20270102-hidden-mobs3") && index.includes("app.js?v=20270102-jukebox-icon1"), "Dashboard asset changes must bust browser caches.");
 
 
 assert.ok(app.includes("activeLoadPromise") && app.includes("if (activeLoadPromise) return activeLoadPromise"), "Dashboard refreshes must be deduplicated so slow requests cannot stack.");
@@ -245,4 +245,4 @@ for (const [pagePath, pageHtml] of [["index.html", index], ["changelogs.html", a
 
 assert.ok(read("app.js").includes("for (let i = 0; i < 24; i++)") && read("app.js").includes("Math.cos(angle) * 112"), "Member milestone celebrations must use a wider, denser pixel burst.");
 assert.ok(read("analytics-enhancements.css").includes("milestone-rays") && read("analytics-enhancements.css").includes("milestone-frame-spin") && read("analytics-enhancements.css").includes("milestone-frame-pulse") && read("analytics-enhancements.css").includes("prefers-reduced-motion:reduce"), "Member milestone celebrations must have layered emerald flares and reduced-motion support.");
-assert.ok(index.includes("analytics-enhancements.css?v=20270102-jukebox-icon1"), "Member milestone visual enhancements must bust the dashboard stylesheet cache.");
+assert.ok(index.includes("analytics-enhancements.css?v=20270102-invite-preview1"), "Member milestone visual enhancements must bust the dashboard stylesheet cache.");
