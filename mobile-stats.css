@@ -164,3 +164,10 @@
 @media(max-width:380px){body.analytics-page .mobile-refresh-button span{display:none}}
 
 @media(max-width:920px){body.analytics-page .mobile-utility-bar{justify-content:space-between}body.analytics-page .utility-actions{gap:5px}}
+
+/* Keep the two invite actions stacked and full-width on the bespoke phone hero. */
+@media(max-width:920px){
+ body.analytics-page .server-hero .invite-actions{grid-column:1/-1;display:grid;gap:8px;width:100%;margin:0}
+ body.analytics-page .server-hero .invite-actions .invite-button,
+ body.analytics-page .server-hero .invite-actions .invite-details-button{width:100%;min-height:45px;margin:0!important;justify-content:center}
+}
