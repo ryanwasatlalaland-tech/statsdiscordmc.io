@@ -890,8 +890,15 @@ async function load(showSpinner = false) {
   let refreshError = null;
   let apiError = null;
 
+  if (showSpinner && refreshButton) {
+    refreshButton.disabled = true;
+    refreshButton.classList.remove("refresh-success", "refresh-error");
+    refreshButton.classList.add("is-refreshing");
+    refreshButton.setAttribute("aria-label", "Refreshing community data");
+    refreshButton.title = "Refreshing community data";
+  }
+
   try {
-    if (showSpinner && refreshButton) refreshButton.textContent = "Loading saved data…";
     if (apiStatus) apiStatus.textContent = "Loading saved history…";
     if (errorBox) {
       errorBox.textContent = "";
@@ -919,7 +926,6 @@ async function load(showSpinner = false) {
     }
 
     // The API is an enhancement to the saved snapshot, never a prerequisite.
-    if (showSpinner && refreshButton) refreshButton.textContent = "Refreshing API…";
     if (apiStatus) apiStatus.textContent = apiBaseValid
       ? (localHistory.length ? "Saved data · checking API…" : "Connecting to API…")
       : (localHistory.length ? "Backup data · API not configured" : "API unavailable");
@@ -983,6 +989,7 @@ async function load(showSpinner = false) {
       errorBox.classList.remove("hidden");
     }
   } catch (error) {
+    if (showSpinner) refreshError = error;
     if (!fullPayload?.history?.length) {
       if (byId("trackerStatus")) byId("trackerStatus").textContent = "Unavailable";
       if (apiStatus) apiStatus.textContent = "Offline";
@@ -1004,7 +1011,21 @@ async function load(showSpinner = false) {
     }
     console.error("Statistics API load failed:", error);
   } finally {
-    if (refreshButton) refreshButton.textContent = "Refresh data";
+    if (showSpinner && refreshButton) {
+      const failed = Boolean(refreshError || apiError);
+      refreshButton.disabled = false;
+      refreshButton.classList.remove("is-refreshing");
+      refreshButton.classList.toggle("refresh-error", failed);
+      refreshButton.classList.toggle("refresh-success", !failed);
+      const message = failed ? "Refresh finished with a connection issue" : "Community data refreshed";
+      refreshButton.setAttribute("aria-label", message);
+      refreshButton.title = message;
+      window.setTimeout(() => {
+        refreshButton.classList.remove("refresh-success", "refresh-error");
+        refreshButton.setAttribute("aria-label", "Refresh community data");
+        refreshButton.title = "Refresh community data";
+      }, 2200);
+    }
   }
 }
 
