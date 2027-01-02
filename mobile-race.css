@@ -111,3 +111,20 @@
 @media (prefers-reduced-motion:reduce) {
   .race-page * { scroll-behavior:auto!important; }
 }
+
+
+/* Keep race figures crisp on small screens while preserving the pixel-art labels. */
+@media(max-width:760px){
+  body.race-page .race-page-race .rivalry-counts strong,
+  body.race-page .race-detail-card>strong,
+  body.race-page .race-record-grid strong{
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;
+    font-weight:850!important;
+    letter-spacing:-.045em!important;
+    font-variant-numeric:tabular-nums lining-nums!important;
+    line-height:1.12!important;
+    text-shadow:1px 2px 0 #172719,0 0 1px rgba(0,0,0,.35)!important;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+}
