@@ -1,0 +1,113 @@
+/* ==========================================================
+   OVERWORLD RACE — NATIVE MOBILE PRESENTATION
+   Dedicated phone/tablet layout. Desktop race remains unchanged.
+   ========================================================== */
+@media (max-width:920px) {
+  html { scroll-padding-top:16px; }
+  body.race-page {
+    min-height:100dvh; padding:0!important; overflow-x:clip;
+    background:#0a140e!important; -webkit-text-size-adjust:100%;
+  }
+  body.race-page:before { opacity:.12; background-size:28px 28px; }
+  body.race-page:after { width:190px; height:190px; right:-110px; bottom:10%; }
+  .race-page-shell {
+    position:relative; z-index:1; display:flex; flex-direction:column; gap:13px;
+    width:100%!important; max-width:720px!important; min-width:0;
+    margin:0 auto!important; padding:12px 13px calc(32px + env(safe-area-inset-bottom))!important;
+  }
+  .race-page-header {
+    position:relative; display:flex!important; flex-direction:column!important;
+    align-items:stretch!important; gap:10px!important; padding:0!important;
+    border:0!important; background:none!important;
+  }
+  .race-back-link { align-self:flex-start; min-height:38px; padding:8px 11px!important; font-size:10px!important; border-radius:11px!important; }
+  .race-header-status { display:grid!important; grid-template-columns:1fr 1fr; gap:7px!important; max-width:none!important; }
+  .race-weather-label { display:flex; justify-content:center; align-items:center; min-width:0; min-height:36px; padding:7px 8px!important; border-radius:10px!important; font-size:8px!important; letter-spacing:.08em!important; text-align:center; }
+  .race-page-live { grid-column:1/-1; justify-content:center; padding:8px; border:1px solid rgba(137,211,112,.2); border-radius:10px; background:rgba(13,28,18,.76); color:#c9e9bc; font-size:9px; letter-spacing:.14em; }
+  .race-page-hero { display:flex!important; flex-direction:column; gap:12px!important; min-width:0; }
+  .race-page-kicker { margin:5px 0 0!important; color:#b4dc9b!important; font-size:8px!important; letter-spacing:.18em!important; text-align:center; }
+  .race-page-hero>h1 { margin:0!important; font-size:clamp(30px,9.4vw,47px)!important; line-height:1.02!important; letter-spacing:-.055em!important; text-align:center; text-wrap:balance; }
+  .race-page-hero>h1 span { color:#a7e078!important; }
+  .race-page-intro { max-width:39ch; margin:0 auto!important; color:#c1d2bd!important; font-size:12px!important; line-height:1.55!important; text-align:center; }
+  .race-page-card { display:flex!important; flex-direction:column; gap:11px; min-width:0; margin:0!important; padding:12px!important; border-radius:19px!important; border:1px solid rgba(153,207,126,.3)!important; background:linear-gradient(155deg,rgba(24,48,30,.97),rgba(11,23,16,.98))!important; box-shadow:0 14px 34px rgba(0,0,0,.28)!important; }
+  .race-page-contestants { display:grid!important; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:6px!important; min-width:0; }
+  .race-page-side-label { display:flex; justify-content:center; align-items:center; min-width:0; min-height:34px; padding:6px!important; border-radius:9px; background:rgba(7,18,11,.5); color:#dcebd5!important; font-size:8px!important; line-height:1.2; text-align:center; overflow-wrap:anywhere; }
+  .race-page-side-label b { font-size:inherit; }
+  .race-page-versus { color:#d9bd74!important; font-size:9px!important; white-space:nowrap; }
+  .race-page-race { min-width:0; padding:13px 11px!important; border-radius:14px!important; }
+  .race-page-race .rivalry-race-title { font-size:14px!important; line-height:1.3; }
+  .race-page-race .rivalry-track { height:66px!important; }
+  .race-page-race .rivalry-counts { display:grid!important; grid-template-columns:1fr 1fr!important; gap:7px!important; }
+  .race-page-race .rivalry-counts>div { min-width:0; padding:10px 8px!important; border-radius:10px!important; }
+  .race-page-race .rivalry-counts span { display:block; color:#b9cdb1!important; font-size:8px!important; line-height:1.3; }
+  .race-page-race .rivalry-counts strong { color:#fff!important; font-size:clamp(18px,5.5vw,25px)!important; overflow-wrap:anywhere; }
+  .race-page-race .rivalry-race-status { font-size:10px!important; line-height:1.45; }
+  .race-page-race .rivalry-race-foot { color:#a8bca3!important; font-size:8px!important; line-height:1.4; }
+  .race-live-details { display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px!important; }
+  .race-detail-card { min-width:0; padding:12px!important; border-radius:13px!important; border:1px solid rgba(150,199,128,.2)!important; background:rgba(15,31,20,.92)!important; }
+  .race-detail-card>span { color:#a9ca9c!important; font-size:8px!important; letter-spacing:.12em; }
+  .race-detail-card>strong { display:block; margin:5px 0; color:#f5ffe9!important; font-size:clamp(17px,5vw,23px)!important; line-height:1.15; overflow-wrap:anywhere; }
+  .race-detail-card>small { color:#b4c5ae!important; font-size:9px!important; line-height:1.4; }
+  .race-progress-track { height:7px!important; margin-top:8px; }
+  .race-victory-banner { padding:13px!important; border-radius:12px; font-size:12px!important; text-align:center; }
+  .race-feature-grid { display:flex!important; flex-direction:column!important; gap:10px!important; margin:0!important; }
+  .race-panel { min-width:0; padding:14px!important; border-radius:16px!important; border:1px solid rgba(151,199,130,.2)!important; background:linear-gradient(150deg,rgba(24,40,28,.97),rgba(13,24,17,.98))!important; box-shadow:0 8px 22px rgba(0,0,0,.2)!important; }
+  .race-panel-heading { display:flex!important; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
+  .race-panel-heading h2 { color:#f2ffe9!important; font-size:18px!important; line-height:1.15; }
+  .race-panel-kicker { color:#a8d38f!important; font-size:8px!important; letter-spacing:.14em; }
+  .race-panel-tag { flex:none; max-width:45%; padding:5px 7px; border-radius:7px; background:rgba(117,169,89,.15); color:#c3dfaF!important; font-size:7px!important; }
+  #raceHistoryChart { display:block; width:100%!important; max-width:100%; height:auto; min-height:190px; }
+  .race-chart-legend { display:flex; flex-wrap:wrap; gap:12px; color:#d2e2cc!important; font-size:9px!important; }
+  .race-panel-footnote { color:#aebfa8!important; font-size:9px!important; line-height:1.5!important; }
+  .race-record-grid { display:grid!important; grid-template-columns:1fr 1fr!important; gap:7px!important; }
+  .race-record-grid>div { min-width:0; padding:10px!important; border-radius:10px; background:rgba(5,16,10,.38); border:1px solid rgba(153,196,132,.13); }
+  .race-record-grid span { color:#adc5a4!important; font-size:8px!important; line-height:1.35; }
+  .race-record-grid strong { display:block; margin-top:5px; color:#f3ffe9!important; font-size:14px!important; overflow-wrap:anywhere; }
+  .race-achievements { display:grid!important; grid-template-columns:1fr 1fr!important; gap:7px!important; }
+  .race-achievement { min-width:0; padding:9px!important; border-radius:10px!important; }
+  .race-forecast { color:#d3e2cd!important; font-size:11px!important; line-height:1.55!important; }
+  .race-activity-feed { display:grid; gap:7px; }
+  .race-activity-item { min-width:0; padding:9px!important; border-radius:10px; background:rgba(5,16,10,.35); }
+  .race-activity-item * { overflow-wrap:anywhere; }
+  .race-page-actions { display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px!important; margin:0!important; }
+  .race-page-actions button { min-width:0; min-height:44px!important; padding:9px!important; border-radius:11px!important; font-size:9px!important; }
+  .race-page-note { margin:0!important; padding:10px; border-radius:10px; background:rgba(11,25,15,.78); color:#b6c8b0!important; font-size:9px!important; line-height:1.5; text-align:center; }
+  .race-page-footnote { margin:0!important; color:#aabd9f!important; font-size:9px!important; line-height:1.5; text-align:center; }
+  .race-page-footer { display:grid!important; gap:10px!important; margin:0!important; padding:15px 4px 4px!important; color:#9fb398!important; font-size:9px!important; line-height:1.5; text-align:center; }
+  .race-page-footer .race-portal-link { justify-content:center; min-height:42px; }
+  .race-embed-dialog { width:min(100%,560px)!important; max-height:calc(100dvh - 20px - env(safe-area-inset-top))!important; margin:auto; padding:21px 15px!important; border-radius:16px!important; overflow-y:auto; overscroll-behavior:contain; }
+  .race-embed-steps { padding-left:21px; }
+  .race-embed-steps li { padding-left:3px; }
+  .race-embed-steps span { font-size:11px!important; line-height:1.55!important; }
+  .race-embed-dialog-actions { display:grid!important; grid-template-columns:1fr!important; gap:8px; }
+  .race-embed-dialog-actions>* { justify-content:center; min-height:42px; }
+  .race-secret-toast { left:10px!important; right:10px!important; bottom:calc(10px + env(safe-area-inset-bottom))!important; width:auto!important; padding:12px!important; border-radius:12px!important; font-size:9px!important; text-align:center; }
+  .race-sky-decor, .race-cloud-layer, .race-weather-layer, .race-firefly-layer, .race-mob-layer { pointer-events:none; }
+}
+@media (max-width:520px) {
+  .race-page-shell { gap:11px; padding-inline:10px!important; }
+  .race-page-hero>h1 { font-size:clamp(29px,9vw,39px)!important; }
+  .race-page-card { padding:9px!important; }
+  .race-page-race .rivalry-track { height:58px!important; }
+  .race-live-details { grid-template-columns:1fr 1fr!important; }
+  .race-panel { padding:12px!important; }
+  .race-panel-heading h2 { font-size:16px!important; }
+  .race-record-grid strong { font-size:12px!important; }
+  .race-page-actions { grid-template-columns:1fr 1fr!important; }
+}
+@media (max-width:380px) {
+  .race-page-shell { padding-inline:8px!important; }
+  .race-header-status { gap:5px!important; }
+  .race-weather-label { font-size:7px!important; }
+  .race-page-contestants { grid-template-columns:1fr!important; }
+  .race-page-versus { text-align:center; }
+  .race-page-race .rivalry-counts { grid-template-columns:1fr 1fr!important; }
+  .race-live-details, .race-record-grid, .race-achievements { grid-template-columns:1fr!important; }
+  .race-page-actions { grid-template-columns:1fr!important; }
+}
+@media (hover:none) and (pointer:coarse) {
+  .race-page button, .race-page a { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .race-page * { scroll-behavior:auto!important; }
+}
