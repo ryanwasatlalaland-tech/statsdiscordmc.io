@@ -468,3 +468,9 @@
  .changelog-page .changelog-primary-actions{display:flex;width:100%;margin:0 0 10px}
  .changelog-page .changelog-primary-actions .header-read-article{width:100%;min-height:43px;font-size:11px}
 }
+
+
+/* Mobile opens changelog cards directly in the Reading view modal, so hide its redundant launcher. */
+@media(max-width:760px){
+  .changelog-page .changelog-primary-actions{display:none!important}
+}
