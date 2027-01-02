@@ -165,3 +165,6 @@ for (const feature of ["raceGapValue", "raceProgressBar", "raceRecordPeak", "rac
 for (const feature of ["race-feature-grid", "race-achievement", "race-victory-pop", "race-burst", "data-cycle", "race-activity-feed", "race-portal-link", "race-weather-layer", "race-secret-toast", "race-secret-bounce"]) {
   assert.ok(read("race-page.css").includes(feature), `Missing race feature styling: ${feature}`);
 }
+
+assert.ok(read("analytics-enhancements.css").includes("Keep the Minecraft pixel styling, but use a clean display face for the actual figures") && read("analytics-enhancements.css").includes('font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important'), "Headline statistic figures must use clear, tabular sans-serif numerals while retaining the pixel-themed card styling.");
+assert.ok(read("mobile-stats.css").includes("Mobile figures: retain pixel labels, prioritise clear, stable numerals"), "Mobile headline statistic figures must use the more readable numeral treatment.");
