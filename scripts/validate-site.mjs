@@ -187,13 +187,14 @@ assert.ok(read("analytics-enhancements.css").includes("@keyframes pickaxe-mine")
 assert.ok(index.includes("analytics-enhancements.css?v=20270102-hidden-mobs2") && index.includes("mobile-stats.css?v=20270102-hidden-mobs2") && index.includes("app.js?v=20270102-hidden-mobs2"), "Pickaxe and all hidden encounter assets must bust browser caches.");
 
 
-for (const feature of ["easterChicken", "easterSlime", "easterTnt", "easterJukebox", "easterPortal", "portalFlash", "triggerEncounter"]) {
-  assert.ok(read("app.js").includes(feature), `Missing hidden Minecraft encounter: ${feature}`);
+assert.ok(!/easterChicken|easterSlime|easterTnt|easter-chicken|easter-slime|easter-tnt|chicken-wander|slime-hop|tnt-rumble|tnt-pixel-rumble/.test(read("app.js") + read("analytics-enhancements.css")), "Chicken, slime and TNT encounters must be fully removed.");
+for (const feature of ["easterJukebox", "easterPortal", "portalFlash", "triggerEncounter"]) {
+  assert.ok(read("app.js").includes(feature), `Missing retained Minecraft encounter: ${feature}`);
 }
-for (const feature of ["chicken-wander", "slime-hop", "tnt-rumble", "portal-ripple", "easter-jukebox"]) {
-  assert.ok(read("analytics-enhancements.css").includes(feature), `Missing encounter animation: ${feature}`);
+for (const feature of ["portal-ripple", "easter-jukebox"]) {
+  assert.ok(read("analytics-enhancements.css").includes(feature), `Missing retained encounter animation: ${feature}`);
 }
-assert.ok(index.includes("analytics-enhancements.css?v=20270102-hidden-mobs2") && index.includes("mobile-stats.css?v=20270102-hidden-mobs2") && index.includes("app.js?v=20270102-hidden-mobs2"), "Hidden mob encounter assets must bust browser caches.");
+assert.ok(index.includes("analytics-enhancements.css?v=20270102-hidden-mobs3") && index.includes("mobile-stats.css?v=20270102-hidden-mobs3") && index.includes("app.js?v=20270102-hidden-mobs3"), "Encounter asset changes must bust browser caches.");
 
 
 assert.ok(app.includes("activeLoadPromise") && app.includes("if (activeLoadPromise) return activeLoadPromise"), "Dashboard refreshes must be deduplicated so slow requests cannot stack.");
