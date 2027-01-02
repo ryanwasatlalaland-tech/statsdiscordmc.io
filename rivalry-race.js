@@ -348,6 +348,9 @@
     updateDayNight();
     window.setInterval(updateDayNight, 60000);
     refreshMarvelCount(true);
-    window.setInterval(() => refreshMarvelCount(), REFRESH_MS);
+    window.setInterval(() => { if (!document.hidden) refreshMarvelCount(); }, REFRESH_MS);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshMarvelCount();
+    });
   }, {once:true});
 })();
