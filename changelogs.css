@@ -805,3 +805,9 @@ html[data-theme="light"] .changelog-page .changelog-card:not([open]){
 
 /* Keep the reading action visible in the collapsed article header. */
 .changelog-badges .header-read-article{min-height:30px;padding:5px 10px;font-size:11px;white-space:nowrap}
+
+
+/* Promote Reading view to a clear primary action at the top of each changelog card. */
+.changelog-page .changelog-primary-actions{display:flex;justify-content:flex-start;margin:0 0 12px}
+.changelog-page .changelog-primary-actions .header-read-article{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 16px;border:1px solid #a4d77d;border-radius:7px;background:linear-gradient(135deg,#527f35,#315b2e);color:#fff;font-size:12px;font-weight:900;letter-spacing:.01em;box-shadow:0 3px 0 #1b351e,0 0 18px rgba(137,196,98,.18);cursor:pointer}
+.changelog-page .changelog-primary-actions .header-read-article:hover{background:linear-gradient(135deg,#659b43,#3e7137);transform:translateY(-1px)}
