@@ -74,12 +74,10 @@ html[data-theme="light"] :is(.analytics-page,.changelog-page) :is(button,input,s
   opacity:1!important;filter:none!important;
 }
 .minecraft-page .minecraft-world-card .server-banner::after {
-  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;padding:13px;
-  background:linear-gradient(112deg,transparent 34%,rgba(171,105,255,0) 41%,rgba(181,135,255,.2) 46%,rgba(96,231,255,.48) 49%,rgba(210,172,255,.22) 52%,rgba(90,229,255,0) 59%,transparent 66%);
-  background-size:220% 220%;background-position:0% 50%;
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  mask-composite:exclude;mix-blend-mode:screen;
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(171,105,255,0),rgba(181,135,255,.9),rgba(96,231,255,1),rgba(210,172,255,.9),rgba(90,229,255,0));
+  background-size:220% 100%;background-position:0% 50%;
+  box-shadow:0 0 5px rgba(130,105,255,.55),0 0 9px rgba(75,220,255,.35);
   animation:banner-enchantment-shimmer 9s ease-in-out infinite;
 }
 @keyframes banner-enchantment-shimmer {
