@@ -65,10 +65,12 @@ for (const feature of ["statsShareCanvas", "discord-stats-updated", "downloadSta
   assert.ok(shareCard.includes(feature), `Missing shareable dashboard card feature: ${feature}`);
 }
 assert.ok(index.includes("statsShareCanvas") && index.includes("Community stats card"), "The main dashboard must show the shareable community stats card.");
-assert.ok(index.includes('id="mobileMenuToggle"') && index.includes('id="mobileSidebarBackdrop"'), "The dashboard must provide a mobile hamburger toggle and backdrop.");
-assert.ok(index.includes('id="mobileSidebar"') && index.includes("mobile-sidebar-open") && index.includes('aria-expanded'), "The mobile menu must reuse the full sidebar and expose its expanded state.");
-for (const feature of ["mobile-menu-toggle", "mobile-sidebar-backdrop", "mobile-sidebar-open", "prefers-reduced-motion:reduce"]) {
-  assert.ok(read("analytics-enhancements.css").includes(feature), `Missing mobile sidebar styling: ${feature}`);
+assert.ok(index.includes('id="mobileWidgetToggle"') && index.includes('id="mobileSidebarBackdrop"'), "The dashboard must provide a widget quick-toggle and backdrop, not a navigation hamburger.");
+assert.ok(index.includes('id="mobileSidebar"') && index.includes("mobile-sidebar-open") && index.includes('aria-expanded'), "The dashboard widget panel must expose its expanded state.");
+assert.ok(index.includes('class="mobile-utility-bar"') && index.includes('id="themeToggle"') && index.includes('id="trackerStatus"'), "The dashboard must show floating theme and tracker controls.");
+assert.ok(!index.includes('mobileMenuToggle') && !archivePage.includes('mobileMenuToggle'), "Mobile pages must not retain the redundant hamburger navigation.");
+for (const feature of [".mobile-utility-bar", ".mobile-widget-toggle", ".mobile-status-card", ".mobile-theme-toggle", ".mobile-sidebar-backdrop", ".mobile-sidebar-open", "prefers-reduced-motion:reduce"]) {
+  assert.ok(read("mobile-experience.css").includes(feature), `Missing mobile quick-control styling: ${feature}`);
 }
 assert.ok(index.includes("statsShareNotice") && index.includes("statsShareNoticeTitle"), "The dashboard must include the prominent share fallback dialog.");
 for (const feature of ["showNotice(\"Link copied!\"", "closeStatsShareNotice", "data-close-share-notice"]) {
@@ -79,7 +81,7 @@ for (const feature of ["stats-share-dialog-panel", "share-notice-pop", "stats-sh
 }
 
 assert.ok(index.includes("mobile-experience.css"), "The main dashboard must load the bespoke mobile experience stylesheet.");
-assert.ok(archivePage.includes("mobile-experience.css") && archivePage.includes('id="mobileMenuToggle"'), "The changelog archive must load mobile styling and provide its own hamburger navigation.");
+assert.ok(archivePage.includes("mobile-experience.css") && archivePage.includes('class="mobile-utility-bar"') && archivePage.includes('id="themeToggle"') && archivePage.includes('id="trackerStatus"'), "The changelog archive must load mobile styling and show floating theme and tracker controls.");
 assert.ok(racePage.includes("mobile-experience.css"), "The standalone race must load the bespoke mobile experience stylesheet.");
 const mobileExperience = read("mobile-experience.css");
 for (const feature of [".analytics-page .server-hero", ".analytics-page .stats", ".changelog-page .changelog-toolbar", ".race-page-header", ".race-live-details", "env(safe-area-inset-bottom)", "prefers-reduced-motion:reduce"]) {
