@@ -61,3 +61,41 @@
 html[data-theme="light"] body.analytics-page input::placeholder,
 html[data-theme="light"] body.changelog-page input::placeholder {color:#647568;opacity:1}
 html[data-theme="light"] :is(.analytics-page,.changelog-page) :is(button,input,select):disabled {color:#66756a;opacity:.78}
+
+
+/* Show the complete Discord server banner without cropping, dimming or overlays. */
+.minecraft-page .minecraft-world-card::before,
+.minecraft-page .minecraft-world-card .world-cloud {
+  display:none!important;
+}
+.minecraft-page .minecraft-world-card .server-banner {
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:16 / 9;
+  background-color:#111719!important;
+  background-size:contain!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  opacity:1!important;
+  filter:none!important;
+}
+.minecraft-page .minecraft-world-card .server-hero-content {
+  margin-top:0!important;
+  padding-top:22px!important;
+}
+.minecraft-page .minecraft-world-card .server-identity,
+.minecraft-page .minecraft-world-card .hero-counts,
+.minecraft-page .minecraft-world-card .invite-button {
+  padding-top:0!important;
+  margin-top:0!important;
+}
+@media(max-width:760px) {
+  .minecraft-page .minecraft-world-card .server-banner {
+    height:auto!important;
+    aspect-ratio:16 / 9;
+  }
+  .minecraft-page .minecraft-world-card .server-hero-content {
+    margin-top:0!important;
+    padding-top:16px!important;
+  }
+}
