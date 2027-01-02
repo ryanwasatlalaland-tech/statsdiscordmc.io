@@ -194,13 +194,19 @@ for (const feature of ["easterJukebox", "easterPortal", "portalFlash", "triggerE
 for (const feature of ["portal-ripple", "easter-jukebox"]) {
   assert.ok(read("analytics-enhancements.css").includes(feature), `Missing retained encounter animation: ${feature}`);
 }
-assert.ok(index.includes("analytics-enhancements.css?v=20270102-hidden-mobs3") && index.includes("mobile-stats.css?v=20270102-hidden-mobs3") && index.includes("app.js?v=20270102-hidden-mobs3"), "Encounter asset changes must bust browser caches.");
+assert.ok(index.includes("analytics-enhancements.css?v=20270102-hidden-mobs3") && index.includes("mobile-stats.css?v=20270102-hidden-mobs3") && index.includes("app.js?v=20270102-reliability-speed1"), "Dashboard asset changes must bust browser caches.");
 
 
 assert.ok(app.includes("activeLoadPromise") && app.includes("if (activeLoadPromise) return activeLoadPromise"), "Dashboard refreshes must be deduplicated so slow requests cannot stack.");
+assert.ok(app.includes("LOCAL_HISTORY_CACHE_MS") && app.includes('fetch(file, {cache:"no-cache"') && app.includes("loadLocalHistory(showSpinner)"), "The dashboard must reuse its saved snapshot between five-minute refreshes and force revalidation on manual refresh.");
+assert.ok(app.includes("5 * 60_000") && app.includes("timed out after ${Math.round(timeoutMs / 1000)} seconds"), "Dashboard polling must match the five-minute collection cadence and report the actual request timeout.");
 assert.ok(app.includes("discord-stats-startup-recovery-v1") && app.includes("}, 3000)") && app.includes("window.location.reload()"), "A stalled initial dashboard load must trigger one guarded automatic reload after three seconds.");
 assert.ok(app.includes("if (!document.hidden) load()") && app.includes("lastLoadCompletedAt"), "The dashboard must pause background refreshes and catch up when the tab becomes visible.");
-assert.ok(archive.includes("fetchChangelogFeed") && archive.includes("ARCHIVE_TIMEOUT_MS") && archive.includes("AbortController"), "Changelog API requests must have a finite timeout.");
+assert.ok(archive.includes("fetchChangelogFeed") && archive.includes("ARCHIVE_TIMEOUT_MS") && archive.includes("AbortController") && archive.includes("await response.json()"), "Changelog API requests must remain timed out through response-body parsing.");
+assert.ok(!archive.includes("changelogBadgeObserver") && archive.includes("classifyRenderedChangelogBadges();"), "Changelog badges must be classified after rendering without a document-wide mutation observer.");
+assert.ok(read("site-extras.js").includes("minecraft-changelogs-cache-v1") && read("site-extras.js").includes("setTimeout(()=>controller.abort(),8000)"), "Global search must reuse the saved archive and bound its optional remote request.");
+assert.ok(raceScript.includes('getJson("./data/data.json","no-cache")') && raceScript.includes("invitePromise||loadMinecraftInvite()"), "The race page must revalidate its saved snapshot and avoid duplicate invite fallback requests.");
+assert.ok(read("rivalry-race.js").includes("if (!document.hidden) refreshMarvelCount()"), "The sidebar race must pause external polling in hidden tabs.");
 assert.ok(archive.includes("ARCHIVE_CACHE_KEY") && archive.includes("Showing the last saved archive"), "Changelogs must retain a device-local fallback when the live feed is unavailable.");
 assert.ok(archivePage.includes("changelogs.js?v=20270102-load-resilience1"), "Changelog resilience changes must bust cached JavaScript.");
 assert.ok(raceScript.includes("if(!document.hidden)refreshRaceData(false)") && raceScript.includes("visibilitychange"), "The standalone race page must avoid unnecessary background refreshes and catch up when visible.");
