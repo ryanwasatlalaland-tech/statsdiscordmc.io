@@ -53,6 +53,7 @@
       <a href="./index.html#activity"><span class="nav-block" style="background:#9b6a32">▥</span>Activity insights</a>
       <a href="./index.html#history"><span class="nav-block book-block">▤</span>History</a>
       <a href="./index.html#diagnostics"><span class="nav-block" style="background:#59636a">⚙</span>Diagnostics</a>
+      <a href="#shareCardSection"><span class="nav-block" style="background:#4b9b4d">▣</span>Share stats card</a>
       <a href="./changelogs.html"><span class="nav-block book-block">▤</span>Changelogs</a>
     </nav>
     <section class="rivalry-race" id="rivalryRace" aria-label="Member race against Marvel Rivals">
@@ -183,17 +184,7 @@
       <article class="block-card chest-stat"><span><i class="stat-icon">▦</i>Stored data points</span><strong id="dataPoints">—</strong><small id="coverageText">historical snapshots</small></article>
     </section>
 
-    <section class="stats-share-section" aria-labelledby="statsShareTitle">
-      <div class="stats-share-heading">
-        <div><p class="eyebrow">READY TO SHARE</p><h2 id="statsShareTitle">Community stats card</h2><p>A Minecraft-styled snapshot of your server's headline numbers, ready to post anywhere.</p></div>
-        <div class="stats-share-actions">
-          <button class="secondary mc-button" id="shareStatsCard" type="button" disabled>↗ Share card</button>
-          <button class="secondary mc-button" id="downloadStatsCard" type="button" disabled>▣ Download PNG</button>
-        </div>
-      </div>
-      <div class="stats-share-preview"><canvas id="statsShareCanvas" width="1200" height="630" role="img" aria-label="Shareable Minecraft community statistics card preview."></canvas></div>
-      <p class="stats-share-status" id="statsShareStatus" role="status" aria-live="polite">Waiting for the latest saved or live server statistics…</p>
-    </section>
+
 
     <div class="stats-share-dialog" id="statsShareNotice" hidden>
       <button class="stats-share-dialog-backdrop" type="button" data-close-share-notice aria-label="Close notification"></button>
@@ -250,6 +241,18 @@
     <section class="panel members book-panel" id="history">
       <div class="panel-head"><div><h2>Count history</h2><p>The 50 most recent readings in the selected period</p></div><span id="historyCount">—</span></div>
       <div class="table-wrap"><table><thead><tr><th>Checked</th><th>Total members</th><th>Online</th><th>Online share</th><th>Change</th></tr></thead><tbody id="recent"><tr><td class="empty" colspan="5">Loading snapshots…</td></tr></tbody></table></div>
+    </section>
+
+    <section class="stats-share-section" id="shareCardSection" aria-labelledby="statsShareTitle">
+      <div class="stats-share-heading">
+        <div><p class="eyebrow">READY TO SHARE</p><h2 id="statsShareTitle">Community stats card</h2><p>A Minecraft-styled snapshot of your server's headline numbers, ready to post anywhere.</p></div>
+        <div class="stats-share-actions">
+          <button class="secondary mc-button" id="shareStatsCard" type="button" disabled>↗ Share card</button>
+          <button class="secondary mc-button" id="downloadStatsCard" type="button" disabled>▣ Download PNG</button>
+        </div>
+      </div>
+      <div class="stats-share-preview"><canvas id="statsShareCanvas" width="1200" height="630" role="img" aria-label="Shareable Minecraft community statistics card preview."></canvas></div>
+      <p class="stats-share-status" id="statsShareStatus" role="status" aria-live="polite">Waiting for the latest saved or live server statistics…</p>
     </section>
 
     <footer>Made by RyanFol</footer>
