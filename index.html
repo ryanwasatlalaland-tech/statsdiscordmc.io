@@ -91,7 +91,7 @@
         </div>
       </div>
       <div class="rivalry-toast" id="rivalryToast" role="status" aria-live="polite" hidden></div>
-      <a class="rivalry-embed-link" href="./race.html#discord-setup">▣ Add race to your Discord</a>
+      <button class="rivalry-embed-link" id="rivalryEmbedSetupButton" type="button" aria-haspopup="dialog" aria-controls="raceEmbedSetup">▣ Add race to your Discord</button>
       <a class="rivalry-share-link" href="./race.html">Open shareable live race ↗</a>
     </section>
     <div class="sidebar-bottom">
@@ -233,6 +233,24 @@
   <a href="./changelogs.html"><span>▣</span><small>Updates</small></a>
 </nav>
 
+        <section class="race-embed-setup" id="raceEmbedSetup" hidden aria-labelledby="raceEmbedSetupTitle">
+          <button class="race-embed-backdrop" type="button" data-close-embed-setup aria-label="Close setup guide"></button>
+          <div class="race-embed-dialog" role="dialog" aria-modal="true" aria-labelledby="raceEmbedSetupTitle" aria-describedby="raceEmbedSetupIntro" tabindex="-1">
+            <button class="race-embed-close" type="button" data-close-embed-setup aria-label="Close setup guide">×</button>
+            <span class="race-embed-kicker">📡 BRING THE SHOWDOWN TO YOUR SERVER</span>
+            <h2 id="raceEmbedSetupTitle">Get the live race embed</h2>
+            <p id="raceEmbedSetupIntro">Put the Minecraft vs. Marvel Rivals race in a channel on your own Discord server. Your copy will update automatically every five minutes.</p>
+            <div class="race-embed-notice"><strong>One small setup required</strong><span>Each server needs its own Discord webhook. This keeps your server's access private and means nobody needs to share a webhook URL with us.</span></div>
+            <ol class="race-embed-steps">
+              <li><strong>Create a webhook</strong><span>In your Discord server, open Server Settings → Integrations → Webhooks. Create one in the channel where you want the race and copy its URL.</span><a href="https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks" target="_blank" rel="noopener noreferrer">Discord's webhook guide ↗</a></li>
+              <li><strong>Make your own copy of the updater</strong><span>Fork the public project repository on GitHub. This gives you the scheduled updater without giving it access to our webhook or your Discord server.</span><a href="https://github.com/ryanwasatlalaland-tech/statsdiscordmc.io/fork" target="_blank" rel="noopener noreferrer">Fork the race project on GitHub ↗</a></li>
+              <li><strong>Add your private settings</strong><span>In your fork, open Settings → Secrets and variables → Actions. Add your own Discord webhook URL as a secret named <code>DISCORD_RACE_WEBHOOK_URL</code>. Then add a repository variable named <code>DISCORD_INVITE</code> and enter your own server invite code. For example, if your invite link is <code>discord.gg/abc123</code>, enter only <code>abc123</code> — <code>abc123</code> is just an example; replace it with your own server’s actual invite code.</span></li>
+              <li><strong>Start the race</strong><span>If GitHub asks, enable Actions in your fork. Then open Actions → Update Discord race embed → Run workflow. If the first run cannot save its message ID, set your fork's Actions workflow permissions to Read and write. Your message will then refresh automatically every five minutes.</span><a href="https://github.com/ryanwasatlalaland-tech/statsdiscordmc.io/actions/workflows/update-race-embed.yml" target="_blank" rel="noopener noreferrer">Open the race updater workflow ↗</a></li>
+            </ol>
+            <p class="race-embed-security">🔒 Never paste your webhook URL into this website, a public chat, or a committed file. Keep it only in your GitHub Actions secret.</p>
+            <div class="race-embed-dialog-actions"><a href="https://github.com/ryanwasatlalaland-tech/statsdiscordmc.io" target="_blank" rel="noopener noreferrer">View project source ↗</a><button type="button" data-close-embed-setup>Got it</button></div>
+          </div>
+        </section>
 </body>
 </html>
 
