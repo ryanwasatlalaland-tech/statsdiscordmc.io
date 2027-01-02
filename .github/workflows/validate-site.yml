@@ -22,6 +22,12 @@ jobs:
           node --check analytics-plus.js
           node --check site-extras.js
           node --check changelogs.js
+          node --check race-page.js
+          node --check rivalry-race.js
+          node --check share-card.js
+          node --check invite-details.js
+          node --check changelog-sw.js
+          node --check config.js
           node --check scripts/update-stats.mjs
           node --check scripts/update-race-embed.mjs
       - name: Validate website structure and API wiring
