@@ -10,7 +10,7 @@ const app = read("app.js");
 const archive = read("changelogs.js");
 const extras = read("site-extras.js");
 
-for (const asset of ["analytics-plus.js", "site-extras.js", "site-extras.css", "config.js", "rivalry-race.js", "rivalry-race.css"]) {
+for (const asset of ["analytics-plus.js", "share-card.js", "site-extras.js", "site-extras.css", "config.js", "rivalry-race.js", "rivalry-race.css"]) {
   assert.ok(index.includes(asset), `Missing dashboard asset: ${asset}`);
 }
 for (const asset of ["site-extras.js", "site-extras.css"]) {
@@ -45,7 +45,7 @@ for (const feature of ["rivalryRace", "rivalryTrackFill", "rivalryCreeper", "riv
   assert.ok(index.includes(feature) || app.includes(feature), `Missing sidebar rivalry race feature: ${feature}`);
 }
 assert.ok(app.includes("discord-member-count-updated"), "The live member count must be sent to the rivalry widget.");
-assert.ok(index.includes("rivalry-embed-link") && index.includes("#discord-setup"), "The sidebar race widget must link directly to the Discord embed setup guide.");
+assert.ok(index.includes("rivalryEmbedSetupButton") && index.includes("raceEmbedSetup"), "The dashboard sidebar race widget must open its shared Discord setup modal.");
 assert.ok(read("race-page.js").includes("window.location.hash===\"#discord-setup\""), "The standalone race page must open the embed guide when linked from the sidebar.");
 assert.ok(!index.includes("rivalryCreeperFallback") && !index.includes("<svg id=\"rivalryCreeperFallback\""), "The race must use only the Minecraft Discord server icon, not a second Creeper graphic.");
 assert.ok(!read("rivalry-race.js").includes("rivalryCreeperFallback"), "The race script must not restore a Creeper fallback graphic.");
@@ -53,6 +53,13 @@ for (const feature of ["DISCORD_RACE_WEBHOOK_URL", "approximate_member_count", "
   assert.ok(read("scripts/update-race-embed.mjs").includes(feature), `Missing Discord race embed behavior: ${feature}`);
 }
 assert.ok(read(".github/workflows/update-race-embed.yml").includes("DISCORD_RACE_WEBHOOK_URL"), "The live race embed workflow must use its webhook secret.");
+
+const shareCard = read("share-card.js");
+for (const feature of ["statsShareCanvas", "discord-stats-updated", "downloadStatsCard", "shareStatsCard", "toBlob", "navigator.share", "TOTAL MEMBERS", "GROWTH · 24 HOURS"]) {
+  assert.ok(shareCard.includes(feature), `Missing shareable dashboard card feature: ${feature}`);
+}
+assert.ok(index.includes("statsShareCanvas") && index.includes("Community stats card"), "The main dashboard must show the shareable community stats card.");
+
 console.log("Website validation passed.");
 
 for (const feature of ["race-page.css", "race-page.js", "rivalry-race.css", "rivalry-race.js"]) {
