@@ -213,7 +213,32 @@ html[data-theme="light"] :is(.analytics-page,.changelog-page) :is(button,input,s
   from{background-position:130% 0}
   to{background-position:-130% 0}
 }
+
+/* Subtle, date-aware seasonal particles over the permanent banner artwork. */
+.minecraft-page .minecraft-world-card .server-banner-seasonal {
+  position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;contain:paint;
+}
+.minecraft-page .minecraft-world-card .server-banner-seasonal i {
+  position:absolute;left:var(--season-x);top:-18%;display:block;
+  color:rgba(235,255,246,.72);font:700 var(--season-size)/1 system-ui,sans-serif;
+  text-shadow:0 0 5px rgba(225,255,248,.42),0 1px 3px rgba(0,0,0,.32);
+  opacity:0;animation:seasonal-banner-drift var(--season-duration) linear var(--season-delay) infinite;
+  will-change:transform,opacity;
+}
+.server-banner-seasonal[data-season="winter"] i {color:rgba(232,248,255,.78);text-shadow:0 0 6px rgba(195,235,255,.7),0 1px 3px rgba(0,0,0,.3);}
+.server-banner-seasonal[data-season="spring"] i {color:rgba(255,220,237,.76);text-shadow:0 0 6px rgba(255,210,230,.55),0 1px 3px rgba(0,0,0,.3);}
+.server-banner-seasonal[data-season="summer"] i {color:rgba(255,239,166,.72);text-shadow:0 0 7px rgba(255,235,135,.72),0 1px 3px rgba(0,0,0,.3);}
+.server-banner-seasonal[data-season="autumn"] i {color:rgba(255,190,112,.78);text-shadow:0 0 6px rgba(255,160,75,.5),0 1px 3px rgba(0,0,0,.3);}
+@keyframes seasonal-banner-drift {
+  0%{transform:translate3d(0,-8px,0) rotate(-12deg);opacity:0}
+  12%{opacity:.72}
+  50%{transform:translate3d(18px,55%,0) rotate(95deg);opacity:.56}
+  88%{opacity:.5}
+  100%{transform:translate3d(-8px,120%,0) rotate(190deg);opacity:0}
+}
+
 @media(prefers-reduced-motion:reduce) {
+  .minecraft-page .server-banner-seasonal i {animation:none!important;opacity:.34!important;transform:none!important;}
   .analytics-page .stats article,
   .analytics-page .panel,
   .analytics-page .mc-button,
