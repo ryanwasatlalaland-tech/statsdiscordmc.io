@@ -65,6 +65,11 @@ for (const feature of ["statsShareCanvas", "discord-stats-updated", "downloadSta
   assert.ok(shareCard.includes(feature), `Missing shareable dashboard card feature: ${feature}`);
 }
 assert.ok(index.includes("statsShareCanvas") && index.includes("Community stats card"), "The main dashboard must show the shareable community stats card.");
+assert.ok(index.includes('id="mobileMenuToggle"') && index.includes('id="mobileSidebarBackdrop"'), "The dashboard must provide a mobile hamburger toggle and backdrop.");
+assert.ok(index.includes('id="mobileSidebar"') && index.includes("mobile-sidebar-open") && index.includes('aria-expanded'), "The mobile menu must reuse the full sidebar and expose its expanded state.");
+for (const feature of ["mobile-menu-toggle", "mobile-sidebar-backdrop", "mobile-sidebar-open", "prefers-reduced-motion:reduce"]) {
+  assert.ok(read("analytics-enhancements.css").includes(feature), `Missing mobile sidebar styling: ${feature}`);
+}
 assert.ok(index.includes("statsShareNotice") && index.includes("statsShareNoticeTitle"), "The dashboard must include the prominent share fallback dialog.");
 for (const feature of ["showNotice(\"Link copied!\"", "closeStatsShareNotice", "data-close-share-notice"]) {
   assert.ok(shareCard.includes(feature) || index.includes(feature), `Missing share notification modal behavior: ${feature}`);
