@@ -71,7 +71,7 @@ To enable it, create a webhook in the Discord channel where the race should appe
 
 ### 3. Minecraft Changelogs
 
-The changelog library brings official Minecraft update notes together in a searchable interface.
+The changelog library brings Minecraft update notes together in a searchable interface as a community-maintained resource.
 
 - Stable Minecraft releases.
 - Java snapshots.
