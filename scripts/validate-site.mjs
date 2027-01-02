@@ -78,7 +78,7 @@ for (const feature of ["DISCORD_RACE_WEBHOOK_URL", "approximate_member_count", "
 assert.ok(read(".github/workflows/update-race-embed.yml").includes("DISCORD_RACE_WEBHOOK_URL"), "The live race embed workflow must use its webhook secret.");
 
 const shareCard = read("share-card.js");
-for (const feature of ["statsShareCanvas", "discord-stats-updated", "downloadStatsCard", "shareStatsCard", "toBlob", "navigator.share", "TOTAL MEMBERS", "GROWTH · 24 HOURS"]) {
+for (const feature of ["statsShareCanvas", "discord-stats-updated", "downloadStatsCard", "shareStatsCard", "toBlob", "navigator.share", "TOTAL MEMBERS", "GROWTH · 24 HOURS", 'bannerImage.src = "./2026-12-25_14.51.06.png"', "drawImage(bannerImage", "Pixel sparks and corner flares", "pixel-XP footer"]) {
   assert.ok(shareCard.includes(feature), `Missing shareable dashboard card feature: ${feature}`);
 }
 assert.ok(index.includes('class="theme-icon"') && index.includes('aria-label="Switch to light mode"'), "The dashboard theme control must use an accessible icon-only toggle.");
@@ -96,6 +96,7 @@ assert.ok(index.includes('id="refreshButton"') && index.indexOf('id="refreshButt
 assert.ok(index.includes('id="openHistoryFromHeader"') && index.includes('data-open-history'), "Count history must have a top-level header launcher.");
 assert.ok(!index.includes("page-history-launcher"), "Count history must not remain as a bottom-of-page launcher.");
 assert.ok(index.includes("statsShareCanvas") && index.includes('id="statsShareDialog"') && index.includes('id="openStatsShareDialog"'), "The share card must open from a top-level button into its own modal.");
+assert.ok(index.includes("share-card.js?v=20270102-banner-flare1"), "The redesigned banner-backed share card must bust cached JavaScript.");
 assert.ok(!index.includes('id="shareCardSection"') && !index.includes('>Share stats card</a>'), "The share card must not remain as an inline panel or sidebar destination.");
 assert.ok(index.includes('id="mobileWidgetToggle"') && index.includes('id="mobileSidebarBackdrop"'), "The dashboard must provide a widget quick-toggle and backdrop, not a navigation hamburger.");
 assert.ok(index.includes('id="mobileSidebar"') && index.includes("mobile-sidebar-open") && index.includes('aria-expanded'), "The dashboard widget panel must expose its expanded state.");
