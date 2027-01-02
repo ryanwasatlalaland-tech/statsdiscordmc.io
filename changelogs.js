@@ -125,6 +125,7 @@ function makeArticle(article,index){
       <div class="article-footer">
         <span>Automatically collected from Minecraft Feedback</span>
         ${safeArticleUrl(article.url) ? `<a href="${escapeHtml(safeArticleUrl(article.url))}" target="_blank" rel="noopener noreferrer">Open original article ↗</a>` : ""}
+        <button class="share-article-link" type="button" data-share-id="${escapeHtml(safeId)}">↗ Share this update</button>
       </div>
     </div>`;
 
@@ -259,7 +260,49 @@ byId("latestEntryLink").addEventListener("click",event=>{
   }
 });
 
+async function copyArticlePermalink(button){
+  const card=button.closest(".changelog-card");
+  if(!card)return;
+  const url=new URL(location.href);
+  url.hash=card.id;
+  const text=url.href;
+  let copied=false;
+  try{
+    if(navigator.clipboard?.writeText){
+      await navigator.clipboard.writeText(text);
+      copied=true;
+    }
+  }catch{}
+  if(!copied){
+    const field=document.createElement("textarea");
+    field.value=text;
+    field.setAttribute("readonly","");
+    field.style.position="fixed";
+    field.style.opacity="0";
+    document.body.append(field);
+    field.select();
+    try{copied=document.execCommand("copy")}catch{}
+    field.remove();
+  }
+  const original=button.textContent;
+  button.textContent=copied?"✓ Link copied":"Copy link manually";
+  button.classList.toggle("copied",copied);
+  if(!copied) button.title=text;
+  window.setTimeout(()=>{
+    button.textContent=original;
+    button.classList.remove("copied");
+    button.removeAttribute("title");
+  },2600);
+}
+
 byId("changelogList").addEventListener("click",event=>{
+  const shareButton=event.target.closest("[data-share-id]");
+  if(shareButton){
+    event.preventDefault();
+    event.stopPropagation();
+    copyArticlePermalink(shareButton);
+    return;
+  }
   const button=event.target.closest("[data-save-id]");if(!button)return;
   event.preventDefault();event.stopPropagation();const id=String(button.dataset.saveId);
   if(state.saved.has(id))state.saved.delete(id);else state.saved.add(id);
