@@ -27,7 +27,8 @@ The main dashboard presents statistics from the configured Minecraft Discord inv
 - Recent readings, history coverage, missing intervals, and API diagnostics.
 - Manual refresh and automatic polling of the live statistics API.
 - CSV and JSON data exports.
-- A live-updating, Minecraft-styled community stats card with PNG download and native file sharing.
+- A live-updating, Minecraft-styled community stats card showing total members, online members, online share, one-hour growth, 24-hour growth, and all-time growth.
+- Separate card actions: **Download PNG** saves the image; **Share card** uses the device/browser share sheet to share the image where supported, or shares/copies the dashboard link when image sharing is unavailable.
 - Dark and light themes, responsive navigation, and Minecraft-inspired styling.
 
 The dashboard also includes a separate advanced analytics area:
@@ -38,7 +39,7 @@ The dashboard also includes a separate advanced analytics area:
 - Custom date-range comparison, with the selected dates reflected in the page URL.
 - PNG export for supported analytics charts.
 
-The former experimental Community Insights/forecasting panels have been removed. The core dashboard and the advanced analytics above remain.
+The former experimental Community Insights/forecasting panels have been removed. The current shareable stats card is a separate, focused export of the dashboard's headline live statistics; it is not the retired experimental insights panel. The core dashboard and the advanced analytics above remain.
 
 ### 2. Live member race: Minecraft vs. Marvel Rivals
 
@@ -49,6 +50,7 @@ A compact race widget appears in the analytics sidebar, and the full experience 
 - Displays both member counts, the gap to close, and an overtaking message when Minecraft takes the lead.
 - Marvel Rivals invite details are refreshed periodically; the last successful count and icon are cached locally so a temporary request failure does not immediately erase the display.
 - The standalone page has its own refresh and copy-link controls, plus an **Add race to your Discord** setup panel with instructions for creating a private webhook and running the updater from a fork.
+- The dashboard sidebar race widget has its own **Add race to your Discord** button, which opens that same setup modal directly on the analytics page without navigating away.
 - Relative progress and gap movement between saved readings.
 - A race-history chart built from paired readings collected by that browser.
 - Hall-of-fame records: highest Minecraft count, biggest Minecraft lead, closest recorded gap, and first recorded overtake.
@@ -142,7 +144,7 @@ Depending on the page and available data, the site supports:
 - **JSON** statistics export for scripts and data processing.
 - **PNG** exports from supported analytics charts.
 - **PNG** Minecraft-vs-Marvel-Rivals race card.
-- **PNG** shareable Minecraft community stats card.
+- **PNG** shareable Minecraft community stats card, with separate download and share actions.
   
 Exports contain only information available to the public-facing site; they do not expose private Discord messages or private account information.
 
@@ -166,7 +168,7 @@ The project is an independent community tool and is not affiliated with or endor
 | --- | --- |
 | `index.html` | Main Minecraft Analytics dashboard and sidebar navigation. |
 | `app.js` | Dashboard rendering, charts, statistics, API refresh, saved-snapshot fallback, and standard exports. |
-| `share-card.js` | Live dashboard stats card preview, PNG download, and native file sharing. |
+| `share-card.js` | Live dashboard stats card preview, PNG download, and browser/device sharing with a dashboard-link fallback. |
 | `analytics-plus.js` | Daily gains/losses, growth acceleration, anomaly checks, date comparison, and chart PNG export. |
 | `styles.css` | Core dashboard styling. |
 | `minecraft-theme.css` | Minecraft visual theme. |
@@ -174,7 +176,7 @@ The project is an independent community tool and is not affiliated with or endor
 | `analytics-enhancements.css` | Analytics presentation and milestone styling. |
 | `config.js` | Cloudflare API base URL configuration. |
 | `data/data.json` | Committed statistics snapshot and historical fallback data. |
-| `rivalry-race.js` | Sidebar race widget, Marvel Rivals invite lookup, cached rival count, and race display. |
+| `rivalry-race.js` | Sidebar race widget, Marvel Rivals invite lookup, cached rival count, race display, and direct-open Discord setup modal. |
 | `rivalry-race.css` | Shared Minecraft-themed styling for the race widget. |
 | `race.html` | Standalone shareable Minecraft vs. Marvel Rivals race page. |
 | `race-page.js` | Standalone race data loading, local history, chart, records, achievements, activity feed, forecast, effects, and exports. |
@@ -227,7 +229,7 @@ The repository includes a GitHub Actions validation workflow that runs on pushes
 node scripts/validate-site.mjs
 ```
 
-The validation script checks required dashboard assets, local-first snapshot loading, API refresh wiring and timeout handling, changelog sanitisation and saved-entry features, global search/timeline features, the sidebar race widget, and the standalone race page's required controls and behaviours.
+The validation script checks required dashboard assets, local-first snapshot loading, API refresh wiring and timeout handling, changelog sanitisation and saved-entry features, global search/timeline features, the dashboard share-card controls, the sidebar race widget and its Discord setup modal, and the standalone race page's required controls and behaviours.
 
 ## Credits
 
