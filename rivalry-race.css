@@ -408,3 +408,8 @@ html[data-theme="light"] .rivalry-race{background:linear-gradient(145deg,rgba(82
  .unified-sidebar .rivalry-sky-cloud{animation:none;display:none}
  .unified-sidebar .rivalry-sky:before,.unified-sidebar .rivalry-sky-sun,.unified-sidebar .rivalry-sky-moon{animation:none;transition:none}
 }
+
+/* Discord embed setup shortcut in the sidebar race widget. */
+.unified-sidebar .rivalry-embed-link{display:flex;align-items:center;justify-content:center;gap:7px;margin:10px 0 2px;padding:8px 9px;border:1px solid rgba(139,212,93,.42);border-radius:5px;background:rgba(12,22,30,.58);color:#d7f2c8;text-decoration:none;text-align:center;font:700 9px "Silkscreen",monospace;letter-spacing:.015em;transition:border-color .18s,background .18s,color .18s,transform .18s}
+.unified-sidebar .rivalry-embed-link:hover{border-color:rgba(139,212,93,.85);background:rgba(40,77,39,.72);color:#fff;transform:translateY(-1px)}
+.unified-sidebar .rivalry-embed-link:focus-visible{outline:2px solid #b8f28e;outline-offset:3px}
