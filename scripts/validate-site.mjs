@@ -47,7 +47,7 @@ for (const feature of ["member-chart-summary", "member-chart-guide", "member-cha
   assert.ok(index.includes(feature) && read("analytics-enhancements.css").includes(feature), `Missing member chart explanation styling: ${feature}`);
 }
 
-for (const feature of ["sanitiseArticleHtml", "safeArticleUrl", "minecraft-changelog-saved", "addVersionCompare", "data-share-id", "copyArticlePermalink", "url.hash=card.id", "Link copied"]) {
+for (const feature of ["sanitiseArticleHtml", "safeArticleUrl", "minecraft-changelog-saved", "addVersionCompare", "data-share-id", "shareArticlePermalink", "navigator.share", "AbortError", "url.hash=card.id", "Link copied"]) {
   assert.ok(archive.includes(feature), `Missing changelog feature: ${feature}`);
 }
 for (const feature of ["globalSearchDialog", "releaseTimeline", "minecraft-changelogs-last-visit"]) {
@@ -84,7 +84,7 @@ assert.ok(read("app.js").includes('icon.textContent = dark ? "☀" : "☾"') && 
 assert.ok(index.includes('class="utility-actions"') && index.includes("refresh-icon") && index.includes('title="Open community widget"'), "The utility bar must group polished refresh/theme actions and provide a labelled mobile widget control.");
 assert.ok(read("mobile-experience.css").includes("@media(min-width:921px)") && read("mobile-experience.css").includes(".mobile-widget-toggle{display:none}"), "The widget quick-toggle must remain hidden on desktop.");
 assert.ok(archive.includes('byId("statusDot")?.classList.add("live")') && archive.includes('if (trackerStatus) trackerStatus.textContent') && archive.includes('if (statusSmall) statusSmall.textContent'), "Changelog loading must tolerate tracker and status controls being removed from the utility bar.");
-assert.ok(archivePage.includes("changelogs.js?v=20270102-individual-share-links1"), "Individual changelog sharing must bust cached JavaScript.");
+assert.ok(archivePage.includes("changelogs.js?v=20270102-native-share-sheet1"), "Individual changelog sharing must bust cached JavaScript.");
 assert.ok(read("app.js").includes('if (trackerStatus) trackerStatus.textContent') && read("app.js").includes('if (statusBanner) statusBanner.className'), "Tracker status rendering must tolerate the optional duplicate status controls being absent.");
 assert.ok(index.includes('app.js?v=20270102-mobile-data-recovery1'), "The dashboard must bust stale cached app.js assets after mobile data-loading fixes.");
 assert.ok(read("app.js").includes('"./data/data.json"') && read("app.js").includes('const localData = await loadLocalHistory()') && read("app.js").includes('render(savedPayload)'), "The dashboard must render the committed snapshot before attempting the live API.");
