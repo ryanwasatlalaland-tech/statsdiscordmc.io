@@ -98,6 +98,7 @@ Sources:
 - Global search across dashboard sections and changelog entries.
 - Open search with **Ctrl+K** (or **⌘K** on macOS); press Escape to close it.
 - Minecraft-inspired visual language with block-style accents, responsive layouts, and improved text contrast.
+- Bespoke mobile-first experience across the analytics dashboard, changelog archive, and standalone race page, including touch-sized controls, mobile navigation, safe-area spacing, and layouts tailored for narrow screens.
 - Reduced-motion support for relevant animations.
 - Browser-local preferences for theme, saved changelogs, and visit tracking.
 
