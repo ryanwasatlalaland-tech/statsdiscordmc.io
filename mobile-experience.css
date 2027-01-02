@@ -131,7 +131,7 @@
   .changelog-page .archive-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
   .changelog-page .archive-stats>* { min-width:0; }
   .changelog-page .archive-guide { padding:12px; font-size:11px; line-height:1.5; }
-  .changelog-page .changelog-toolbar { position:sticky; top:8px; z-index:40; display:grid; grid-template-columns:1fr; gap:10px; max-height:58vh; overflow-y:auto; padding:12px; border-radius:15px; box-shadow:0 10px 28px rgba(0,0,0,.26); backdrop-filter:blur(16px); }
+  .changelog-page .changelog-toolbar { position:relative; top:auto; z-index:2; display:grid; grid-template-columns:1fr; gap:10px; max-height:none; overflow:visible; padding:12px; border-radius:15px; box-shadow:0 10px 28px rgba(0,0,0,.18); backdrop-filter:blur(12px); }
   .changelog-page .changelog-toolbar .filter-stack { min-width:0; gap:7px; }
   .changelog-page .changelog-toolbar .filter-row { display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; padding:2px 1px 7px; scrollbar-width:none; }
   .changelog-page .changelog-toolbar .filter-row::-webkit-scrollbar { display:none; }
