@@ -27,7 +27,7 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/lib/common.min.js" defer></script>
   <script src="./config.js" defer></script>
-  <script src="./changelogs.js?v=20270102-native-share-sheet1" defer></script>
+  <script src="./changelogs.js?v=20270102-reader-version-alerts1" defer></script>
   <script src="./site-extras.js" defer></script>
   <link rel="stylesheet" href="./light-mode-contrast.css?v=20270102-light-audit1">
 </head>
@@ -53,7 +53,7 @@
         <h1><span class="title-small">The Library</span> Minecraft Changelogs</h1>
         <p>Browse stable releases, Java snapshots, and Bedrock Beta & Preview notes.</p>
       </div>
-      <div class="source-links">
+      <div class="source-links"><button class="notify-launcher mc-button" id="openChangelogNotifications" type="button">🔔 Update alerts</button>
         <a class="secondary source-button mc-button" href="https://feedback.minecraft.net/hc/en-us/sections/360001186971-Release-Changelogs" target="_blank" rel="noopener noreferrer">Release source ↗</a>
         <a class="secondary source-button mc-button" href="https://feedback.minecraft.net/hc/en-us/sections/360001185332-Beta-and-Preview-Information-and-Changelogs" target="_blank" rel="noopener noreferrer">Beta & Preview source ↗</a>
       </div>
@@ -121,7 +121,20 @@
       <article class="changelog-skeleton"></article>
       <article class="changelog-skeleton"></article>
     </section>
+
     <p class="empty-state hidden" id="emptyState">No changelogs match those filters.</p>
+    <dialog class="changelog-reader-dialog" id="changelogReader" aria-labelledby="readerTitle"><div class="reader-shell">
+      <header class="reader-header"><div><span class="reader-kicker">COMMUNITY ARCHIVE · READING MODE</span><h2 id="readerTitle">Changelog</h2><p id="readerMeta"></p></div><button class="reader-close" type="button" data-close-reader aria-label="Close reading view">✕</button></header>
+      <div class="reader-progress-track" aria-hidden="true"><span id="readerProgress"></span></div><article class="reader-content changelog-body" id="readerContent"></article>
+      <footer class="reader-footer"><a id="readerOriginal" href="#" target="_blank" rel="noopener noreferrer">Original release notes ↗</a><div><button id="readerPrevious" type="button" class="secondary">← Previous</button><button id="readerNext" type="button" class="secondary">Next →</button></div></footer>
+    </div></dialog>
+    <dialog class="changelog-notify-dialog" id="changelogNotifyDialog" aria-labelledby="notifyTitle"><form method="dialog" class="notify-shell" id="notifyForm">
+      <header><div><span class="reader-kicker">OVERWORLD ALERTS</span><h2 id="notifyTitle">New update notifications</h2></div><button class="reader-close" value="cancel" aria-label="Close notifications">✕</button></header>
+      <p>Choose which Minecraft updates you want alerts for. Notifications are checked while this archive is open.</p>
+      <label><input type="checkbox" name="java" checked> Java releases & snapshots</label><label><input type="checkbox" name="bedrock" checked> Bedrock releases & previews</label>
+      <button class="notify-enable mc-button" id="enableChangelogNotifications" type="button">Enable notifications</button><p class="notify-status" id="notifyStatus" aria-live="polite">Your choices stay on this device.</p>
+      <small>Browser permission is required. Background push while the site is closed is not included.</small>
+    </form></dialog>
     <footer>Made by RyanFol</footer>
   </main>
 </div>
