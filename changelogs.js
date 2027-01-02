@@ -109,12 +109,14 @@ function makeArticle(article,index){
   details.innerHTML = `
     <summary>
       <div class="changelog-summary-main">
+        <div class="changelog-primary-actions">
+          <button class="read-article-link header-read-article" type="button" data-read-id="${escapeHtml(article.id)}">▣ Open reading view</button>
+        </div>
         <div class="changelog-badges">
           <span class="edition-badge ${escapeHtml(article.edition)}">${badge}</span>
           ${trackBadge}
           ${article.hotfix ? '<span class="hotfix-badge">Hotfix</span>' : ""}
           ${recentlyAdded ? '<span class="recent-badge">Recently added</span>' : ""}
-          <button class="read-article-link header-read-article" type="button" data-read-id="${escapeHtml(article.id)}">▣ Reading view</button>
           <button class="save-article" type="button" data-save-id="${escapeHtml(article.id)}" aria-pressed="${state.saved.has(String(article.id))}">${state.saved.has(String(article.id))?"★ Saved":"☆ Save"}</button>
         </div>
         <h2>${escapeHtml(article.title)}</h2>
