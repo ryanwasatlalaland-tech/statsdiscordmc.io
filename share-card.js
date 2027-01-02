@@ -145,10 +145,10 @@
     for(const tile of tiles){
       ctx.save();
       ctx.shadowColor=tile.colour;ctx.shadowBlur=17;
-      ctx.fillStyle="rgba(22,42,29,.62)";ctx.fillRect(tile.x,tile.y,tile.w,112);
+      ctx.fillStyle="rgba(8,22,13,.22)";ctx.fillRect(tile.x,tile.y,tile.w,112);
       ctx.restore();
       ctx.strokeStyle="rgba(213,241,190,.52)";ctx.lineWidth=1.5;ctx.strokeRect(tile.x+.75,tile.y+.75,tile.w-1.5,110.5);
-      ctx.fillStyle=tile.colour;ctx.fillRect(tile.x,tile.y,tile.w,7);
+      ctx.fillStyle=tile.colour;ctx.fillRect(tile.x,tile.y,6,tile.h||112);
       ctx.fillStyle="rgba(255,255,255,.13)";ctx.fillRect(tile.x+8,tile.y+10,tile.w-16,1);
       ctx.fillStyle="#e0ecd9";ctx.font="900 14px Arial";ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=5;ctx.fillText(tile.label,tile.x+tile.w/2,tile.y+34);ctx.shadowBlur=0;
       ctx.shadowColor="rgba(0,0,0,.95)";ctx.shadowBlur=7;fitText(tile.value,tile.x+tile.w/2,tile.y+78,tile.w-24,36,"#fff8df","Arial");ctx.shadowBlur=0;
