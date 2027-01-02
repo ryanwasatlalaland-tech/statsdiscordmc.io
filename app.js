@@ -715,7 +715,7 @@ function render(payload) {
 
   const banner = byId("serverBanner");
   if (server.bannerUrl) {
-    banner.style.backgroundImage = `linear-gradient(180deg,transparent,rgba(9,13,11,.72)),url("${server.bannerUrl}")`;
+    banner.style.backgroundImage = `url("${server.bannerUrl}")`;
   } else {
     banner.style.backgroundImage = "";
   }
