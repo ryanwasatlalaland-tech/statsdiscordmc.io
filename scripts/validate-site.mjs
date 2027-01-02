@@ -207,13 +207,13 @@ assert.ok(raceScript.includes("if(!document.hidden)refreshRaceData(false)") && r
 // Every local script and stylesheet referenced by the three public pages must exist.
 for (const [pagePath, pageHtml] of [["index.html", index], ["changelogs.html", archivePage], ["race.html", racePage]]) {
   const seen = new Set();
-  for (const match of pageHtml.matchAll(/(?:src|href)=["'](\\.{1,2}\\/[^"']+)["']/g)) {
+  for (const match of pageHtml.matchAll(/(?:src|href)=["'](\.{1,2}\/[^"']+)["']/g)) {
     const asset = match[1].split(/[?#]/)[0];
-    if (!/\\.(?:js|css|png|svg|json|webp|woff2?)$/i.test(asset)) continue;
+    if (!/\.(?:js|css|png|svg|json|webp|woff2?)$/i.test(asset)) continue;
     if (seen.has(asset)) continue;
     seen.add(asset);
-    assert.ok(fs.existsSync(asset), `${pagePath} references a missing local asset: ${asset}`);
+    assert.ok(fs.existsSync(asset), \`\${pagePath} references a missing local asset: \${asset}\`);
   }
-  const ids = [...pageHtml.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
-  assert.equal(new Set(ids).size, ids.length, `${pagePath} contains duplicate element IDs.`);
+  const ids = [...pageHtml.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+  assert.equal(new Set(ids).size, ids.length, \`\${pagePath} contains duplicate element IDs.\`);
 }
