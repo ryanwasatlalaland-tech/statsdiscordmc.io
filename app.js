@@ -992,6 +992,37 @@ function playJukeboxDiscoverySound() {
   }
 }
 
+function setupSeasonalBannerEffects() {
+  const banner = byId("serverBanner");
+  if (!banner || banner.querySelector(".server-banner-seasonal")) return;
+  const month = new Date().getMonth();
+  const season = month === 11 || month <= 1 ? "winter" :
+    month >= 2 && month <= 4 ? "spring" :
+    month >= 5 && month <= 7 ? "summer" : "autumn";
+  const particles = {
+    winter: ["❄", "✧", "❅"],
+    spring: ["✿", "❀", "✧"],
+    summer: ["✦", "·", "✧"],
+    autumn: ["❧", "✦", "❧"]
+  };
+  const layer = document.createElement("span");
+  layer.className = "server-banner-seasonal";
+  layer.dataset.season = season;
+  layer.setAttribute("aria-hidden", "true");
+  particles[season].forEach((glyph, index) => {
+    for (let count = 0; count < 5; count++) {
+      const particle = document.createElement("i");
+      particle.textContent = glyph;
+      particle.style.setProperty("--season-x", `${(index * 31 + count * 19 + 7) % 100}%`);
+      particle.style.setProperty("--season-delay", `${-((index * 1.7 + count * 2.3) % 12)}s`);
+      particle.style.setProperty("--season-duration", `${12 + ((index + count) % 6) * 2}s`);
+      particle.style.setProperty("--season-size", `${10 + ((index + count) % 3) * 4}px`);
+      layer.appendChild(particle);
+    }
+  });
+  banner.appendChild(layer);
+}
+
 function setupMinecraftEasterEggs() {
   const konamiCode = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
   let konamiProgress = 0;
@@ -1328,6 +1359,7 @@ document.addEventListener("click",event=>{
 });
 
 applySiteTheme(initialSiteTheme());
+setupSeasonalBannerEffects();
 setupMinecraftEasterEggs();
 byId("themeToggle")?.addEventListener("click", () => {
   applySiteTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
