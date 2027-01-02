@@ -219,3 +219,20 @@ html[data-theme="light"] .analytics-page .plus-controls{background:#263235}
 html[data-theme="light"] .analytics-page .stats-share-section{background:linear-gradient(145deg,#344a36,#1c3023)}
 @media(max-width:760px){.analytics-page .stats-share-heading{align-items:stretch;flex-direction:column}.analytics-page .stats-share-actions{display:grid;grid-template-columns:1fr 1fr}.analytics-page .stats-share-actions button{padding:0 8px;font-size:11px}}
 @media(max-width:420px){.analytics-page .stats-share-actions{grid-template-columns:1fr}}
+
+
+/* Large, accessible confirmation dialog for share-link fallback */
+.analytics-page .stats-share-dialog[hidden]{display:none}
+.analytics-page .stats-share-dialog{position:fixed;z-index:10000;inset:0;display:grid;place-items:center;padding:22px}
+.analytics-page .stats-share-dialog-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(4,10,6,.82);backdrop-filter:blur(7px);cursor:pointer}
+.analytics-page .stats-share-dialog-panel{position:relative;z-index:1;width:min(100%,460px);padding:30px 28px 26px;border:3px solid #b78b52;outline:2px solid #172719;background:linear-gradient(145deg,#293d2d,#142219);color:#f4f8ed;text-align:center;box-shadow:8px 9px 0 rgba(0,0,0,.42),0 0 55px rgba(114,190,77,.2);animation:share-notice-pop .24s cubic-bezier(.2,.85,.25,1.2)}
+.analytics-page .stats-share-dialog-icon{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 15px;border:3px solid #d5f49c;background:#477d36;color:#fff;font-size:34px;font-weight:1000;box-shadow:4px 4px 0 #172719}
+.analytics-page .stats-share-dialog-panel .eyebrow{margin:0 0 8px;color:#b8df8b;font-size:10px;font-weight:900;letter-spacing:.16em}
+.analytics-page .stats-share-dialog-panel h2{margin:0 0 12px;color:#f4f8ed;font:900 26px Manrope,Arial,sans-serif}
+.analytics-page .stats-share-dialog-panel>p:not(.eyebrow){margin:0 auto 22px;max-width:360px;color:#c7d6c7;font-size:13px;line-height:1.7}
+.analytics-page .stats-share-dialog-panel>button{min-height:44px;min-width:130px;padding:0 22px;border:2px solid #172719;background:#5b9845;color:#fff;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 #101a13}
+.analytics-page .stats-share-dialog-panel>button:hover{background:#70ad54}
+body.stats-share-dialog-open{overflow:hidden}
+@keyframes share-notice-pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.analytics-page .stats-share-dialog-panel{animation:none}}
+@media(max-width:480px){.analytics-page .stats-share-dialog{padding:14px}.analytics-page .stats-share-dialog-panel{padding:25px 19px 22px}.analytics-page .stats-share-dialog-panel h2{font-size:23px}}
