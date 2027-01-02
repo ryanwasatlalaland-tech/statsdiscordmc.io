@@ -282,3 +282,10 @@
   body.analytics-page .stats article:hover{transform:none!important}
   body.analytics-page .stats article:active{filter:brightness(1.06)!important;box-shadow:0 0 10px color-mix(in srgb,var(--stat-accent,#70c34c) 22%,transparent)!important}
 }
+
+
+/* Compact pickaxe loader and easter-egg feedback on narrow screens. */
+@media(max-width:760px){
+ body.analytics-page .minecraft-easter-toast{bottom:calc(82px + env(safe-area-inset-bottom));font-size:9px}
+ body.analytics-page .pickaxe-loader{top:66px;padding:10px 12px}
+}
