@@ -679,13 +679,16 @@ html[data-theme="light"] .analytics-page .stats article{
 }
 .analytics-page .minecraft-easter-encounter.encounter-visible{opacity:1;transform:translateY(0) scale(1)}
 .analytics-page .easter-jukebox{right:9%;top:42%;border-color:#b48a57;background:linear-gradient(145deg,#96653c,#51351f);font-size:27px}
-.analytics-page .easter-portal{left:50%;top:28%;border-color:#b17bea;background:linear-gradient(145deg,#552b87,#211a45);color:#d9a8ff;font-size:28px}
+.analytics-page .easter-portal{left:50%;top:28%;width:48px;height:54px;min-width:48px;padding:0;border-color:#55466e;background:linear-gradient(145deg,#302b3c,#17151f);color:#d9a8ff;font-size:0}
+.analytics-page .easter-portal::before{content:"";position:absolute;width:24px;height:36px;left:50%;top:50%;transform:translate(-50%,-50%);border:5px solid #17131f;border-top-color:#292333;border-left-color:#211b2c;border-right-color:#100e17;border-bottom-color:#100e17;box-shadow:0 0 0 2px #51465d,3px 3px 0 #0b0a10,0 0 10px rgba(174,143,210,.2);border-radius:1px;image-rendering:pixelated}
+.analytics-page .easter-portal::after{content:"";position:absolute;left:calc(50% - 8px);top:calc(50% - 13px);width:16px;height:26px;background:repeating-linear-gradient(0deg,rgba(255,183,255,.24) 0 3px,transparent 3px 7px),repeating-linear-gradient(90deg,rgba(177,115,224,.38) 0 4px,rgba(104,64,161,.42) 4px 8px),linear-gradient(135deg,#d69be9,#8d59c4 48%,#54328d);box-shadow:0 0 5px rgba(196,135,245,.75),inset 0 0 7px rgba(241,198,255,.5);animation:nether-portal-icon-flow 2.2s ease-in-out infinite alternate}
+@keyframes nether-portal-icon-flow{0%{filter:brightness(.88);background-position:0 0,0 0,0 0}100%{filter:brightness(1.2);background-position:0 9px,7px 0,0 0}}
 .analytics-page .minecraft-easter-encounter.encounter-action{filter:brightness(1.5);transform:scale(1.18)}
 .analytics-page .nether-portal-flash{position:fixed;inset:0;z-index:154;pointer-events:none;opacity:0;border:0 solid rgba(173,92,255,0);background:radial-gradient(ellipse at center,rgba(111,47,171,.22),rgba(27,13,57,.05) 48%,transparent 72%);transition:opacity .25s ease}
 .analytics-page .nether-portal-flash.portal-open{opacity:1;border:7px solid rgba(164,94,238,.42);box-shadow:inset 0 0 45px rgba(177,93,255,.32),inset 0 0 110px rgba(96,45,170,.22);animation:portal-ripple 1.8s ease-out}
 @keyframes portal-ripple{0%{filter:hue-rotate(0);transform:scale(.985)}50%{filter:hue-rotate(35deg);transform:scale(1)}100%{filter:hue-rotate(0);transform:scale(1.01)}}
 @media(prefers-reduced-motion:reduce){
- .analytics-page .minecraft-easter-encounter,.analytics-page .nether-portal-flash{animation:none!important;transition:none!important}
+ .analytics-page .minecraft-easter-encounter,.analytics-page .nether-portal-flash,.analytics-page .easter-portal::after{animation:none!important;transition:none!important}
 }
 
 
