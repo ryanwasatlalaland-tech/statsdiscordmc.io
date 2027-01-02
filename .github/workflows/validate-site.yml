@@ -23,5 +23,6 @@ jobs:
           node --check site-extras.js
           node --check changelogs.js
           node --check scripts/update-stats.mjs
+          node --check scripts/update-race-embed.mjs
       - name: Validate website structure and API wiring
         run: node scripts/validate-site.mjs
