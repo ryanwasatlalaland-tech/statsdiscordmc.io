@@ -59,6 +59,13 @@ for (const feature of ["statsShareCanvas", "discord-stats-updated", "downloadSta
   assert.ok(shareCard.includes(feature), `Missing shareable dashboard card feature: ${feature}`);
 }
 assert.ok(index.includes("statsShareCanvas") && index.includes("Community stats card"), "The main dashboard must show the shareable community stats card.");
+assert.ok(index.includes("statsShareNotice") && index.includes("statsShareNoticeTitle"), "The dashboard must include the prominent share fallback dialog.");
+for (const feature of ["showNotice(\"Link copied!\"", "closeStatsShareNotice", "data-close-share-notice"]) {
+  assert.ok(shareCard.includes(feature) || index.includes(feature), `Missing share notification modal behavior: ${feature}`);
+}
+for (const feature of ["stats-share-dialog-panel", "share-notice-pop", "stats-share-dialog-open"]) {
+  assert.ok(read("analytics-enhancements.css").includes(feature), `Missing share notification modal styling: ${feature}`);
+}
 
 console.log("Website validation passed.");
 
