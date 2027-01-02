@@ -253,3 +253,13 @@
     text-rendering:optimizeLegibility;
   }
 }
+
+
+/* Ensure staggered resource-card motion remains comfortable on touch devices. */
+@media(max-width:760px){
+  body.analytics-page .stats article{animation-duration:.42s}
+  body.analytics-page .stats article:active{transform:translateY(-1px);filter:brightness(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.analytics-page .stats article{opacity:1!important;translate:none!important;animation:none!important}
+}
