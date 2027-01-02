@@ -231,3 +231,7 @@
   .mobile-menu-bars i,.analytics-page .shell>aside.unified-sidebar,.changelog-page .shell>aside.unified-sidebar { transition:none!important; }
   .mobile-nav a { scroll-behavior:auto; }
 }
+
+@media(max-width:920px){
+  .changelog-page .mobile-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
