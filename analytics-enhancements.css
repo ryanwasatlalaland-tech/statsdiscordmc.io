@@ -261,3 +261,14 @@ html[data-theme="light"] .analytics-page .member-chart-guide{color:#3d5b43}
 html[data-theme="light"] .analytics-page .member-chart-guide small,.analytics-page .member-chart-footnote{color:#aebfaf}
 html[data-theme="light"] .analytics-page .member-chart-footnote{color:#526b56}
 @media(max-width:520px){.analytics-page .member-chart-summary{gap:6px}.analytics-page .member-chart-summary>div{padding:10px 8px}.analytics-page .member-chart-summary strong{font-size:16px}.analytics-page .member-chart-guide{gap:8px 12px}.analytics-page .member-chart-guide small{flex-basis:100%}}
+
+
+/* Keep the member chart summary figures crisp white in every theme. */
+.analytics-page .member-chart-summary strong,
+html[data-theme="light"] .analytics-page .member-chart-summary strong,
+.analytics-page .member-chart-summary strong.is-positive,
+.analytics-page .member-chart-summary strong.is-negative,
+html[data-theme="light"] .analytics-page .member-chart-summary strong.is-positive,
+html[data-theme="light"] .analytics-page .member-chart-summary strong.is-negative{
+  color:#fff !important;
+}
