@@ -23,9 +23,9 @@ assert.ok(!index.includes('id="history"\n      <div class="panel-head"'), "Count
 
 
 assert.ok(read("analytics-plus.js").includes('"#00e676"') && read("analytics-plus.js").includes('"#ff5252"') && read("analytics-plus.js").includes("borderWidth:1.5"), "Daily member gains and losses chart must use high-contrast colours and visible bar outlines.");
-assert.ok(index.includes("light-mode-contrast.css?v=20270102-stats-merged-banner1") && read("light-mode-contrast.css").includes("member-chart-summary") && read("light-mode-contrast.css").includes("changelog-card:not([open])"), "Light mode contrast overrides must cover dashboard and changelog text.");
-assert.ok(app.includes('banner.style.backgroundImage = `url("${server.bannerUrl}")`;') && !app.includes("rgba(9,13,11,.72)),url("), "The Discord banner must not be dimmed by an inline gradient.");
-assert.ok(read("light-mode-contrast.css").includes("aspect-ratio:16 / 5") && read("light-mode-contrast.css").includes("background-size:cover!important") && read("light-mode-contrast.css").includes("opacity:1!important") && read("light-mode-contrast.css").includes("world-cloud"), "The complete Discord banner must be shown uncropped and without decorative overlays.");
+assert.ok(index.includes("light-mode-contrast.css?v=20270102-custom-zobie-banner1") && read("light-mode-contrast.css").includes("member-chart-summary") && read("light-mode-contrast.css").includes("changelog-card:not([open])"), "Light mode contrast overrides must cover dashboard and changelog text.");
+assert.ok(!app.includes("server.bannerUrl") && index.includes("Banner artwork by <strong>Zobie</strong>"), "The permanent custom banner must not depend on the Discord banner API and must credit Zobie.");
+assert.ok(read("light-mode-contrast.css").includes("2026-12-25_14.51.06.png") && read("light-mode-contrast.css").includes("aspect-ratio:16 / 5") && read("light-mode-contrast.css").includes("background-size:cover!important") && read("light-mode-contrast.css").includes("opacity:1!important") && read("light-mode-contrast.css").includes("server-banner-credit") && read("light-mode-contrast.css").includes("world-cloud"), "The permanent custom banner must retain the Minecraft hero styling and visible artwork credit.");
 for (const asset of ["invite-details.js", "analytics-plus.js", "share-card.js", "site-extras.js", "site-extras.css", "config.js", "rivalry-race.js", "rivalry-race.css"]) {
   assert.ok(index.includes(asset), `Missing dashboard asset: ${asset}`);
 }
