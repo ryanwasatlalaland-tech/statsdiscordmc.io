@@ -81,6 +81,7 @@ for (const feature of ["stats-share-dialog-panel", "share-notice-pop", "stats-sh
 }
 
 assert.ok(index.includes("mobile-experience.css"), "The main dashboard must load the bespoke mobile experience stylesheet.");
+assert.ok(archivePage.includes("mobile-changelogs.css") && read("mobile-changelogs.css").includes("@media (max-width:760px)") && read("mobile-changelogs.css").includes("NATIVE MOBILE APP LAYOUT"), "The changelog must use its dedicated native mobile app layout.");
 assert.ok(archivePage.includes("mobile-experience.css") && archivePage.includes('class="mobile-utility-bar"') && archivePage.includes('id="themeToggle"') && archivePage.includes('id="trackerStatus"'), "The changelog archive must load mobile styling and show floating theme and tracker controls.");
 assert.ok(racePage.includes("mobile-experience.css"), "The standalone race must load the bespoke mobile experience stylesheet.");
 const mobileExperience = read("mobile-experience.css");
