@@ -156,3 +156,6 @@
 }
 
 @media(max-width:920px){body.analytics-page #openStatsShareDialog{min-height:44px;width:100%;justify-content:center;border-radius:12px;font-size:11px}body.analytics-page .page-history-launcher{margin-top:8px}}
+
+/* Keep the history launcher grouped with the other dashboard header actions. */
+@media(max-width:920px){body.analytics-page #openHistoryFromHeader{min-height:44px;width:100%;justify-content:center;border-radius:12px;font-size:11px}}
