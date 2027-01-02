@@ -95,37 +95,38 @@
       ctx.fillStyle=fallback;ctx.fillRect(0,0,w,h);
     }
 
-    // Keep the original banner prominent: a lighter edge fade protects text without burying the artwork.
+    // Let the artwork lead: only a very light readability wash sits over the banner.
     const scrim=ctx.createLinearGradient(0,0,0,h);
-    scrim.addColorStop(0,"rgba(5,15,9,.08)");
-    scrim.addColorStop(.38,"rgba(5,15,9,.24)");
-    scrim.addColorStop(1,"rgba(4,13,8,.52)");
+    scrim.addColorStop(0,"rgba(5,15,9,.025)");
+    scrim.addColorStop(.48,"rgba(5,15,9,.075)");
+    scrim.addColorStop(1,"rgba(4,13,8,.19)");
     ctx.fillStyle=scrim;ctx.fillRect(0,0,w,h);
-    const edgeShade=ctx.createRadialGradient(600,300,240,600,300,760);
+    const edgeShade=ctx.createRadialGradient(600,300,260,600,300,790);
     edgeShade.addColorStop(0,"rgba(4,12,7,0)");
-    edgeShade.addColorStop(1,"rgba(4,12,7,.28)");
+    edgeShade.addColorStop(1,"rgba(4,12,7,.13)");
     ctx.fillStyle=edgeShade;ctx.fillRect(0,0,w,h);
     const glow=ctx.createRadialGradient(600,175,30,600,175,610);
-    glow.addColorStop(0,"rgba(125,226,87,.22)");glow.addColorStop(1,"rgba(74,184,72,0)");
+    glow.addColorStop(0,"rgba(125,226,87,.12)");glow.addColorStop(1,"rgba(74,184,72,0)");
     ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
 
-    // Pixel sparks and corner flares frame the card without covering the artwork.
+    // Pixel sparks stay at the edges so the banner remains the main visual.
     const sparks=[[82,88,5],[145,154,3],[1080,92,5],[1118,178,3],[72,470,4],[1124,478,5],[230,570,3],[970,570,3],[1010,135,2],[188,95,2],[1045,545,2],[155,515,2]];
     for(let i=0;i<sparks.length;i++){
       const [x,y,size]=sparks[i];
       ctx.fillStyle=i%3===0?"rgba(183,255,126,.9)":"rgba(235,255,218,.72)";
-      ctx.shadowColor="#7ee65a";ctx.shadowBlur=12;ctx.fillRect(x,y,size,size);
+      ctx.shadowColor="#7ee65a";ctx.shadowBlur=10;ctx.fillRect(x,y,size,size);
     }
     ctx.shadowBlur=0;
 
-    // Layered block-built frame and glassy dark inventory panel.
-    ctx.fillStyle="rgba(5,14,8,.34)";ctx.fillRect(38,28,1124,574);
-    ctx.strokeStyle="rgba(190,255,145,.75)";ctx.lineWidth=2;ctx.strokeRect(39,29,1122,572);
-    ctx.fillStyle="#8a6237";ctx.fillRect(48,38,1104,554);
-    ctx.fillStyle="rgba(10,24,15,.48)";ctx.fillRect(56,46,1088,538);
-    ctx.fillStyle="#b78b52";ctx.fillRect(56,46,1088,8);ctx.fillRect(56,576,1088,8);
-    ctx.fillRect(56,46,8,538);ctx.fillRect(1136,46,8,538);
-    ctx.fillStyle="rgba(154,226,104,.18)";ctx.fillRect(64,54,1072,3);
+    // Transparent pixel-frame: no opaque backing plate or wooden surround.
+    ctx.strokeStyle="rgba(174,235,135,.72)";ctx.lineWidth=2;ctx.strokeRect(38,28,1124,574);
+    ctx.strokeStyle="rgba(235,247,218,.30)";ctx.lineWidth=1;ctx.strokeRect(46,36,1108,558);
+    // Small block corners echo the dashboard's Minecraft borders.
+    ctx.fillStyle="#8fce60";
+    ctx.fillRect(38,28,34,4);ctx.fillRect(38,28,4,34);
+    ctx.fillRect(1128,28,34,4);ctx.fillRect(1158,28,4,34);
+    ctx.fillRect(38,598,34,4);ctx.fillRect(38,568,4,34);
+    ctx.fillRect(1128,598,34,4);ctx.fillRect(1158,568,4,34);
     ctx.textAlign="center";ctx.textBaseline="middle";
 
     fitText("MINECRAFT COMMUNITY",600,91,980,22,"#c9ed9e","'Courier New', monospace");
@@ -146,11 +147,11 @@
       ctx.shadowColor=tile.colour;ctx.shadowBlur=17;
       ctx.fillStyle="rgba(22,42,29,.62)";ctx.fillRect(tile.x,tile.y,tile.w,112);
       ctx.restore();
-      ctx.strokeStyle="rgba(213,241,190,.24)";ctx.lineWidth=1;ctx.strokeRect(tile.x+.5,tile.y+.5,tile.w-1,111);
+      ctx.strokeStyle="rgba(213,241,190,.52)";ctx.lineWidth=1.5;ctx.strokeRect(tile.x+.75,tile.y+.75,tile.w-1.5,110.5);
       ctx.fillStyle=tile.colour;ctx.fillRect(tile.x,tile.y,tile.w,7);
-      ctx.fillStyle="rgba(255,255,255,.055)";ctx.fillRect(tile.x+8,tile.y+10,tile.w-16,1);
-      ctx.fillStyle="#c7d9c0";ctx.font="900 14px Arial";ctx.fillText(tile.label,tile.x+tile.w/2,tile.y+34);
-      fitText(tile.value,tile.x+tile.w/2,tile.y+78,tile.w-24,36,"#fff8df","Arial");
+      ctx.fillStyle="rgba(255,255,255,.13)";ctx.fillRect(tile.x+8,tile.y+10,tile.w-16,1);
+      ctx.fillStyle="#e0ecd9";ctx.font="900 14px Arial";ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=5;ctx.fillText(tile.label,tile.x+tile.w/2,tile.y+34);ctx.shadowBlur=0;
+      ctx.shadowColor="rgba(0,0,0,.95)";ctx.shadowBlur=7;fitText(tile.value,tile.x+tile.w/2,tile.y+78,tile.w-24,36,"#fff8df","Arial");ctx.shadowBlur=0;
     }
 
     ctx.textAlign="left";ctx.fillStyle="#c6d7c1";ctx.font="700 13px Arial";
@@ -164,8 +165,8 @@
     ctx.fillText("STATS DISCORD MC  •  MINECRAFT ANALYTICS",600,548);
 
     // A bright pixel-XP footer gives the card a clear Minecraft finish.
-    ctx.fillStyle="rgba(8,18,10,.9)";ctx.fillRect(92,566,1016,5);
-    ctx.fillStyle="#79d34c";ctx.fillRect(92,566,Math.max(90,Math.min(1016,1016*data.onlineRate/100)),5);
+    ctx.fillStyle="rgba(8,18,10,.32)";ctx.fillRect(92,566,1016,5);
+    ctx.fillStyle="rgba(121,211,76,.88)";ctx.fillRect(92,566,Math.max(90,Math.min(1016,1016*data.onlineRate/100)),5);
     ctx.fillStyle="rgba(226,255,202,.9)";ctx.fillRect(92,566,Math.max(18,Math.min(1016,1016*data.onlineRate/100)),1);
   }
 
