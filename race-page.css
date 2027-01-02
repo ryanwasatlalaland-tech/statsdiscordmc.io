@@ -747,3 +747,30 @@ body[data-moon-phase="new-moon"] .race-moon{opacity:.14!important;filter:none}
  .race-shooting-star,.race-ambient-mob{animation:none!important;display:none!important}
  .race-snow-cover{transition:none}
 }
+
+/* Public Discord embed setup guide */
+body.race-embed-open{overflow:hidden}
+.race-embed-setup[hidden]{display:none}
+.race-embed-setup{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:18px}
+.race-embed-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(2,8,4,.82);backdrop-filter:blur(8px);cursor:pointer}
+.race-embed-dialog{position:relative;z-index:1;width:min(100%,650px);max-height:min(88vh,850px);overflow:auto;padding:clamp(20px,4vw,34px);border:1px solid rgba(160,211,126,.45);border-radius:8px;background:linear-gradient(155deg,#203b25 0%,#101d14 55%,#0b140e 100%);box-shadow:0 24px 90px rgba(0,0,0,.65),inset 0 0 35px rgba(113,169,82,.08);color:#eef7e9;outline:none}
+.race-embed-close{position:absolute;top:12px;right:14px;width:36px;height:36px;border:1px solid rgba(201,232,181,.22);border-radius:5px;background:rgba(0,0,0,.25);color:#eaf5e4;font-size:25px;cursor:pointer}
+.race-embed-kicker{display:block;margin:0 40px 10px 0;color:#a7d77e;font-size:10px;font-weight:950;letter-spacing:.15em}
+.race-embed-dialog h2{margin:0 35px 10px 0;color:#f4ffe9;font-size:clamp(23px,4vw,32px);line-height:1.15}
+.race-embed-dialog p{color:#c0d1bd;font-size:13px;line-height:1.6}
+.race-embed-notice{display:grid;gap:4px;margin:18px 0;padding:13px 15px;border-left:3px solid #a2d66e;background:rgba(125,180,79,.12)}
+.race-embed-notice strong{color:#d8f7bd;font-size:13px}
+.race-embed-notice span{color:#c4d5c0;font-size:12px;line-height:1.5}
+.race-embed-steps{display:grid;gap:15px;margin:20px 0;padding-left:24px}
+.race-embed-steps li{padding-left:4px;color:#a8d97d}
+.race-embed-steps li::marker{font-weight:950}
+.race-embed-steps strong,.race-embed-steps span{display:block}
+.race-embed-steps strong{margin-bottom:4px;color:#f0f7ec;font-size:14px}
+.race-embed-steps span{color:#bdcdbb;font-size:12px;line-height:1.55}
+.race-embed-steps a,.race-embed-dialog-actions a{display:inline-block;margin-top:6px;color:#b8e78e;font-size:12px;font-weight:850;text-decoration:underline;text-underline-offset:3px}
+.race-embed-dialog code{padding:2px 5px;border:1px solid rgba(188,221,163,.2);border-radius:3px;background:rgba(0,0,0,.28);color:#e0f7cb;font-size:11px;overflow-wrap:anywhere}
+.race-embed-security{padding:11px 13px;border:1px solid rgba(239,194,105,.28);border-radius:4px;background:rgba(181,129,43,.1);color:#f0d9a8!important;font-size:11px!important}
+.race-embed-dialog-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(190,222,172,.15)}
+.race-embed-dialog-actions a{margin:0}
+.race-embed-dialog-actions button{min-height:40px;padding:0 18px;border:1px solid #9bd174;border-radius:4px;background:linear-gradient(180deg,#78b84e,#4d8737);color:#fff;font-weight:900;cursor:pointer}
+@media(max-width:560px){.race-embed-setup{padding:9px}.race-embed-dialog{max-height:94vh;padding:23px 18px}.race-embed-dialog-actions{align-items:stretch;flex-direction:column}.race-embed-dialog-actions button{width:100%}}
