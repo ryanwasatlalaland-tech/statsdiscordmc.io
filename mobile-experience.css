@@ -231,5 +231,12 @@
 }
 
 @media(max-width:920px){
+  .analytics-page .shell>aside.unified-sidebar .minecraft-brand,
+  .analytics-page .shell>aside.unified-sidebar .minecraft-nav,
+  .analytics-page .shell>aside.unified-sidebar .sidebar-bottom{display:none!important}
+  .analytics-page .shell>aside.unified-sidebar .rivalry-race{display:block!important;margin:0!important}
+  .changelog-page .shell>aside.unified-sidebar{display:none!important}
+}
+@media(max-width:920px){
   .changelog-page .mobile-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
