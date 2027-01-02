@@ -964,6 +964,24 @@ function showMinecraftEasterToast(message) {
   window.minecraftEasterToastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
 }
 function setupMinecraftEasterEggs() {
+  const bannerSecret = document.querySelector(".banner-credit-secret");
+  if (bannerSecret) {
+    let flare;
+    bannerSecret.addEventListener("click", () => {
+      if (!flare) {
+        flare = document.createElement("div");
+        flare.className = "green-pixel-screen-flare";
+        flare.setAttribute("aria-hidden", "true");
+        document.body.appendChild(flare);
+      }
+      flare.classList.remove("pixel-flare-active");
+      void flare.offsetWidth;
+      flare.classList.add("pixel-flare-active");
+      clearTimeout(window.bannerPixelFlareTimer);
+      window.bannerPixelFlareTimer = setTimeout(() => flare.classList.remove("pixel-flare-active"), 760);
+    });
+  }
+
   const cube = byId("secretCube");
   let taps = [];
   cube?.addEventListener("click", () => {
