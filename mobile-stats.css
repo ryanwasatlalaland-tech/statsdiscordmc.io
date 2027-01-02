@@ -162,3 +162,5 @@
 
 @media(max-width:920px){body.analytics-page .mobile-utility-bar{gap:5px}body.analytics-page .mobile-refresh-button{font-size:9px;padding-inline:7px}}
 @media(max-width:380px){body.analytics-page .mobile-refresh-button span{display:none}}
+
+@media(max-width:920px){body.analytics-page .mobile-utility-bar{justify-content:space-between}body.analytics-page .utility-actions{gap:5px}}
