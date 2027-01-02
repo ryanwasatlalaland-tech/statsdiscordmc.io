@@ -198,6 +198,7 @@ assert.ok(index.includes("analytics-enhancements.css?v=20270102-hidden-mobs3") &
 
 
 assert.ok(app.includes("activeLoadPromise") && app.includes("if (activeLoadPromise) return activeLoadPromise"), "Dashboard refreshes must be deduplicated so slow requests cannot stack.");
+assert.ok(app.includes("discord-stats-startup-recovery-v1") && app.includes("}, 3000)") && app.includes("window.location.reload()"), "A stalled initial dashboard load must trigger one guarded automatic reload after three seconds.");
 assert.ok(app.includes("if (!document.hidden) load()") && app.includes("lastLoadCompletedAt"), "The dashboard must pause background refreshes and catch up when the tab becomes visible.");
 assert.ok(archive.includes("fetchChangelogFeed") && archive.includes("ARCHIVE_TIMEOUT_MS") && archive.includes("AbortController"), "Changelog API requests must have a finite timeout.");
 assert.ok(archive.includes("ARCHIVE_CACHE_KEY") && archive.includes("Showing the last saved archive"), "Changelogs must retain a device-local fallback when the live feed is unavailable.");
