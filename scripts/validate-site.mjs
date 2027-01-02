@@ -212,8 +212,8 @@ for (const [pagePath, pageHtml] of [["index.html", index], ["changelogs.html", a
     if (!/\.(?:js|css|png|svg|json|webp|woff2?)$/i.test(asset)) continue;
     if (seen.has(asset)) continue;
     seen.add(asset);
-    assert.ok(fs.existsSync(asset), \`${pagePath} references a missing local asset: ${asset}\`);
+    assert.ok(fs.existsSync(asset), `${pagePath} references a missing local asset: ${asset}`);
   }
   const ids = [...pageHtml.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
-  assert.equal(new Set(ids).size, ids.length, \`${pagePath} contains duplicate element IDs.\`);
+  assert.equal(new Set(ids).size, ids.length, `${pagePath} contains duplicate element IDs.`);
 }
