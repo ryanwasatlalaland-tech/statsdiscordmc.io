@@ -1,6 +1,9 @@
 const charts = {};
 let activeLoadPromise = null;
 let lastLoadCompletedAt = 0;
+const LOCAL_HISTORY_CACHE_MS = 5 * 60 * 1000;
+let localHistoryCache = null;
+let localHistoryCacheAt = 0;
 const byId = id => document.getElementById(id);
 const fmt = value => Number(value || 0).toLocaleString();
 const signed = value => `${Number(value) > 0 ? "+" : ""}${Number(value || 0).toLocaleString()}`;
@@ -891,25 +894,30 @@ function mergeHistory(...sources) {
   return [...byTimestamp.values()].sort((a,b)=>new Date(a.time)-new Date(b.time));
 }
 
-async function loadLocalHistory() {
-  // The committed collector snapshot is a first-class data source, not merely
-  // an emergency fallback. It is merged with API data on every request.
+async function loadLocalHistory(force = false) {
+  // The collector snapshot changes on a five-minute cadence. Reuse it between
+  // refreshes and let the browser revalidate its cached copy when it is due.
+  if (!force && localHistoryCache && Date.now() - localHistoryCacheAt < LOCAL_HISTORY_CACHE_MS) return localHistoryCache;
   for (const file of ["./data/data.json", "./data.json"]) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
     try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 8000);
-      let response;
-      try { response = await fetch(`${file}?v=${Date.now()}`, {cache:"no-store", signal:controller.signal}); }
-      finally { clearTimeout(timeout); }
+      const response = await fetch(file, {cache:"no-cache", signal:controller.signal});
       if (!response.ok) continue;
       const data = await response.json();
       const history = extractHistory(data);
-      if (history.length) return {...(Array.isArray(data)?{}:data), history};
+      if (history.length) {
+        localHistoryCache = {...(Array.isArray(data)?{}:data), history};
+        localHistoryCacheAt = Date.now();
+        return localHistoryCache;
+      }
     } catch (error) {
       console.warn(`Could not load committed history from ${file}:`, error);
+    } finally {
+      clearTimeout(timeout);
     }
   }
-  return null;
+  return localHistoryCache;
 }
 
 async function fetchApiJson(url, timeoutMs = 15000) {
@@ -933,7 +941,7 @@ async function fetchApiJson(url, timeoutMs = 15000) {
     return await response.json();
   } catch (error) {
     if (error?.name === "AbortError") {
-      throw new Error("The API request timed out after 15 seconds.");
+      throw new Error(`The API request timed out after ${Math.round(timeoutMs / 1000)} seconds.`);
     }
     if (error instanceof TypeError) {
       throw new Error("The browser could not reach the API. Check the Worker URL, DNS and Cloudflare CORS settings.");
@@ -1083,7 +1091,7 @@ async function performLoad(showSpinner = false) {
 
     // Render the committed same-origin snapshot first. Do not wait for the
     // cross-origin Worker before showing data that is already on this site.
-    const localData = await loadLocalHistory();
+    const localData = await loadLocalHistory(showSpinner);
     const localHistory = extractHistory(localData);
     if (localHistory.length) {
       const savedPayload = {
@@ -1284,9 +1292,9 @@ load().then(() => {
   }
 }).catch(error => console.warn("Initial dashboard load did not complete:", error));
 setInterval(()=>fullPayload?.history?.length && setStatus(fullPayload.history.at(-1).time), 30_000);
-setInterval(() => { if (!document.hidden) load(); }, 60_000);
+setInterval(() => { if (!document.hidden) load(); }, 5 * 60_000);
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && Date.now() - lastLoadCompletedAt > 60_000) load();
+  if (!document.hidden && Date.now() - lastLoadCompletedAt > 5 * 60_000) load();
 });
 
 
