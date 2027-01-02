@@ -1072,7 +1072,7 @@ function setupMinecraftEasterEggs() {
   // alter dashboard data or intercept normal page interaction.
   const encounters = [
     {id:"easterJukebox", label:"A hidden jukebox", glyph:"♫", className:"easter-jukebox", message:"Music disc discovered! A tiny Minecraft moment, no autoplay."},
-    {id:"easterPortal", label:"A Nether portal", glyph:"▥", className:"easter-portal", message:"Portal activated! The Overworld is looking a little… Nether-y."}
+    {id:"easterPortal", label:"A Nether portal", glyph:"", className:"easter-portal", message:"Portal activated! The Overworld is looking a little… Nether-y."}
   ];
   const host = document.createElement("div");
   host.className = "minecraft-easter-encounters";
