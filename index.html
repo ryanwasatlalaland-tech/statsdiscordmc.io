@@ -195,6 +195,17 @@
       <p class="stats-share-status" id="statsShareStatus" role="status" aria-live="polite">Waiting for the latest saved or live server statistics…</p>
     </section>
 
+    <div class="stats-share-dialog" id="statsShareNotice" hidden>
+      <button class="stats-share-dialog-backdrop" type="button" data-close-share-notice aria-label="Close notification"></button>
+      <section class="stats-share-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="statsShareNoticeTitle" aria-describedby="statsShareNoticeMessage">
+        <div class="stats-share-dialog-icon" aria-hidden="true">✓</div>
+        <p class="eyebrow">INVENTORY UPDATE</p>
+        <h2 id="statsShareNoticeTitle">Link copied!</h2>
+        <p id="statsShareNoticeMessage">The dashboard link has been copied to your clipboard. Paste it wherever you want to share your community stats.</p>
+        <button class="mc-button" id="closeStatsShareNotice" type="button">Got it</button>
+      </section>
+    </div>
+
     <section class="panel map-panel" id="members">
       <div class="panel-head"><div><h2>Member count</h2><p>Small changes remain visible on their own scale. Missing collection windows are shown as gaps.</p></div><span class="metric-pill" id="selectedGrowth">—</span></div>
       <div class="chart-wrap large"><canvas id="memberChart"></canvas></div>
