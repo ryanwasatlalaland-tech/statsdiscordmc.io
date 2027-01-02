@@ -395,15 +395,24 @@ function statusForAge(age) {
 function setStatus(latestTime) {
   const age = Date.now() - new Date(latestTime).getTime();
   const status = statusForAge(age);
-  byId("trackerStatus").textContent = status.label;
-  byId("statusSmall").textContent = `Updated ${ageLabel(age)}`;
-  byId("bannerStatus").textContent = status.label === "Live" ? "Tracker is live" : status.label === "Delayed" ? "Tracker update is delayed" : "Tracker may be offline";
-  byId("bannerAge").textContent = `Last data ${ageLabel(age)}`;
-  byId("dataAge").textContent = ageLabel(age);
+  // Status indicators are optional presentation elements. The dashboard's
+  // floating utility bar no longer contains its duplicate tracker card.
+  const trackerStatus = byId("trackerStatus");
+  const statusSmall = byId("statusSmall");
+  const bannerStatus = byId("bannerStatus");
+  const bannerAge = byId("bannerAge");
+  const dataAge = byId("dataAge");
+  if (trackerStatus) trackerStatus.textContent = status.label;
+  if (statusSmall) statusSmall.textContent = `Updated ${ageLabel(age)}`;
+  if (bannerStatus) bannerStatus.textContent = status.label === "Live" ? "Tracker is live" : status.label === "Delayed" ? "Tracker update is delayed" : "Tracker may be offline";
+  if (bannerAge) bannerAge.textContent = `Last data ${ageLabel(age)}`;
+  if (dataAge) dataAge.textContent = ageLabel(age);
   for (const id of ["statusDot", "bannerDot"]) {
-    byId(id).className = `pulse ${status.className}`;
+    const dot = byId(id);
+    if (dot) dot.className = `pulse ${status.className}`;
   }
-  byId("statusBanner").className = `status-banner ${status.className}`;
+  const statusBanner = byId("statusBanner");
+  if (statusBanner) statusBanner.className = `status-banner ${status.className}`;
 }
 
 function insertGapPoints(history) {
