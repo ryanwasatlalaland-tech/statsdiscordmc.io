@@ -621,3 +621,48 @@ html[data-theme="light"] .analytics-page .stats article{
   .analytics-page .status-milestone-track>span{transition:none!important}
   .analytics-page .stats article>strong.xp-number-updated{animation:none!important}
 }
+
+
+/* Pickaxe loading overlay and tiny Overworld secrets. */
+.analytics-page .pickaxe-loader{
+  position:fixed;left:50%;top:76px;z-index:160;display:flex;align-items:center;gap:11px;
+  min-width:230px;padding:11px 14px;border:2px solid #b89a50;border-radius:3px;
+  background:linear-gradient(180deg,#344c32,#1b2c20);color:#f3f8e9;
+  box-shadow:4px 5px 0 rgba(0,0,0,.28),0 0 18px rgba(104,210,76,.18);
+  opacity:0;visibility:hidden;transform:translate(-50%,-9px);
+  transition:opacity .18s ease,transform .18s ease,visibility .18s;
+  pointer-events:none;
+}
+.analytics-page .pickaxe-loader.is-active{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.analytics-page .pickaxe-loader-tool{font-size:27px;transform-origin:65% 70%;animation:pickaxe-mine .62s steps(2,end) infinite}
+.analytics-page .pickaxe-loader-copy{font:700 9px/1.4 "Silkscreen",monospace;white-space:nowrap}
+.analytics-page .pickaxe-loader-track{position:absolute;left:12px;right:12px;bottom:5px;height:3px;background:#101b13;overflow:hidden}
+.analytics-page .pickaxe-loader-track i{display:block;width:35%;height:100%;background:#8be65b;box-shadow:0 0 7px #8be65b;animation:pickaxe-progress 1.15s ease-in-out infinite}
+@keyframes pickaxe-mine{0%,100%{transform:rotate(-22deg) translateY(0)}50%{transform:rotate(24deg) translateY(-2px)}}
+@keyframes pickaxe-progress{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
+.analytics-page .secret-cube{cursor:pointer}
+.analytics-page .secret-cube-found{animation:secret-cube-bounce .45s ease 2;filter:drop-shadow(0 0 8px #9af46c)}
+@keyframes secret-cube-bounce{50%{transform:translateY(-7px) rotate(12deg)}}
+.analytics-page .creeper-peek{
+  position:absolute;right:18px;top:15px;z-index:5;width:38px;height:42px;
+  border:2px solid #a5d66a;border-radius:2px;background:linear-gradient(135deg,#74b84b,#286d37);
+  color:#102416;font-size:22px;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.28);
+  opacity:0;transform:translateY(-18px);transition:opacity .25s ease,transform .35s cubic-bezier(.2,.9,.2,1.2);
+}
+.analytics-page .creeper-peek[hidden]{display:none}
+.analytics-page .creeper-peek.creeper-peeking{opacity:1;transform:translateY(0)}
+.analytics-page .minecraft-easter-toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:180;
+  max-width:min(90vw,420px);padding:12px 17px;border:2px solid #c7a85e;border-radius:3px;
+  background:linear-gradient(180deg,#344c32,#17291d);color:#f4ffe9;
+  box-shadow:4px 5px 0 rgba(0,0,0,.32),0 0 18px rgba(122,220,79,.2);
+  font:700 10px/1.6 "Silkscreen",monospace;text-align:center;transform:translate(-50%,12px);opacity:0;
+}
+.analytics-page .minecraft-easter-toast.toast-pop{animation:easter-toast-pop .28s ease-out forwards}
+.analytics-page .minecraft-easter-toast[hidden]{display:none}
+@keyframes easter-toast-pop{to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:760px){.analytics-page .pickaxe-loader{top:68px;min-width:210px}.analytics-page .creeper-peek{right:10px;top:10px}}
+@media(prefers-reduced-motion:reduce){
+ .analytics-page .pickaxe-loader-tool,.analytics-page .pickaxe-loader-track i,.analytics-page .secret-cube-found,.analytics-page .minecraft-easter-toast.toast-pop{animation:none!important}
+ .analytics-page .pickaxe-loader,.analytics-page .creeper-peek{transition:none!important}
+}
