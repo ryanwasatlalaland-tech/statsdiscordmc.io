@@ -171,3 +171,6 @@ assert.ok(read("mobile-stats.css").includes("Mobile figures: retain pixel labels
 
 assert.ok(read("race-page.css").includes("Clear, high-contrast numerals for race counts and records") && read("race-page.css").includes('font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important'), "Race counts, detail values and records must use clear tabular numerals.");
 assert.ok(read("mobile-race.css").includes("Keep race figures crisp on small screens"), "Mobile race figures must retain the readable numeral treatment.");
+
+assert.ok(read("analytics-enhancements.css").includes("Animated Minecraft resource cards") && read("analytics-enhancements.css").includes("@keyframes stat-block-arrive") && read("analytics-enhancements.css").includes("prefers-reduced-motion:reduce"), "Minecraft stat cards must have staggered entrance animation, hover polish and reduced-motion support.");
+assert.ok(read("mobile-stats.css").includes("staggered resource-card motion"), "Mobile stat cards must retain touch-friendly animation behaviour.");
