@@ -634,7 +634,7 @@
     setWeather();
     weatherTimer=setInterval(setWeather,12*60*1000);
     byId("rivalryCreeper")?.addEventListener("click",triggerSecretInteraction);
-    byId("raceCopyLinkButton")?.addEventListener("click",copyRaceLink);
+    byId("raceShareButton")?.addEventListener("click",copyRaceLink);\n    byId("raceCopyLinkButton")?.addEventListener("click",copyRaceLink);
     byId("raceEmbedSetupButton")?.addEventListener("click",openEmbedSetup);
     if(window.location.hash==="#discord-setup")openEmbedSetup();
     byId("raceEmbedSetup")?.querySelectorAll("[data-close-embed-setup]").forEach(button=>button.addEventListener("click",closeEmbedSetup));
