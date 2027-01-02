@@ -105,6 +105,11 @@ for (const feature of ["DISCORD_STATS_API", "./data/data.json", "discord-member-
   assert.ok(raceScript.includes(feature), `Missing standalone race behavior: ${feature}`);
 }
 assert.ok(racePage.includes("raceEmbedSetupButton") && racePage.includes("raceEmbedSetup"), "The standalone race page must offer a Discord embed setup guide.");
+assert.ok(racePage.includes("mobile-race.css"), "The standalone race page must load its dedicated mobile-first stylesheet.");
+const mobileRace = read("mobile-race.css");
+for (const feature of [".race-page-shell", ".race-page-contestants", ".race-live-details", ".race-feature-grid", ".race-record-grid", ".race-embed-dialog", "max-width:520px", "safe-area-inset-bottom"]) {
+  assert.ok(mobileRace.includes(feature), `Missing bespoke mobile race feature: ${feature}`);
+}
 for (const feature of ["openEmbedSetup", "closeEmbedSetup", "data-close-embed-setup"]) {
   assert.ok(raceScript.includes(feature), `Missing Discord embed setup interaction: ${feature}`);
 }
