@@ -462,3 +462,9 @@
   .changelog-page .changelog-badges{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
   .changelog-page .changelog-badges .header-read-article{width:auto;min-height:34px;padding:6px 10px}
 }
+
+
+@media(max-width:760px){
+ .changelog-page .changelog-primary-actions{display:flex;width:100%;margin:0 0 10px}
+ .changelog-page .changelog-primary-actions .header-read-article{width:100%;min-height:43px;font-size:11px}
+}
