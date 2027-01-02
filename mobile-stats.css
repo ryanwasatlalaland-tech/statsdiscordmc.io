@@ -51,7 +51,7 @@
   body.analytics-page .server-identity .server-description { color:#d1dfcb!important; font-size:10px!important; line-height:1.45; }
   body.analytics-page .server-badges { flex-wrap:wrap; }
   body.analytics-page .hero-counts { grid-column:1/-1; display:grid!important; grid-template-columns:1fr 1fr; gap:8px; }
-  body.analytics-page .hero-counts>div { min-width:0; padding:11px!important; border:1px solid rgba(194,231,166,.2); border-radius:13px!important; background:rgba(5,16,10,.48)!important; }
+  body.analytics-page .hero-counts>div { min-width:0; padding:7px 5px!important; border:1px solid rgba(194,231,166,.12); border-radius:10px!important; background:transparent!important; box-shadow:none!important; }
   body.analytics-page .hero-counts span { color:#b9d0b1!important; font-size:9px; text-transform:uppercase; letter-spacing:.1em; }
   body.analytics-page .hero-counts strong { display:block; color:#f5ffe9!important; font-size:clamp(24px,7vw,32px)!important; line-height:1.1; overflow-wrap:anywhere; }
   body.analytics-page .server-hero .invite-button { grid-column:1/-1; width:100%; min-height:45px; margin:0!important; justify-content:center; border-radius:12px!important; }
