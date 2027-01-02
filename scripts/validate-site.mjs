@@ -8,7 +8,7 @@ assert.ok(index.includes('id="openInviteDetails"') && index.includes('id="invite
 assert.ok(read("invite-details.js").includes("showModal") && read("invite-details.js").includes("data-close-invite-details"), "Invite details modal must support opening and closing.");
 assert.ok(index.includes('id="invitePreviewDialog"') && index.includes('id="exportDialog"') && index.includes('id="joinDiscordServer"'), "Discord invite preview and export options must use accessible dialogs.");
 assert.ok(read("invite-preview.js").includes("api/v10/invites") && read("invite-preview.js").includes("showModal") && read("invite-preview.js").includes("approximate_member_count"), "Invite preview must load public Discord invite details and present them in a modal.");
-assert.ok(app.includes('byId("exportDialog").showModal()') && index.includes('data-export="csv"') && index.includes('data-export="json"'), "Export options must open in a dialog and retain CSV and JSON downloads.");
+assert.ok(app.includes('const dialog=byId("exportDialog")') && app.includes("dialog.showModal()") && index.includes('data-export="csv"') && index.includes('data-export="json"'), "Export options must open in a dialog and retain CSV and JSON downloads.");
 const racePage = read("race.html");
 const raceScript = read("race-page.js");
 const archivePage = read("changelogs.html");
