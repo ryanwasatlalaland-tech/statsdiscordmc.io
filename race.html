@@ -101,7 +101,7 @@
           </section>
         </div>
         <div class="race-page-actions race-extra-actions">
-          <button id="raceShareCardButton" type="button">▧ Download race card</button>
+          <button id="raceShareCardButton" type="button">▧ Preview & share race card</button>
           <button id="raceSoundButton" type="button" class="race-secondary-button" aria-pressed="false">♫ Victory sound: off</button>
         </div>
         <div class="race-page-actions">
@@ -126,6 +126,19 @@
             <div class="race-embed-dialog-actions"><a href="https://github.com/RyanFol94/statsdiscordmc.io" target="_blank" rel="noopener noreferrer">View project source ↗</a><button type="button" data-close-embed-setup>Got it</button></div>
           </div>
         </section>
+        <dialog class="race-share-dialog" id="raceShareDialog" aria-labelledby="raceShareTitle">
+          <header class="race-share-header">
+            <div><span class="race-share-kicker">READY FOR THE REALM</span><h2 id="raceShareTitle">Minecraft vs. Marvel Rivals</h2><p>Preview the latest race snapshot before sharing it.</p></div>
+            <button class="race-share-close" type="button" data-close-race-share aria-label="Close race card preview">×</button>
+          </header>
+          <div class="race-share-preview"><canvas id="raceShareCanvas" width="1200" height="630" role="img" aria-label="Preview of the Minecraft versus Marvel Rivals race share card."></canvas></div>
+          <p class="race-share-status" id="raceShareStatus" role="status" aria-live="polite">Preparing your live race card…</p>
+          <div class="race-share-actions">
+            <button class="race-share-primary" id="raceDownloadCard" type="button" disabled>▣ Download PNG</button>
+            <button id="raceShareImage" type="button" disabled>↗ Share image</button>
+            <button id="raceCopyLinkButton" type="button">Copy race link</button>
+          </div>
+        </dialog>
         <p class="race-page-note" id="racePageStatus" role="status">Loading the latest saved and live counts…</p>
       </div>
       <p class="race-page-footnote">Counts are estimates supplied by Discord's public invite data and the Minecraft community statistics feed. The page refreshes automatically every five minutes.</p>
