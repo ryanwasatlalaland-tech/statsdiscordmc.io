@@ -1334,7 +1334,7 @@ function exportData(format) {
     const csv = rows.map(row=>row.map(value=>`"${String(value).replaceAll('"','""')}"`).join(",")).join("\n");
     download(csv, `discord-stats-${stamp}.csv`, "text/csv");
   }
-  byId("exportPopover").classList.add("hidden");
+  byId("exportDialog")?.close();
 }
 
 byId("rangeButtons").addEventListener("click", event => {
@@ -1346,17 +1346,15 @@ byId("rangeButtons").addEventListener("click", event => {
 });
 byId("refreshButton").addEventListener("click",()=>load(true));
 byId("exportButton").addEventListener("click",()=>{
-  const popover = byId("exportPopover");
-  popover.classList.toggle("hidden");
-  byId("exportButton").setAttribute("aria-expanded",String(!popover.classList.contains("hidden")));
+  const dialog=byId("exportDialog");
+  if(dialog && !dialog.open) dialog.showModal();
 });
-byId("exportPopover").addEventListener("click",event=>{
-  const button = event.target.closest("button[data-export]");
-  if (button) exportData(button.dataset.export);
+byId("exportDialog")?.addEventListener("click",event=>{
+  const button=event.target.closest("button[data-export]");
+  if(button) exportData(button.dataset.export);
 });
-document.addEventListener("click",event=>{
-  if (!event.target.closest(".export-menu")) byId("exportPopover").classList.add("hidden");
-});
+byId("exportDialog")?.querySelector("[data-close-export]")?.addEventListener("click",()=>byId("exportDialog").close());
+byId("exportDialog")?.addEventListener("click",event=>{if(event.target===byId("exportDialog"))byId("exportDialog").close();});
 
 applySiteTheme(initialSiteTheme());
 setupSeasonalBannerEffects();
