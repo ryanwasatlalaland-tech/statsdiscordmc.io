@@ -267,6 +267,55 @@
   <a href="./changelogs.html"><span>▣</span><small>Updates</small></a>
 </nav>
 
+<script>
+  // Keep the sidebar's active item in sync with the section currently being read.
+  (() => {
+    const nav = document.querySelector(".unified-nav");
+    if (!nav || !("IntersectionObserver" in window)) return;
+
+    const links = [...nav.querySelectorAll('a[href*="#"]')]
+      .filter(link => {
+        const url = new URL(link.href, window.location.href);
+        return url.pathname === window.location.pathname && url.hash;
+      });
+    const sections = links.map(link => {
+      const id = decodeURIComponent(new URL(link.href, window.location.href).hash.slice(1));
+      const target = id === "overview" ? document.querySelector("#serverHero") : document.getElementById(id);
+      return target ? { link, target, id } : null;
+    }).filter(Boolean);
+
+    const activate = id => {
+      links.forEach(link => {
+        const match = new URL(link.href, window.location.href).hash.slice(1) === id;
+        link.classList.toggle("active", match);
+        if (match) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length) {
+        const current = sections.find(section => section.target === visible[0].target);
+        if (current) activate(current.id);
+      }
+    }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+
+    sections.forEach(section => observer.observe(section.target));
+
+    const initial = decodeURIComponent(window.location.hash.slice(1));
+    if (sections.some(section => section.id === initial)) activate(initial);
+    else activate("overview");
+
+    window.addEventListener("hashchange", () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (sections.some(section => section.id === id)) activate(id);
+    });
+  })();
+</script>
+
         <section class="race-embed-setup" id="raceEmbedSetup" hidden aria-labelledby="raceEmbedSetupTitle">
           <button class="race-embed-backdrop" type="button" data-close-embed-setup aria-label="Close setup guide"></button>
           <div class="race-embed-dialog" role="dialog" aria-modal="true" aria-labelledby="raceEmbedSetupTitle" aria-describedby="raceEmbedSetupIntro" tabindex="-1">
