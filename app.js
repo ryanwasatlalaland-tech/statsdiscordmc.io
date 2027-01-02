@@ -2,6 +2,56 @@ const charts = {};
 const byId = id => document.getElementById(id);
 const fmt = value => Number(value || 0).toLocaleString();
 const signed = value => `${Number(value) > 0 ? "+" : ""}${Number(value || 0).toLocaleString()}`;
+
+const statCountAnimations = new WeakMap();
+function setAnimatedStatValue(element, nextText) {
+  if (!element) return;
+  const text = String(nextText);
+  const match = text.match(/^([+-]?)([\\d,]+(?:\\.\\d+)?)(.*)$/);
+  if (!match || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const prior = element.textContent;
+    element.textContent = text;
+    if (prior !== text && match) {
+      element.classList.remove("xp-number-updated");
+      void element.offsetWidth;
+      element.classList.add("xp-number-updated");
+    }
+    element.dataset.statValue = text;
+    return;
+  }
+  const target = Number(match[1].replace("+","") + match[2].replace(/,/g,""));
+  if (!Number.isFinite(target)) { element.textContent = text; return; }
+  const decimals = (match[2].split(".")[1] || "").length;
+  const prefix = match[1] === "+" ? "+" : "";
+  const suffix = match[3];
+  const previousText = element.dataset.statValue || element.textContent;
+  const previousMatch = previousText.match(/^([+-]?)([\\d,]+(?:\\.\\d+)?)(.*)$/);
+  const start = previousMatch ? Number(previousMatch[1].replace("+","") + previousMatch[2].replace(/,/g,"")) : 0;
+  const previousFrame = statCountAnimations.get(element);
+  if (previousFrame) cancelAnimationFrame(previousFrame);
+  if (previousText === text) return;
+  const duration = 720;
+  const started = performance.now();
+  element.dataset.statValue = text;
+  element.classList.remove("xp-number-updated");
+  void element.offsetWidth;
+  element.classList.add("xp-number-updated");
+  const tick = now => {
+    const progress = Math.min(1, (now - started) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = start + (target - start) * eased;
+    const formatted = value.toLocaleString(undefined, {minimumFractionDigits:decimals, maximumFractionDigits:decimals});
+    element.textContent = `${prefix}${formatted}${suffix}`;
+    if (progress < 1) {
+      statCountAnimations.set(element, requestAnimationFrame(tick));
+    } else {
+      element.textContent = text;
+      statCountAnimations.delete(element);
+    }
+  };
+  statCountAnimations.set(element, requestAnimationFrame(tick));
+}
+
 const escapeHtml = value => String(value ?? "").replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
 const FIVE_MINUTES = 5 * 60 * 1000;
 const GAP_LIMIT = 10 * 60 * 1000;
@@ -632,7 +682,7 @@ function render(payload) {
     }
   }
 
-  byId("totalMembers").textContent = fmt(latest.members);
+  setAnimatedStatValue(byId("totalMembers"), fmt(latest.members));
   byId("heroMembers").textContent = fmt(latest.members);
   byId("heroOnline").textContent = fmt(latest.online);
 
@@ -670,15 +720,15 @@ function render(payload) {
   const inviteButton = byId("inviteButton");
   inviteButton.href = inviteUrl;
   inviteButton.classList.toggle("hidden", inviteUrl === "#");
-  byId("onlineMembers").textContent = fmt(latest.online);
+  setAnimatedStatValue(byId("onlineMembers"), fmt(latest.online));
   byId("onlineRate").textContent = `${onlineRate.toFixed(2)}% of members`;
   const change1h = changeSince(allHistory, 3600000);
   const change24h = changeSince(allHistory, 86400000);
   const lifetime = allTimeChange(allHistory);
 
-  byId("change1h").textContent = change1h == null ? "—" : signed(change1h);
-  byId("change24h").textContent = change24h == null ? "—" : signed(change24h);
-  byId("changeAllTime").textContent = lifetime == null ? "—" : signed(lifetime.change);
+  setAnimatedStatValue(byId("change1h"), change1h == null ? "—" : signed(change1h));
+  setAnimatedStatValue(byId("change24h"), change24h == null ? "—" : signed(change24h));
+  setAnimatedStatValue(byId("changeAllTime"), lifetime == null ? "—" : signed(lifetime.change));
 
   const allTimeNote = byId("changeAllTimeNote");
   if (allTimeNote) {
@@ -694,12 +744,12 @@ function render(payload) {
       ? "not enough data near 24 hours ago"
       : "smoothed against readings near 24 hours ago";
   }
-  byId("averageHour").textContent = `${averagePerHour > 0 ? "+" : ""}${averagePerHour.toFixed(1)}`;
-  byId("peakOnline").textContent = fmt(peak.online);
+  setAnimatedStatValue(byId("averageHour"), `${averagePerHour > 0 ? "+" : ""}${averagePerHour.toFixed(1)}`);
+  setAnimatedStatValue(byId("peakOnline"), fmt(peak.online));
   byId("peakTime").textContent = new Date(peak.time).toLocaleString();
-  byId("lowOnline").textContent = fmt(low.online);
+  setAnimatedStatValue(byId("lowOnline"), fmt(low.online));
   byId("lowTime").textContent = new Date(low.time).toLocaleString();
-  byId("dataPoints").textContent = fmt(allHistory.length);
+  setAnimatedStatValue(byId("dataPoints"), fmt(allHistory.length));
   byId("coverageText").textContent = `${fmt(missing)} estimated missing intervals`;
   byId("memberTimestamp").textContent = new Date(latest.time).toLocaleString();
   byId("selectedGrowth").textContent = `${signed(selectedGrowth)} net change`;
