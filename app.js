@@ -942,12 +942,67 @@ async function fetchApiJson(url, timeoutMs = 15000) {
   }
 }
 
+
+function setPickaxeLoading(active) {
+  const loader = byId("pickaxeLoader");
+  if (!loader) return;
+  loader.classList.toggle("is-active", Boolean(active));
+  loader.setAttribute("aria-hidden", String(!active));
+}
+function showMinecraftEasterToast(message) {
+  const toast = byId("minecraftEasterToast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.hidden = false;
+  toast.classList.remove("toast-pop");
+  void toast.offsetWidth;
+  toast.classList.add("toast-pop");
+  clearTimeout(window.minecraftEasterToastTimer);
+  window.minecraftEasterToastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
+}
+function setupMinecraftEasterEggs() {
+  const cube = byId("secretCube");
+  let taps = [];
+  cube?.addEventListener("click", () => {
+    const now = Date.now();
+    taps = taps.filter(time => now - time < 2600);
+    taps.push(now);
+    if (taps.length >= 5) {
+      taps = [];
+      showMinecraftEasterToast("✦ Secret discovered: The Legendary Grass Block!");
+      cube.classList.add("secret-cube-found");
+      setTimeout(() => cube.classList.remove("secret-cube-found"), 1500);
+    }
+  });
+  const creeper = byId("creeperPeek");
+  if (creeper) {
+    const appear = () => {
+      if (document.hidden) { setTimeout(appear, 12000); return; }
+      creeper.hidden = false;
+      creeper.classList.add("creeper-peeking");
+      setTimeout(() => {
+        creeper.classList.remove("creeper-peeking");
+        creeper.hidden = true;
+      }, 6500);
+    };
+    setTimeout(appear, 18000 + Math.random() * 30000);
+    creeper.addEventListener("click", () => {
+      creeper.hidden = true;
+      creeper.classList.remove("creeper-peeking");
+      showMinecraftEasterToast("Sssss… just kidding. Your stats are safe. 💚");
+    });
+  }
+}
+
 async function load(showSpinner = false) {
   const apiStatus = byId("apiStatus");
   const errorBox = byId("errorBox");
   const refreshButton = byId("refreshButton");
   let refreshError = null;
   let apiError = null;
+
+  const showPickaxe = showSpinner || !fullPayload?.history?.length;
+  if (showPickaxe) setPickaxeLoading(true);
 
   if (showSpinner && refreshButton) {
     refreshButton.disabled = true;
@@ -1070,6 +1125,7 @@ async function load(showSpinner = false) {
     }
     console.error("Statistics API load failed:", error);
   } finally {
+    if (showPickaxe) setPickaxeLoading(false);
     if (showSpinner && refreshButton) {
       const failed = Boolean(refreshError || apiError);
       refreshButton.disabled = false;
@@ -1133,6 +1189,7 @@ document.addEventListener("click",event=>{
 });
 
 applySiteTheme(initialSiteTheme());
+setupMinecraftEasterEggs();
 byId("themeToggle")?.addEventListener("click", () => {
   applySiteTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
 });
