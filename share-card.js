@@ -75,51 +75,90 @@
     ctx.fillStyle="#82c85c";ctx.fillRect(x+8*scale,y,8*scale,5*scale);
   }
 
+  const bannerImage = new Image();
+  bannerImage.src = "./2026-12-25_14.51.06.png";
+  bannerImage.addEventListener("load", () => { if (latestCard) renderCard(latestCard); }, { once:true });
+
   function renderCard(data) {
     latestCard=data;
     const w=1200,h=630;
-    const gradient=ctx.createLinearGradient(0,0,w,h);
-    gradient.addColorStop(0,"#6db6d4");gradient.addColorStop(.48,"#b6d9b1");gradient.addColorStop(1,"#315b36");
-    ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);
+    ctx.clearRect(0,0,w,h);
 
-    // Chunky Overworld scenery and block-built framing.
-    ctx.fillStyle="rgba(255,255,255,.48)";
-    [[105,78,120,24],[145,57,76,21],[760,105,160,23],[810,83,82,22]].forEach(([x,y,bw,bh])=>ctx.fillRect(x,y,bw,bh));
-    ctx.fillStyle="#ffe79a";ctx.fillRect(1010,48,58,58);ctx.fillStyle="#fff2bd";ctx.fillRect(1020,38,38,12);
-    for(let i=0;i<11;i++)drawPixelTree(25+i*112,450+(i%3)*12,.9+(i%2)*.18);
-    ctx.fillStyle="#477b3b";ctx.fillRect(0,520,w,110);ctx.fillStyle="#6da64b";ctx.fillRect(0,520,w,18);
-    ctx.fillStyle="#3b6336";ctx.fillRect(0,538,w,92);
+    // Use the actual community banner as the full-bleed backdrop.
+    if (bannerImage.complete && bannerImage.naturalWidth) {
+      const scale=Math.max(w/bannerImage.naturalWidth,h/bannerImage.naturalHeight);
+      const sw=w/scale,sh=h/scale,sx=(bannerImage.naturalWidth-sw)/2,sy=(bannerImage.naturalHeight-sh)/2;
+      ctx.drawImage(bannerImage,sx,sy,sw,sh,0,0,w,h);
+    } else {
+      const fallback=ctx.createLinearGradient(0,0,w,h);
+      fallback.addColorStop(0,"#315b36");fallback.addColorStop(.55,"#172b20");fallback.addColorStop(1,"#0a1710");
+      ctx.fillStyle=fallback;ctx.fillRect(0,0,w,h);
+    }
 
-    // Main dark inventory-style panel.
-    ctx.fillStyle="rgba(12,25,18,.94)";ctx.fillRect(48,42,1104,546);
-    ctx.fillStyle="#8a6237";ctx.fillRect(40,34,1104,546);
-    ctx.fillStyle="#182b20";ctx.fillRect(50,44,1084,526);
-    ctx.fillStyle="#b78b52";ctx.fillRect(50,44,1084,9);ctx.fillRect(50,561,1084,9);
-    ctx.fillStyle="#b78b52";ctx.fillRect(50,44,9,526);ctx.fillRect(1125,44,9,526);
+    // Cinematic green-black scrim keeps the banner visible while protecting text contrast.
+    const scrim=ctx.createLinearGradient(0,0,0,h);
+    scrim.addColorStop(0,"rgba(5,15,9,.34)");
+    scrim.addColorStop(.34,"rgba(5,15,9,.68)");
+    scrim.addColorStop(1,"rgba(4,13,8,.94)");
+    ctx.fillStyle=scrim;ctx.fillRect(0,0,w,h);
+    const glow=ctx.createRadialGradient(600,175,30,600,175,610);
+    glow.addColorStop(0,"rgba(125,226,87,.22)");glow.addColorStop(1,"rgba(74,184,72,0)");
+    ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+
+    // Pixel sparks and corner flares frame the card without covering the artwork.
+    const sparks=[[82,88,5],[145,154,3],[1080,92,5],[1118,178,3],[72,470,4],[1124,478,5],[230,570,3],[970,570,3],[1010,135,2],[188,95,2],[1045,545,2],[155,515,2]];
+    for(let i=0;i<sparks.length;i++){
+      const [x,y,size]=sparks[i];
+      ctx.fillStyle=i%3===0?"rgba(183,255,126,.9)":"rgba(235,255,218,.72)";
+      ctx.shadowColor="#7ee65a";ctx.shadowBlur=12;ctx.fillRect(x,y,size,size);
+    }
+    ctx.shadowBlur=0;
+
+    // Layered block-built frame and glassy dark inventory panel.
+    ctx.fillStyle="rgba(5,14,8,.76)";ctx.fillRect(38,28,1124,574);
+    ctx.strokeStyle="rgba(190,255,145,.75)";ctx.lineWidth=2;ctx.strokeRect(39,29,1122,572);
+    ctx.fillStyle="#8a6237";ctx.fillRect(48,38,1104,554);
+    ctx.fillStyle="rgba(10,24,15,.91)";ctx.fillRect(56,46,1088,538);
+    ctx.fillStyle="#b78b52";ctx.fillRect(56,46,1088,8);ctx.fillRect(56,576,1088,8);
+    ctx.fillRect(56,46,8,538);ctx.fillRect(1136,46,8,538);
+    ctx.fillStyle="rgba(154,226,104,.18)";ctx.fillRect(64,54,1072,3);
     ctx.textAlign="center";ctx.textBaseline="middle";
-    fitText("MINECRAFT COMMUNITY",600,94,980,23,"#c9ed9e","'Courier New', monospace");
-    fitText(data.serverName,600,153,980,39,"#fff5d8","'Arial', sans-serif");
-    ctx.fillStyle="#273e2c";ctx.fillRect(92,193,1016,2);
+
+    fitText("MINECRAFT COMMUNITY",600,91,980,22,"#c9ed9e","'Courier New', monospace");
+    fitText(data.serverName,600,143,980,38,"#fff8df","'Arial', sans-serif");
+    ctx.fillStyle="rgba(147,207,111,.42)";ctx.fillRect(104,179,992,2);
+    ctx.fillStyle="rgba(113,194,79,.12)";ctx.fillRect(104,184,992,1);
 
     const tiles=[
-      {label:"TOTAL MEMBERS",value:number(data.members),x:92,y:220,w:320,colour:"#8fce60"},
-      {label:"ONLINE NOW",value:number(data.online),x:440,y:220,w:320,colour:"#65cbd1"},
-      {label:"ONLINE SHARE",value:`${data.onlineRate.toFixed(1)}%`,x:788,y:220,w:320,colour:"#c5a4ed"},
-      {label:"GROWTH · 1 HOUR",value:signed(data.oneHour),x:92,y:370,w:320,colour:"#9bdb83"},
-      {label:"GROWTH · 24 HOURS",value:signed(data.day),x:440,y:370,w:320,colour:"#f0c46e"},
-      {label:"ALL-TIME GROWTH",value:signed(data.lifetime),x:788,y:370,w:320,colour:"#e99b7b"}
+      {label:"TOTAL MEMBERS",value:number(data.members),x:92,y:207,w:320,colour:"#8fce60"},
+      {label:"ONLINE NOW",value:number(data.online),x:440,y:207,w:320,colour:"#65cbd1"},
+      {label:"ONLINE SHARE",value:`${data.onlineRate.toFixed(1)}%`,x:788,y:207,w:320,colour:"#c5d99b"},
+      {label:"GROWTH · 1 HOUR",value:signed(data.oneHour),x:92,y:354,w:320,colour:"#9bdb83"},
+      {label:"GROWTH · 24 HOURS",value:signed(data.day),x:440,y:354,w:320,colour:"#f0c46e"},
+      {label:"ALL-TIME GROWTH",value:signed(data.lifetime),x:788,y:354,w:320,colour:"#e99b7b"}
     ];
     for(const tile of tiles){
-      ctx.fillStyle="#24392a";ctx.fillRect(tile.x,tile.y,tile.w,112);
-      ctx.fillStyle=tile.colour;ctx.fillRect(tile.x,tile.y,tile.w,8);
-      ctx.fillStyle="#b7c9b6";ctx.font="900 15px Arial";ctx.fillText(tile.label,tile.x+tile.w/2,tile.y+33);
-      fitText(tile.value,tile.x+tile.w/2,tile.y+78,tile.w-24,34,"#fff8df","Arial");
+      ctx.save();
+      ctx.shadowColor=tile.colour;ctx.shadowBlur=17;
+      ctx.fillStyle="rgba(34,57,39,.94)";ctx.fillRect(tile.x,tile.y,tile.w,112);
+      ctx.restore();
+      ctx.strokeStyle="rgba(213,241,190,.24)";ctx.lineWidth=1;ctx.strokeRect(tile.x+.5,tile.y+.5,tile.w-1,111);
+      ctx.fillStyle=tile.colour;ctx.fillRect(tile.x,tile.y,tile.w,7);
+      ctx.fillStyle="rgba(255,255,255,.055)";ctx.fillRect(tile.x+8,tile.y+10,tile.w-16,1);
+      ctx.fillStyle="#c7d9c0";ctx.font="900 14px Arial";ctx.fillText(tile.label,tile.x+tile.w/2,tile.y+34);
+      fitText(tile.value,tile.x+tile.w/2,tile.y+78,tile.w-24,36,"#fff8df","Arial");
     }
+
     ctx.textAlign="left";ctx.fillStyle="#c6d7c1";ctx.font="700 13px Arial";
-    ctx.fillText("LIVE SERVER SNAPSHOT",92,520);
-    ctx.textAlign="right";ctx.fillText(`UPDATED ${new Date(data.time).toLocaleString("en-GB")}`,1108,520);
+    ctx.fillText("LIVE SERVER SNAPSHOT",92,505);
+    ctx.textAlign="right";ctx.fillText(`UPDATED ${new Date(data.time).toLocaleString("en-GB")}`,1108,505);
     ctx.textAlign="center";ctx.fillStyle="#d8edc7";ctx.font="800 14px Arial";
-    ctx.fillText("STATS DISCORD MC  •  MINECRAFT ANALYTICS",600,542);
+    ctx.fillText("STATS DISCORD MC  •  MINECRAFT ANALYTICS",600,548);
+
+    // A bright pixel-XP footer gives the card a clear Minecraft finish.
+    ctx.fillStyle="rgba(8,18,10,.9)";ctx.fillRect(92,566,1016,5);
+    ctx.fillStyle="#79d34c";ctx.fillRect(92,566,Math.max(90,Math.min(1016,1016*data.onlineRate/100)),5);
+    ctx.fillStyle="rgba(226,255,202,.9)";ctx.fillRect(92,566,Math.max(18,Math.min(1016,1016*data.onlineRate/100)),1);
   }
 
   function update(payload) {
