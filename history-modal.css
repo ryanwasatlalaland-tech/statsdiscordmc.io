@@ -72,3 +72,59 @@ html[data-theme="light"] .history-launcher-icon{background:#d7ebcb;color:#315d35
   .history-launcher strong{font-size:13px}
   .history-launcher small{font-size:10px;line-height:1.4}
 }
+
+
+/* Bring count history into the same framed, glassy Minecraft modal system as the newer dashboard dialogs. */
+.analytics-page .history-dialog{
+  width:min(1080px,calc(100vw - 28px));max-width:none;max-height:min(90dvh,920px);
+  border:3px solid #b78b52;outline:2px solid #172719;border-radius:4px;
+  background:linear-gradient(145deg,#263b2b,#142219);color:#f4f8ed;
+  box-shadow:10px 12px 0 rgba(0,0,0,.42),0 0 70px rgba(105,181,77,.18);
+}
+.analytics-page .history-dialog::backdrop{background:rgba(3,9,5,.82);backdrop-filter:blur(7px)}
+.analytics-page .history-dialog[open]{animation:history-dialog-in .2s ease-out}
+.analytics-page .history-dialog-shell{max-height:min(90dvh,920px)}
+.analytics-page .history-dialog-header{
+  padding:22px 24px 17px;border-bottom:1px solid rgba(183,139,82,.38);
+  background:linear-gradient(120deg,rgba(80,132,57,.23),rgba(18,37,25,.08));
+}
+.analytics-page .history-dialog-header .eyebrow{color:#b8df8b;font-size:10px;letter-spacing:.16em}
+.analytics-page .history-dialog-header h2{color:#f4f8ed;font:900 23px Manrope,Arial,sans-serif}
+.analytics-page .history-dialog-header p:last-child{color:#c2d1c1}
+.analytics-page .history-dialog-close{
+  border:1px solid #78936d;border-radius:4px;background:#203627;color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.035);
+}
+.analytics-page .history-dialog-close:hover{background:#34543a}
+.analytics-page .history-dialog-content{padding:18px 22px 22px}
+.analytics-page .history-dialog-content .panel{
+  border:1px solid rgba(183,139,82,.36);border-radius:3px;
+  background:rgba(8,20,13,.34);box-shadow:inset 0 0 0 1px rgba(255,255,255,.025);
+}
+.analytics-page .history-dialog-content .panel-head h3{color:#f4f8ed}
+.analytics-page .history-dialog-content .panel-head p{color:#c2d1c1}
+.analytics-page .history-dialog-content table{color:#edf5e9}
+.analytics-page .history-dialog-content th{background:rgba(81,128,57,.3);color:#d9edcc}
+.analytics-page .history-dialog-content td{border-color:rgba(174,211,151,.13)}
+@media(max-width:700px){
+  .analytics-page .history-dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 18px)}
+  .analytics-page .history-dialog-shell{max-height:calc(100dvh - 18px)}
+  .analytics-page .history-dialog-header{padding:15px 14px 13px;gap:10px}
+  .analytics-page .history-dialog-header h2{font-size:19px}
+  .analytics-page .history-dialog-content{padding:12px}
+}
+html[data-theme="light"] .analytics-page .history-dialog{
+  background:linear-gradient(145deg,#f8fff3,#e8f1e2);color:#203326;
+  border-color:#9a7444;outline-color:#d5e4ce;
+}
+html[data-theme="light"] .analytics-page .history-dialog-header{
+  background:linear-gradient(120deg,#e7f2df,#f7fbf4);border-color:#d6e4d0;
+}
+html[data-theme="light"] .analytics-page .history-dialog-header h2,
+html[data-theme="light"] .analytics-page .history-dialog-content .panel-head h3,
+html[data-theme="light"] .analytics-page .history-dialog-content table{color:#203326}
+html[data-theme="light"] .analytics-page .history-dialog-header p:last-child,
+html[data-theme="light"] .analytics-page .history-dialog-content .panel-head p{color:#536b50}
+html[data-theme="light"] .analytics-page .history-dialog-content .panel{background:rgba(255,255,255,.76);border-color:#d1e0c9}
+html[data-theme="light"] .analytics-page .history-dialog-content th{background:#e7f2df;color:#294b2b}
+html[data-theme="light"] .analytics-page .history-dialog-content td{border-color:#dbe6d5}
