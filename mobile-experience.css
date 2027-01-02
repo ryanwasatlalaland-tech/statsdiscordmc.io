@@ -243,3 +243,13 @@
 @media(max-width:920px){
   .changelog-page .mobile-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+@media(min-width:921px){
+  .mobile-utility-bar{position:fixed;top:14px;right:18px;z-index:132;display:flex;align-items:center;gap:10px;padding:7px 11px;border:1px solid rgba(157,201,139,.22);border-radius:12px;background:rgba(17,27,21,.92);box-shadow:0 8px 25px rgba(0,0,0,.22);backdrop-filter:blur(14px)}
+  .mobile-widget-toggle{display:none}
+  .mobile-status-card{display:flex;align-items:center;gap:8px;padding:0 5px}
+  .mobile-status-card>div{display:grid;gap:2px}
+  .mobile-status-card strong{font-size:11px}
+  .mobile-status-card small{font-size:9px}
+  .mobile-theme-toggle{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 10px}
+}
