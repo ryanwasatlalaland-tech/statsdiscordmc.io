@@ -272,3 +272,9 @@ html[data-theme="light"] .analytics-page .member-chart-summary strong.is-positiv
 html[data-theme="light"] .analytics-page .member-chart-summary strong.is-negative{
   color:#fff !important;
 }
+
+
+/* Keep the share-card destination clear when reached from the sidebar. */
+.analytics-page #shareCardSection{scroll-margin-top:28px}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
