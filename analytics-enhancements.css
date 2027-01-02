@@ -353,3 +353,20 @@ html{scroll-behavior:smooth}
   .analytics-page .shell>aside.unified-sidebar{transition:none!important}
   .mobile-menu-bars i{transition:none!important}
 }
+
+/* Top-level share-card launcher and focused preview modal. */
+.analytics-page #openStatsShareDialog{border-color:#315d32;background:linear-gradient(180deg,#4d8d3d,#315f31);color:#fff}
+.analytics-page #openStatsShareDialog:hover{background:linear-gradient(180deg,#65a94b,#3c7839)}
+.analytics-page .stats-card-dialog{width:min(940px,calc(100vw - 36px));max-width:calc(100vw - 28px);max-height:min(88dvh,900px);overflow:auto;padding:22px;border:3px solid #b78b52;outline:2px solid #172719;background:linear-gradient(145deg,#263b2b,#142219);color:#f4f8ed;box-shadow:10px 12px 0 rgba(0,0,0,.42),0 0 70px rgba(105,181,77,.18)}
+.analytics-page .stats-card-dialog::backdrop{background:rgba(3,9,5,.82);backdrop-filter:blur(7px)}
+.analytics-page .stats-card-dialog[open]{animation:share-notice-pop .2s ease-out}
+.analytics-page .stats-card-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.analytics-page .stats-card-dialog-head .eyebrow{margin:0 0 5px;color:#b8df8b;font-size:10px;font-weight:900;letter-spacing:.16em}
+.analytics-page .stats-card-dialog-head h2{margin:0 0 5px;color:#f4f8ed;font:900 23px Manrope,Arial,sans-serif}
+.analytics-page .stats-card-dialog-head p:last-child{margin:0;color:#c2d1c1;font-size:11px}
+.analytics-page .stats-card-close{flex:0 0 40px;width:40px;height:40px;border:1px solid #78936d;border-radius:10px;background:#203627;color:#fff;font-size:27px;line-height:1;cursor:pointer}
+.analytics-page .stats-card-dialog .stats-share-preview{width:100%}
+.analytics-page .stats-card-dialog .stats-share-actions{display:flex;justify-content:flex-end;margin-top:12px}
+.analytics-page .page-history-launcher{margin:24px 0 0}
+@media(max-width:920px){.analytics-page .stats-card-dialog{width:calc(100vw - 22px);max-width:calc(100vw - 22px);max-height:calc(100dvh - 34px);padding:14px}.analytics-page .stats-card-dialog-head h2{font-size:19px}.analytics-page .stats-card-dialog .stats-share-actions{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.analytics-page .stats-card-dialog{padding:12px}.analytics-page .stats-card-dialog .stats-share-actions{grid-template-columns:1fr}}
