@@ -21,8 +21,11 @@ function setTheme(theme){
   localStorage.setItem("discord-stats-theme",theme);
   const button = byId("themeToggle");
   button?.setAttribute("aria-pressed",String(theme === "dark"));
-  const label = button?.querySelector("span");
-  if(label) label.textContent = theme === "dark" ? "Dark mode" : "Light mode";
+  const icon = button?.querySelector(".theme-icon");
+  const nextLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  if(icon) icon.textContent = theme === "dark" ? "☀" : "☾";
+  button?.setAttribute("aria-label",nextLabel);
+  button?.setAttribute("title",nextLabel);
 }
 
 function safeArticleUrl(value){
