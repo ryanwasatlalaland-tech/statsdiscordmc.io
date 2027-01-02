@@ -26,6 +26,12 @@ assert.ok(
   "The committed snapshot must be loaded before the live API request."
 );
 assert.ok(app.includes("8000"), "API requests must have a timeout.");
+for (const feature of ["memberChartStart", "memberChartLatest", "memberChartChange", "memberChartFootnote", "Recorded members", "Discord members", "Missing collection window"]) {
+  assert.ok(app.includes(feature) || index.includes(feature), `Missing clearer member chart feature: ${feature}`);
+}
+for (const feature of ["member-chart-summary", "member-chart-guide", "member-chart-footnote"]) {
+  assert.ok(index.includes(feature) && read("analytics-enhancements.css").includes(feature), `Missing member chart explanation styling: ${feature}`);
+}
 
 for (const feature of ["sanitiseArticleHtml", "safeArticleUrl", "minecraft-changelog-saved", "addVersionCompare"]) {
   assert.ok(archive.includes(feature), `Missing changelog feature: ${feature}`);
