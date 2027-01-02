@@ -1000,9 +1000,6 @@ function setupMinecraftEasterEggs() {
   // Small, optional Overworld encounters. They are created lazily and never
   // alter dashboard data or intercept normal page interaction.
   const encounters = [
-    {id:"easterChicken", label:"A wandering chicken", glyph:"🐔", className:"easter-chicken", message:"Bawk! A feathered visitor from the Overworld."},
-    {id:"easterSlime", label:"A bouncing slime", glyph:"🟩", className:"easter-slime", message:"Boing! You found a friendly little slime."},
-    {id:"easterTnt", label:"A suspicious TNT block", glyph:"TNT", className:"easter-tnt", message:"TNT discovered! Don't worry — only pixels were harmed."},
     {id:"easterJukebox", label:"A hidden jukebox", glyph:"♫", className:"easter-jukebox", message:"Music disc discovered! A tiny Minecraft moment, no autoplay."},
     {id:"easterPortal", label:"A Nether portal", glyph:"▥", className:"easter-portal", message:"Portal activated! The Overworld is looking a little… Nether-y."}
   ];
@@ -1033,20 +1030,12 @@ function setupMinecraftEasterEggs() {
     const timeout = setTimeout(dismiss, 9000);
     button.addEventListener("click", () => {
       clearTimeout(timeout);
-      if (item.id === "easterTnt") {
-        button.classList.add("encounter-action");
-        document.body.classList.add("tnt-pixel-rumble");
-        setTimeout(() => document.body.classList.remove("tnt-pixel-rumble"), 480);
-        showMinecraftEasterToast(item.message);
-      } else if (item.id === "easterJukebox") {
+      if (item.id === "easterJukebox") {
         button.classList.add("encounter-action");
         showMinecraftEasterToast(item.message);
       } else if (item.id === "easterPortal") {
         portalFlash.classList.add("portal-open");
         setTimeout(() => portalFlash.classList.remove("portal-open"), 1800);
-        showMinecraftEasterToast(item.message);
-      } else {
-        button.classList.add("encounter-action");
         showMinecraftEasterToast(item.message);
       }
       setTimeout(dismiss, item.id === "easterPortal" ? 1900 : 1200);
