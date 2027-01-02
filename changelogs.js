@@ -6,7 +6,15 @@ async function fetchChangelogFeed() {
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), ARCHIVE_TIMEOUT_MS);
   try {
-    return await fetch(API_BASE + "/changelogs", {cache:"no-store", signal:controller.signal});
+    const response = await fetch(API_BASE + "/changelogs", {cache:"no-store", signal:controller.signal});
+    let data = null;
+    try { data = await response.json(); }
+    catch (error) {
+      if (!response.ok) throw new Error(`Request failed (${response.status})`);
+      throw error;
+    }
+    if (!response.ok) throw new Error(data?.error || `Request failed (${response.status})`);
+    return data;
   } finally {
     clearTimeout(timeout);
   }
@@ -253,8 +261,7 @@ function sendChangelogNotification(article){
 async function checkForNewChangelogs(){
   if(!state.notificationPrefs||!("Notification" in window)||Notification.permission!=="granted")return;
   try{
-    const response=await fetchChangelogFeed();if(!response.ok)return;
-    const data=await response.json(),articles=Array.isArray(data.articles)?data.articles:[];
+    const data=await fetchChangelogFeed(),articles=Array.isArray(data.articles)?data.articles:[];
     const fresh=articles.filter(a=>!state.notificationBaseline.has(String(a.id))&&matchesAlertEdition(a,state.notificationPrefs));
     articles.forEach(a=>state.notificationBaseline.add(String(a.id)));fresh.slice(0,5).forEach(sendChangelogNotification);
     try{localStorage.setItem("minecraft-changelog-notification-baseline",JSON.stringify([...state.notificationBaseline]));}catch{}
@@ -272,8 +279,9 @@ function setupNotifications(){
       const form=byId("notifyForm");state.notificationPrefs={java:form.elements.java.checked,bedrock:form.elements.bedrock.checked};
       localStorage.setItem("minecraft-changelog-notification-prefs",JSON.stringify(state.notificationPrefs));
       try{state.notificationBaseline=new Set(JSON.parse(localStorage.getItem("minecraft-changelog-notification-baseline")||"[]"));}catch{state.notificationBaseline=new Set();}
-      const response=await fetchChangelogFeed();
-      if(response.ok){const data=await response.json();(data.articles||[]).forEach(a=>state.notificationBaseline.add(String(a.id)));localStorage.setItem("minecraft-changelog-notification-baseline",JSON.stringify([...state.notificationBaseline]));}
+      const data=await fetchChangelogFeed();
+      (data.articles||[]).forEach(a=>state.notificationBaseline.add(String(a.id)));
+      localStorage.setItem("minecraft-changelog-notification-baseline",JSON.stringify([...state.notificationBaseline]));
       if("serviceWorker" in navigator)await navigator.serviceWorker.register("./changelog-sw.js");
       if(state.notificationTimer)clearInterval(state.notificationTimer);
       state.notificationTimer=setInterval(checkForNewChangelogs,300000);
@@ -297,6 +305,7 @@ function render(){
   const empty = byId("emptyState");
   const articles = filteredArticles().sort((a,b)=>new Date(b.createdAt||b.updatedAt||0)-new Date(a.createdAt||a.updatedAt||0));
   list.replaceChildren(...articles.map(makeArticle));
+  classifyRenderedChangelogBadges();
   empty.classList.toggle("hidden",articles.length > 0);
   byId("pageStatus").textContent = `${articles.length} changelog${articles.length === 1 ? "" : "s"} shown`;
 }
@@ -332,9 +341,7 @@ function runVersionCompare(){
 async function load(){
   const errorBox = byId("changelogError");
   try{
-    const response = await fetchChangelogFeed();
-    const data = await response.json();
-    if(!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+    const data = await fetchChangelogFeed();
     state.articles = Array.isArray(data.articles) ? data.articles : [];
     try { localStorage.setItem(ARCHIVE_CACHE_KEY, JSON.stringify({cachedAt:Date.now(), data})); } catch {}
     byId("statusDot")?.classList.remove("offline");
@@ -598,6 +605,5 @@ function classifyRenderedChangelogBadges(){
     if(text.includes("hotfix")) badge.classList.add("hotfix-badge");
   });
 }
-const changelogBadgeObserver = new MutationObserver(classifyRenderedChangelogBadges);
-changelogBadgeObserver.observe(document.body,{subtree:true,childList:true});
-setTimeout(classifyRenderedChangelogBadges,100);
+// Badge styling is applied once after each archive render, avoiding a
+// document-wide observer that rescans every badge after unrelated DOM changes.
