@@ -34,6 +34,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script src="./config.js" defer></script>
   <script src="./app.js?v=20270101-instant-snapshot1" defer></script>
+  <script src="./share-card.js?v=20270102-main-stats-card1" defer></script>
   <script src="./rivalry-race.js?v=20270101-pixel-match1" defer></script>
   <script src="./analytics-plus.js" defer></script>
   <script src="./site-extras.js?v=20270101-instant-snapshot1" defer></script>
@@ -180,6 +181,18 @@
       <article class="block-card beacon-stat"><span><i class="stat-icon">▲</i>24-hour peak online</span><strong id="peakOnline">—</strong><small id="peakTime">—</small></article>
       <article class="block-card redstone-stat"><span><i class="stat-icon">▼</i>24-hour lowest online</span><strong id="lowOnline">—</strong><small id="lowTime">—</small></article>
       <article class="block-card chest-stat"><span><i class="stat-icon">▦</i>Stored data points</span><strong id="dataPoints">—</strong><small id="coverageText">historical snapshots</small></article>
+    </section>
+
+    <section class="stats-share-section" aria-labelledby="statsShareTitle">
+      <div class="stats-share-heading">
+        <div><p class="eyebrow">READY TO SHARE</p><h2 id="statsShareTitle">Community stats card</h2><p>A Minecraft-styled snapshot of your server's headline numbers, ready to post anywhere.</p></div>
+        <div class="stats-share-actions">
+          <button class="secondary mc-button" id="shareStatsCard" type="button" disabled>↗ Share card</button>
+          <button class="secondary mc-button" id="downloadStatsCard" type="button" disabled>▣ Download PNG</button>
+        </div>
+      </div>
+      <div class="stats-share-preview"><canvas id="statsShareCanvas" width="1200" height="630" role="img" aria-label="Shareable Minecraft community statistics card preview."></canvas></div>
+      <p class="stats-share-status" id="statsShareStatus" role="status" aria-live="polite">Waiting for the latest saved or live server statistics…</p>
     </section>
 
     <section class="panel map-panel" id="members">
