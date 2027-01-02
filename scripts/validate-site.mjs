@@ -45,6 +45,8 @@ for (const feature of ["rivalryRace", "rivalryTrackFill", "rivalryCreeper", "riv
   assert.ok(index.includes(feature) || app.includes(feature), `Missing sidebar rivalry race feature: ${feature}`);
 }
 assert.ok(app.includes("discord-member-count-updated"), "The live member count must be sent to the rivalry widget.");
+assert.ok(index.includes("rivalry-embed-link") && index.includes("#discord-setup"), "The sidebar race widget must link directly to the Discord embed setup guide.");
+assert.ok(read("race-page.js").includes("window.location.hash===\"#discord-setup\""), "The standalone race page must open the embed guide when linked from the sidebar.");
 assert.ok(!index.includes("rivalryCreeperFallback") && !index.includes("<svg id=\"rivalryCreeperFallback\""), "The race must use only the Minecraft Discord server icon, not a second Creeper graphic.");
 assert.ok(!read("rivalry-race.js").includes("rivalryCreeperFallback"), "The race script must not restore a Creeper fallback graphic.");
 for (const feature of ["DISCORD_RACE_WEBHOOK_URL", "approximate_member_count", "messages/", "race.html", "race-discord-message.json", "inviteMatchesMinecraft", "latestSnapshot", "implausible count", "Check the DISCORD_INVITE repository variable"]) {
