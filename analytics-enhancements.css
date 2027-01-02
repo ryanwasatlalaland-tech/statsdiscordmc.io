@@ -236,3 +236,28 @@ body.stats-share-dialog-open{overflow:hidden}
 @keyframes share-notice-pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.analytics-page .stats-share-dialog-panel{animation:none}}
 @media(max-width:480px){.analytics-page .stats-share-dialog{padding:14px}.analytics-page .stats-share-dialog-panel{padding:25px 19px 22px}.analytics-page .stats-share-dialog-panel h2{font-size:23px}}
+
+
+/* Clearer member-count chart reading guide */
+.analytics-page .member-chart-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 13px}
+.analytics-page .member-chart-summary>div{min-width:0;padding:12px 14px;border:1px solid rgba(137,190,126,.25);background:rgba(89,142,70,.10)}
+.analytics-page .member-chart-summary span,.analytics-page .member-chart-summary strong{display:block}
+.analytics-page .member-chart-summary span{color:#b9cbbb;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.analytics-page .member-chart-summary strong{margin-top:5px;color:#f4f8ed;font:900 21px Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.analytics-page .member-chart-summary strong.is-positive{color:#a7e77c}
+.analytics-page .member-chart-summary strong.is-negative{color:#ff9b83}
+.analytics-page .member-chart-guide{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px;margin:0 0 8px;color:#c4d3c5;font-size:10px}
+.analytics-page .member-chart-guide>span{display:inline-flex;align-items:center;gap:7px;font-weight:800}
+.analytics-page .member-chart-key{width:19px;height:4px;background:#75d65b;box-shadow:0 0 8px rgba(117,214,91,.35)}
+.analytics-page .member-gap-key{width:19px;height:4px;border-top:2px dashed #d7a34c}
+.analytics-page .member-chart-guide small{color:#aabdab;font-size:10px}
+.analytics-page .member-chart-footnote{margin:8px 0 0;color:#aebfaf;font-size:10px;line-height:1.6}
+html[data-theme="light"] .analytics-page .member-chart-summary>div{background:#eff7ed;border-color:#d2e4cd}
+html[data-theme="light"] .analytics-page .member-chart-summary span{color:#526b56}
+html[data-theme="light"] .analytics-page .member-chart-summary strong{color:#263d2a}
+html[data-theme="light"] .analytics-page .member-chart-summary strong.is-positive{color:#287a36}
+html[data-theme="light"] .analytics-page .member-chart-summary strong.is-negative{color:#a53f2c}
+html[data-theme="light"] .analytics-page .member-chart-guide{color:#3d5b43}
+html[data-theme="light"] .analytics-page .member-chart-guide small,.analytics-page .member-chart-footnote{color:#aebfaf}
+html[data-theme="light"] .analytics-page .member-chart-footnote{color:#526b56}
+@media(max-width:520px){.analytics-page .member-chart-summary{gap:6px}.analytics-page .member-chart-summary>div{padding:10px 8px}.analytics-page .member-chart-summary strong{font-size:16px}.analytics-page .member-chart-guide{gap:8px 12px}.analytics-page .member-chart-guide small{flex-basis:100%}}
