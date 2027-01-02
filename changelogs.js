@@ -209,10 +209,12 @@ async function load(){
     const data = await response.json();
     if(!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
     state.articles = Array.isArray(data.articles) ? data.articles : [];
-    byId("statusDot").classList.add("live");
-    byId("pageStatusDot").classList.add("live");
-    byId("trackerStatus").textContent = "Connected";
-    byId("statusSmall").textContent = "Minecraft Feedback";
+    byId("statusDot")?.classList.add("live");
+    byId("pageStatusDot")?.classList.add("live");
+    const trackerStatus = byId("trackerStatus");
+    if (trackerStatus) trackerStatus.textContent = "Connected";
+    const statusSmall = byId("statusSmall");
+    if (statusSmall) statusSmall.textContent = "Minecraft Feedback";
     const counts = data.counts || {};
     const countText = [
       counts.release != null ? `${counts.release} releases` : null,
@@ -229,7 +231,8 @@ async function load(){
     errorBox.textContent = error.message || "Unable to load changelogs.";
     errorBox.classList.remove("hidden");
     byId("pageStatus").textContent = "Changelogs unavailable";
-    byId("trackerStatus").textContent = "Connection error";
+    const trackerStatus = byId("trackerStatus");
+    if (trackerStatus) trackerStatus.textContent = "Connection error";
     byId("changelogList").replaceChildren();
   }
 }
