@@ -2,15 +2,15 @@
 
 A Minecraft-themed community dashboard, changelog library, and live Discord member-race page. The project brings together Minecraft Discord server statistics, historical growth charts, Minecraft release notes, and a playful head-to-head member-count race against the Marvel Rivals Discord community.
 
-**Live website:** https://ryanwasatlalaland-tech.github.io/statsdiscordmc.io/
+**Live website:** https://ryanfol94.github.io/statsdiscordmc.io/
 
 ## Site pages
 
 | Page | Description |
 | --- | --- |
-| [Minecraft Analytics](https://ryanwasatlalaland-tech.github.io/statsdiscordmc.io/) | Main dashboard for live server statistics, growth, online activity, history, and diagnostics. |
-| [Minecraft Changelogs](https://ryanwasatlalaland-tech.github.io/statsdiscordmc.io/changelogs.html) | Searchable archive of Minecraft releases, Java snapshots, and Bedrock Beta/Preview notes. |
-| [Minecraft vs. Marvel Rivals](https://ryanwasatlalaland-tech.github.io/statsdiscordmc.io/race.html) | Standalone, shareable live member-count race with its own history, records, achievements, and activity feed. |
+| [Minecraft Analytics](https://ryanfol94.github.io/statsdiscordmc.io/) | Main dashboard for live server statistics, growth, online activity, history, and diagnostics. |
+| [Minecraft Changelogs](https://ryanfol94.github.io/statsdiscordmc.io/changelogs.html) | Searchable archive of Minecraft releases, Java snapshots, and Bedrock Beta/Preview notes. |
+| [Minecraft vs. Marvel Rivals](https://ryanfol94.github.io/statsdiscordmc.io/race.html) | Standalone, shareable live member-count race with its own history, records, achievements, and activity feed. |
 
 ## Features
 
@@ -43,7 +43,7 @@ The former experimental Community Insights/forecasting panels have been removed.
 
 ### 2. Live member race: Minecraft vs. Marvel Rivals
 
-A compact race widget appears in the analytics sidebar, and the full experience is available on the standalone [race page](https://ryanwasatlalaland-tech.github.io/statsdiscordmc.io/race.html).
+A compact race widget appears in the analytics sidebar, and the full experience is available on the standalone [race page](https://ryanfol94.github.io/statsdiscordmc.io/race.html).
 
 - Compares the Minecraft Discord member count with the public Marvel Rivals Discord invite count.
 - Animated progress track, using the Minecraft Discord server icon as the moving racer and the Marvel Rivals server icon as the target when available.
@@ -189,7 +189,7 @@ The project is an independent community tool and is not affiliated with or endor
 | `changelogs.js` | Changelog loading, filtering, saved entries, version comparison/jump, Reading View modal, native sharing, update alerts, and safe article rendering. |
 | `changelogs.css` | Desktop changelog page styling, Reading View and notification modal presentation, and readability improvements. |
 | `mobile-changelogs.css` | Bespoke mobile changelog layout, including mobile-default Reading View behavior presentation and responsive modal styling. |
-| `changelog-sw.js` | Service worker used to display changelog notifications and open the related update when a notification is selected. | |
+| `changelog-sw.js` | Service worker used to display changelog notifications and open the related update when a notification is selected. |
 | `site-extras.js` | Global search, release timeline, recently added updates, and changelog extras. |
 | `site-extras.css` | Search, timeline, accessibility, and changelog extra styling. |
 | `scripts/update-stats.mjs` | Fetches public invite counts and updates the committed snapshot. |
