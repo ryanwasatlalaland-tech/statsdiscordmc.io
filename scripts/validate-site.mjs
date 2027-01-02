@@ -78,6 +78,14 @@ for (const feature of ["stats-share-dialog-panel", "share-notice-pop", "stats-sh
   assert.ok(read("analytics-enhancements.css").includes(feature), `Missing share notification modal styling: ${feature}`);
 }
 
+assert.ok(index.includes("mobile-experience.css"), "The main dashboard must load the bespoke mobile experience stylesheet.");
+assert.ok(archivePage.includes("mobile-experience.css") && archivePage.includes('id="mobileMenuToggle"'), "The changelog archive must load mobile styling and provide its own hamburger navigation.");
+assert.ok(racePage.includes("mobile-experience.css"), "The standalone race must load the bespoke mobile experience stylesheet.");
+const mobileExperience = read("mobile-experience.css");
+for (const feature of [".analytics-page .server-hero", ".analytics-page .stats", ".changelog-page .changelog-toolbar", ".race-page-header", ".race-live-details", "env(safe-area-inset-bottom)", "prefers-reduced-motion:reduce"]) {
+  assert.ok(mobileExperience.includes(feature), `Missing mobile-first layout feature: ${feature}`);
+}
+
 console.log("Website validation passed.");
 
 for (const feature of ["race-page.css", "race-page.js", "rivalry-race.css", "rivalry-race.js"]) {
