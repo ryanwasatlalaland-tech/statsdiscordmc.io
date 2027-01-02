@@ -569,6 +569,10 @@ body.race-weather-rain .race-weather-layer,body.race-weather-storm .race-weather
 body.race-weather-storm .race-weather-layer:after{animation:race-lightning 11s linear infinite}
 @keyframes race-lightning{0%,88%,90%,92%,100%{opacity:0}89%{opacity:.5}91%{opacity:.18}}
 .race-weather-label{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(218,231,255,.2);border-radius:5px;background:rgba(12,22,30,.56);color:#dbe8f4;font:700 9px "Silkscreen",monospace;letter-spacing:.04em;white-space:nowrap}
+.race-embed-header-button{appearance:none;cursor:pointer;transition:border-color .18s,background .18s,color .18s,transform .18s}
+.race-embed-header-button:hover{border-color:rgba(139,212,93,.72);background:rgba(40,77,39,.72);color:#d9ffc3;transform:translateY(-1px)}
+.race-embed-header-button:focus-visible{outline:2px solid #b8f28e;outline-offset:3px}
+
 body.race-weather-rain .race-weather-label,body.race-weather-storm .race-weather-label{border-color:rgba(160,194,231,.5);background:rgba(24,42,61,.72);color:#e2efff}
 body.race-weather-storm .race-weather-label{color:#d8d0ff;border-color:rgba(178,151,255,.58)}
 .race-page-shell{z-index:1}
