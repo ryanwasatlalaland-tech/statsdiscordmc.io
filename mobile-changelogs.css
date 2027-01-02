@@ -457,3 +457,8 @@
  .reader-footer{display:grid;grid-template-columns:1fr;padding:13px 15px}
  .reader-footer>div{display:grid;grid-template-columns:1fr 1fr}.notify-shell{padding:18px}
 }
+
+@media(max-width:760px){
+  .changelog-page .changelog-badges{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+  .changelog-page .changelog-badges .header-read-article{width:auto;min-height:34px;padding:6px 10px}
+}
