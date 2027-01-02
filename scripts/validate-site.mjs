@@ -25,6 +25,12 @@ assert.ok(read("history-modal.css").includes(".history-dialog"), "The history mo
 assert.ok(!index.includes('id="history"\n      <div class="panel-head"'), "Count history must not remain inline in the dashboard.");
 
 
+const analyticsPlus = read("analytics-plus.js");
+assert.ok(analyticsPlus.includes('id="dateCompareDialog"') && analyticsPlus.includes('id="cmpResult"') && analyticsPlus.includes('data-close-date-compare'), "Stats date comparison must display its results in a closable modal.");
+assert.ok(analyticsPlus.includes('dialog.showModal()') && analyticsPlus.includes('card("Growth difference"') && analyticsPlus.includes('card("Change vs previous"'), "Date comparison modal must show comparable growth metrics.");
+assert.ok(!analyticsPlus.includes('<h2>Custom period comparison</h2>') && !analyticsPlus.includes('id="cmpResult" class="plus-kpis"></div></article>'), "The old inline custom period comparison panel must be removed.");
+assert.ok(read("analytics-enhancements.css").includes(".date-compare-dialog") && read("analytics-enhancements.css").includes(".date-compare-results"), "Date comparison modal must use the framed responsive Minecraft dialog styling.");
+assert.ok(index.includes("analytics-plus.js?v=20270102-date-compare-modal1") && index.includes("analytics-enhancements.css?v=20270102-date-compare-modal1"), "Stats date comparison modal assets must bust browser caches.");
 assert.ok(read("analytics-plus.js").includes('"#00e676"') && read("analytics-plus.js").includes('"#ff5252"') && read("analytics-plus.js").includes("borderWidth:1.5"), "Daily member gains and losses chart must use high-contrast colours and visible bar outlines.");
 assert.ok(index.includes('history-modal.css?v=20270102-modal-system1') && read("history-modal.css").includes("same framed, glassy Minecraft modal system") && read("history-modal.css").includes("border:3px solid #b78b52"), "Count history must match the newer framed Minecraft dashboard dialogs in dark and light themes.");
 assert.ok(racePage.includes('id="raceShareDialog"') && racePage.includes('id="raceShareCanvas"') && racePage.includes('id="raceDownloadCard"') && racePage.includes('id="raceShareImage"') && racePage.includes('id="raceCopyLinkButton"'), "The standalone race must offer a preview modal with download, native image share and copy-link actions.");
