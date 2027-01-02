@@ -207,8 +207,15 @@
     </div>
 
     <section class="panel map-panel" id="members">
-      <div class="panel-head"><div><h2>Member count</h2><p>Small changes remain visible on their own scale. Missing collection windows are shown as gaps.</p></div><span class="metric-pill" id="selectedGrowth">—</span></div>
-      <div class="chart-wrap large"><canvas id="memberChart"></canvas></div>
+      <div class="panel-head"><div><h2>Member count over time</h2><p>Follow how your Discord community grows or shrinks. Choose a time range above to zoom in or out.</p></div><span class="metric-pill" id="selectedGrowth">—</span></div>
+      <div class="member-chart-summary" aria-label="Member count summary for selected period">
+        <div><span>At start</span><strong id="memberChartStart">—</strong></div>
+        <div><span>Latest count</span><strong id="memberChartLatest">—</strong></div>
+        <div><span>Net change</span><strong id="memberChartChange">—</strong></div>
+      </div>
+      <div class="member-chart-guide"><span><i class="member-chart-key"></i> Recorded member count</span><span><i class="member-gap-key"></i> Missing data window</span><small>Hover or tap the line for an exact reading. Gaps are left blank rather than guessed.</small></div>
+      <div class="chart-wrap large"><canvas id="memberChart" aria-label="Line chart showing the Discord server member count over the selected time range."></canvas></div>
+      <p class="member-chart-footnote" id="memberChartFootnote">Each point is a saved snapshot of the server's approximate member count.</p>
     </section>
 
     <section class="grid" id="online">
