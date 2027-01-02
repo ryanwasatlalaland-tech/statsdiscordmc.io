@@ -690,7 +690,16 @@ function render(payload) {
   byId("dataPoints").textContent = fmt(allHistory.length);
   byId("coverageText").textContent = `${fmt(missing)} estimated missing intervals`;
   byId("memberTimestamp").textContent = new Date(latest.time).toLocaleString();
-  byId("selectedGrowth").textContent = `${signed(selectedGrowth)} selected period`;
+  byId("selectedGrowth").textContent = `${signed(selectedGrowth)} net change`;
+  byId("memberChartStart").textContent = fmt(first.members);
+  byId("memberChartLatest").textContent = fmt(latest.members);
+  byId("memberChartChange").textContent = signed(selectedGrowth);
+  byId("memberChartChange").classList.toggle("is-positive", selectedGrowth > 0);
+  byId("memberChartChange").classList.toggle("is-negative", selectedGrowth < 0);
+  const chartGaps = countMissingIntervals(history);
+  byId("memberChartFootnote").textContent = chartGaps
+    ? `This range contains ${fmt(chartGaps)} estimated missing five-minute readings. The line breaks at long gaps so no growth is invented.`
+    : "Each point is a saved snapshot of the server's approximate member count. No long collection gaps were detected in this range.";
 
   byId("serverName").textContent = payload.server?.name || "Discord server";
   byId("inviteCode").textContent = payload.server?.inviteCode || "—";
@@ -707,8 +716,47 @@ function render(payload) {
 
   makeChart("memberChart", {
     type:"line",
-    data:{datasets:[{label:"Members",data:chartData(history,"members"),borderColor:"#007a46",backgroundColor:"rgba(20,150,88,.18)",fill:true,tension:.22,spanGaps:false,pointRadius:history.length > 70 ? 0 : 2,pointHoverRadius:5}]},
-    options:{responsive:true,maintainAspectRatio:false,interaction:{intersect:false,mode:"nearest"},plugins:{legend:{display:false},tooltip:{callbacks:{title:items=>items[0]?.raw?.source?.gap ? "Collection gap" : new Date(items[0].raw.x).toLocaleString(),label:ctx=>pointTooltip(ctx,"Members")}}},scales:{x:timeScaleOptions(),y:{beginAtZero:false,ticks:{callback:value=>fmt(value)},grid:{color:document.documentElement.dataset.theme==="light"?"rgba(36,105,92,.18)":"rgba(154,224,206,.20)"}}}}
+    data:{datasets:[{
+      label:"Recorded members",
+      data:chartData(history,"members"),
+      borderColor:"#75d65b",
+      backgroundColor:"rgba(91,190,66,.16)",
+      fill:true,
+      tension:.18,
+      spanGaps:false,
+      borderWidth:3,
+      pointRadius:history.length > 70 ? 0 : 2.5,
+      pointHoverRadius:7,
+      pointHitRadius:12,
+      pointBackgroundColor:"#d8ff9a",
+      pointBorderColor:"#245b2e"
+    }]},
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      interaction:{intersect:false,mode:"index"},
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          displayColors:false,
+          callbacks:{
+            title:items=>items[0]?.raw?.source?.gap ? "Missing collection window" : (items.length ? new Date(items[0].raw.x).toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : ""),
+            label:ctx=>ctx.raw?.y==null ? "No reading recorded here" : `Members: ${fmt(ctx.raw.y)}`,
+            afterLabel:ctx=>ctx.raw?.source?.gap ? "The tracker did not collect data during this period." : "Approximate Discord invite count"
+          }
+        }
+      },
+      scales:{
+        x:{...timeScaleOptions(),title:{display:true,text:"Date and time",padding:{top:10}}},
+        y:{
+          beginAtZero:false,
+          grace:"5%",
+          title:{display:true,text:"Discord members",padding:{bottom:10}},
+          ticks:{callback:value=>fmt(value),maxTicksLimit:7},
+          grid:{color:document.documentElement.dataset.theme==="light"?"rgba(36,105,92,.18)":"rgba(154,224,206,.20)"}
+        }
+      }
+    }
   });
 
   makeChart("onlineTrendChart", {
