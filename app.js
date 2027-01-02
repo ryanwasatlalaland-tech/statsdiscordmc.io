@@ -963,7 +963,59 @@ function showMinecraftEasterToast(message) {
   clearTimeout(window.minecraftEasterToastTimer);
   window.minecraftEasterToastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
 }
+function playJukeboxDiscoverySound() {
+  // Original, synthesised 8-bit discovery fanfare. It only runs after the
+  // visitor deliberately activates the hidden jukebox; there is no autoplay.
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+  try {
+    const context = new AudioContextClass();
+    const notes = [523.25, 659.25, 783.99, 1046.5, 783.99];
+    const startAt = context.currentTime + 0.025;
+    notes.forEach((frequency, index) => {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      const at = startAt + index * 0.105;
+      oscillator.type = "square";
+      oscillator.frequency.setValueAtTime(frequency, at);
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(0.045, at + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.09);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(at);
+      oscillator.stop(at + 0.095);
+    });
+    setTimeout(() => context.close().catch(() => {}), 850);
+  } catch {
+    // Audio is an optional flourish; discovery still works if audio is blocked.
+  }
+}
+
 function setupMinecraftEasterEggs() {
+  const konamiCode = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+  let konamiProgress = 0;
+  let konamiTimer = 0;
+  document.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const target = event.target;
+    if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (key === konamiCode[konamiProgress]) {
+      konamiProgress++;
+    } else {
+      konamiProgress = key === konamiCode[0] ? 1 : 0;
+    }
+    if (konamiProgress === konamiCode.length) {
+      konamiProgress = 0;
+      document.body.classList.remove("konami-unlocked");
+      void document.body.offsetWidth;
+      document.body.classList.add("konami-unlocked");
+      showMinecraftEasterToast("⬆⬆⬇⬇⬅➡⬅➡ B A — Secret mode unlocked!");
+      clearTimeout(konamiTimer);
+      konamiTimer = setTimeout(() => document.body.classList.remove("konami-unlocked"), 12000);
+    }
+  });
   const bannerSecret = document.querySelector(".banner-credit-secret");
   if (bannerSecret) {
     let flare;
@@ -1051,7 +1103,8 @@ function setupMinecraftEasterEggs() {
       clearTimeout(timeout);
       if (item.id === "easterJukebox") {
         button.classList.add("encounter-action");
-        showMinecraftEasterToast(item.message);
+        playJukeboxDiscoverySound();
+        showMinecraftEasterToast("♫ " + item.message);
       } else if (item.id === "easterPortal") {
         portalFlash.classList.add("portal-open");
         setTimeout(() => portalFlash.classList.remove("portal-open"), 1800);
