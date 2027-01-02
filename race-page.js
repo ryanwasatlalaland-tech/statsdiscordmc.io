@@ -634,12 +634,17 @@
     setWeather();
     weatherTimer=setInterval(setWeather,12*60*1000);
     byId("rivalryCreeper")?.addEventListener("click",triggerSecretInteraction);
-    byId("raceShareButton")?.addEventListener("click",copyRaceLink);\n    byId("raceCopyLinkButton")?.addEventListener("click",copyRaceLink);
+    byId("raceShareButton")?.addEventListener("click",copyRaceLink);
+    byId("raceCopyLinkButton")?.addEventListener("click",copyRaceLink);
     byId("raceEmbedSetupButton")?.addEventListener("click",openEmbedSetup);
     if(window.location.hash==="#discord-setup")openEmbedSetup();
     byId("raceEmbedSetup")?.querySelectorAll("[data-close-embed-setup]").forEach(button=>button.addEventListener("click",closeEmbedSetup));
     byId("raceRefreshButton")?.addEventListener("click",()=>refreshRaceData(true));
-    byId("raceShareCardButton")?.addEventListener("click",openRaceShareDialog);\n    byId("raceDownloadCard")?.addEventListener("click",downloadShareCard);\n    byId("raceShareImage")?.addEventListener("click",shareShareCard);\n    byId("raceShareDialog")?.addEventListener("click",event=>{if(event.target===byId("raceShareDialog"))byId("raceShareDialog").close();});\n    byId("raceShareDialog")?.querySelector("[data-close-race-share]")?.addEventListener("click",()=>byId("raceShareDialog").close());
+    byId("raceShareCardButton")?.addEventListener("click",openRaceShareDialog);
+    byId("raceDownloadCard")?.addEventListener("click",downloadShareCard);
+    byId("raceShareImage")?.addEventListener("click",shareShareCard);
+    byId("raceShareDialog")?.addEventListener("click",event=>{if(event.target===byId("raceShareDialog"))byId("raceShareDialog").close();});
+    byId("raceShareDialog")?.querySelector("[data-close-race-share]")?.addEventListener("click",()=>byId("raceShareDialog").close());
     byId("raceSoundButton")?.addEventListener("click",event=>{
       soundEnabled=!soundEnabled;event.currentTarget.setAttribute("aria-pressed",String(soundEnabled));
       event.currentTarget.textContent=soundEnabled?"♫ Victory sound: on":"♫ Victory sound: off";
