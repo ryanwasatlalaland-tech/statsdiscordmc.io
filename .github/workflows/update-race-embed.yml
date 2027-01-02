@@ -20,8 +20,8 @@ jobs:
       - name: Check race embed configuration
         id: config
         env:
-          DISCORD_RACE_WEBHOOK_URL: \${{ secrets.DISCORD_RACE_WEBHOOK_URL }}
-          DISCORD_INVITE: \${{ vars.DISCORD_INVITE }}
+          DISCORD_RACE_WEBHOOK_URL: ${{ secrets.DISCORD_RACE_WEBHOOK_URL }}
+          DISCORD_INVITE: ${{ vars.DISCORD_INVITE }}
         run: |
           if [ -n "$DISCORD_RACE_WEBHOOK_URL" ] && [ -n "$DISCORD_INVITE" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
@@ -46,8 +46,8 @@ jobs:
       - name: Update the persistent race embed
         if: steps.config.outputs.ready == 'true'
         env:
-          DISCORD_INVITE: \${{ vars.DISCORD_INVITE }}
-          DISCORD_RACE_WEBHOOK_URL: \${{ secrets.DISCORD_RACE_WEBHOOK_URL }}
+          DISCORD_INVITE: ${{ vars.DISCORD_INVITE }}
+          DISCORD_RACE_WEBHOOK_URL: ${{ secrets.DISCORD_RACE_WEBHOOK_URL }}
         run: node scripts/update-race-embed.mjs
 
       - name: Save Discord message ID
