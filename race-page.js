@@ -599,8 +599,8 @@
     });
     observer.observe(raceIcon,{attributes:true,attributeFilter:["src","hidden"]});
   }
-  async function copyRaceLink() {
-    const button=byId("raceShareButton"),url=window.location.href.split("#")[0];
+  async function copyRaceLink(event) {
+    const button=event?.currentTarget||byId("raceShareButton"),url=window.location.href.split("#")[0];
     try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(url);else{const field=document.createElement("textarea");field.value=url;field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();const copied=document.execCommand("copy");field.remove();if(!copied)throw new Error("Copy unavailable");}button.textContent="Link copied!";}
     catch{button.textContent="Select the page URL to share";}
     setTimeout(()=>{button.textContent="Copy race link";},2200);
