@@ -85,6 +85,10 @@ assert.ok(archivePage.includes("mobile-changelogs.css") && read("mobile-changelo
 assert.ok(archivePage.includes("mobile-experience.css") && archivePage.includes('class="mobile-utility-bar"') && archivePage.includes('id="themeToggle"') && archivePage.includes('id="trackerStatus"'), "The changelog archive must load mobile styling and show floating theme and tracker controls.");
 assert.ok(racePage.includes("mobile-experience.css"), "The standalone race must load the bespoke mobile experience stylesheet.");
 const mobileExperience = read("mobile-experience.css");
+const mobileStats = read("mobile-stats.css");
+for (const feature of [".server-hero", ".status-banner", ".range-buttons", ".stats article", ".member-chart-summary", ".stats-share-preview", "max-width:520px"]) {
+  assert.ok(mobileStats.includes(feature), `Missing bespoke mobile dashboard feature: ${feature}`);
+}
 for (const feature of [".analytics-page .server-hero", ".analytics-page .stats", ".changelog-page .changelog-toolbar", ".race-page-header", ".race-live-details", "env(safe-area-inset-bottom)", "prefers-reduced-motion:reduce"]) {
   assert.ok(mobileExperience.includes(feature), `Missing mobile-first layout feature: ${feature}`);
 }
