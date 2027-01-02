@@ -8,16 +8,14 @@
   body.minecraft-page { -webkit-text-size-adjust: 100%; }
   body.mobile-menu-active { overflow: hidden; touch-action: none; }
 
-  /* Shared compact app bar + full-height navigation drawer */
-  .mobile-menu-toggle {
-    position: fixed; top: max(10px,env(safe-area-inset-top)); left: 12px; z-index: 132;
-    display: inline-flex; align-items: center; gap: 10px; min-height: 46px;
-    padding: 0 14px; border: 1px solid rgba(166,224,125,.55); border-radius: 14px;
-    background: linear-gradient(180deg,#315b36,#183020); color: #f4ffe9;
-    box-shadow: 0 8px 24px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.14);
-    font: 900 10px/1 "DM Sans",sans-serif; letter-spacing: .12em; cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
+  /* Floating quick controls; the bottom tab bar handles navigation. */
+  .mobile-utility-bar{position:fixed;top:max(8px,env(safe-area-inset-top));left:10px;right:10px;z-index:132;display:flex;align-items:center;justify-content:flex-end;gap:7px;min-height:48px;padding:6px 8px;border:1px solid rgba(157,201,139,.28);border-radius:15px;background:rgba(17,27,21,.94);box-shadow:0 8px 25px rgba(0,0,0,.34);backdrop-filter:blur(16px)}
+  .mobile-widget-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 11px;border:1px solid rgba(166,224,125,.45);border-radius:10px;background:linear-gradient(180deg,#315b36,#183020);color:#f4ffe9;font:900 10px/1 "DM Sans",sans-serif;cursor:pointer}
+  .mobile-widget-toggle[aria-expanded="true"]{background:#426d36}
+  .mobile-utility-bar .mobile-status-card{display:flex!important;align-items:center;gap:7px;min-width:0;padding:0 5px;background:transparent;border:0;box-shadow:none}
+  .mobile-status-card>div{display:grid;gap:2px}.mobile-status-card strong{color:#efffe5;font-size:9px;white-space:nowrap}.mobile-status-card small{color:#a9bda7;font-size:8px;white-space:nowrap}
+  .mobile-theme-toggle{display:inline-flex!important;align-items:center;gap:7px;min-height:36px!important;width:auto!important;padding:0 9px!important;border-radius:10px;white-space:nowrap}
+  .mobile-theme-toggle>span{display:block!important;font-size:9px}
   .mobile-menu-bars { display:grid; gap:4px; width:17px; }
   .mobile-menu-bars i { display:block; width:17px; height:2px; border-radius:2px; background:#ddffc5; transition:transform .18s,opacity .18s; }
   .mobile-menu-toggle[aria-expanded="true"] .mobile-menu-bars i:first-child { transform:translateY(6px) rotate(45deg); }
@@ -37,7 +35,7 @@
   }
   .analytics-page .shell>aside.unified-sidebar.mobile-sidebar-open,
   .changelog-page .shell>aside.unified-sidebar.mobile-sidebar-open { transform:translateX(0); visibility:visible; }
-  .unified-sidebar .minecraft-brand { margin-bottom:18px; }
+  .unified-sidebar .minecraft-brand,.unified-sidebar .minecraft-nav,.unified-sidebar .sidebar-bottom { display:none!important; }\n  .analytics-page .shell>aside.unified-sidebar{padding:0!important;width:min(350px,89vw)!important;height:auto!important;max-height:calc(100dvh - 90px)!important;top:62px!important;bottom:auto!important;left:10px!important;border:1px solid rgba(166,224,125,.35);border-radius:16px;overflow:visible!important;background:transparent!important;box-shadow:none!important}\n  .analytics-page .unified-sidebar .rivalry-race{display:block!important;width:100%;max-height:calc(100dvh - 105px);overflow-y:auto;margin:0!important;border-radius:15px}\n  .changelog-page .shell>aside.unified-sidebar{display:none!important;}
   .unified-sidebar .minecraft-nav { display:grid!important; grid-template-columns:1fr!important; gap:6px!important; }
   .unified-sidebar .minecraft-nav a { min-height:48px; padding:9px 12px; font-size:13px; }
   .unified-sidebar .rivalry-race { flex:0 0 auto; margin-top:18px; }
@@ -228,7 +226,7 @@
   .analytics-page button,.changelog-page button,.race-page button { -webkit-tap-highlight-color:transparent; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .mobile-menu-bars i,.analytics-page .shell>aside.unified-sidebar,.changelog-page .shell>aside.unified-sidebar { transition:none!important; }
+  .analytics-page .shell>aside.unified-sidebar { transition:none!important; }
   .mobile-nav a { scroll-behavior:auto; }
 }
 
