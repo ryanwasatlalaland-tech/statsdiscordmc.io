@@ -95,12 +95,16 @@
       ctx.fillStyle=fallback;ctx.fillRect(0,0,w,h);
     }
 
-    // Cinematic green-black scrim keeps the banner visible while protecting text contrast.
+    // Keep the original banner prominent: a lighter edge fade protects text without burying the artwork.
     const scrim=ctx.createLinearGradient(0,0,0,h);
-    scrim.addColorStop(0,"rgba(5,15,9,.34)");
-    scrim.addColorStop(.34,"rgba(5,15,9,.68)");
-    scrim.addColorStop(1,"rgba(4,13,8,.94)");
+    scrim.addColorStop(0,"rgba(5,15,9,.08)");
+    scrim.addColorStop(.38,"rgba(5,15,9,.24)");
+    scrim.addColorStop(1,"rgba(4,13,8,.52)");
     ctx.fillStyle=scrim;ctx.fillRect(0,0,w,h);
+    const edgeShade=ctx.createRadialGradient(600,300,240,600,300,760);
+    edgeShade.addColorStop(0,"rgba(4,12,7,0)");
+    edgeShade.addColorStop(1,"rgba(4,12,7,.28)");
+    ctx.fillStyle=edgeShade;ctx.fillRect(0,0,w,h);
     const glow=ctx.createRadialGradient(600,175,30,600,175,610);
     glow.addColorStop(0,"rgba(125,226,87,.22)");glow.addColorStop(1,"rgba(74,184,72,0)");
     ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
@@ -115,10 +119,10 @@
     ctx.shadowBlur=0;
 
     // Layered block-built frame and glassy dark inventory panel.
-    ctx.fillStyle="rgba(5,14,8,.76)";ctx.fillRect(38,28,1124,574);
+    ctx.fillStyle="rgba(5,14,8,.34)";ctx.fillRect(38,28,1124,574);
     ctx.strokeStyle="rgba(190,255,145,.75)";ctx.lineWidth=2;ctx.strokeRect(39,29,1122,572);
     ctx.fillStyle="#8a6237";ctx.fillRect(48,38,1104,554);
-    ctx.fillStyle="rgba(10,24,15,.91)";ctx.fillRect(56,46,1088,538);
+    ctx.fillStyle="rgba(10,24,15,.48)";ctx.fillRect(56,46,1088,538);
     ctx.fillStyle="#b78b52";ctx.fillRect(56,46,1088,8);ctx.fillRect(56,576,1088,8);
     ctx.fillRect(56,46,8,538);ctx.fillRect(1136,46,8,538);
     ctx.fillStyle="rgba(154,226,104,.18)";ctx.fillRect(64,54,1072,3);
@@ -140,7 +144,7 @@
     for(const tile of tiles){
       ctx.save();
       ctx.shadowColor=tile.colour;ctx.shadowBlur=17;
-      ctx.fillStyle="rgba(34,57,39,.94)";ctx.fillRect(tile.x,tile.y,tile.w,112);
+      ctx.fillStyle="rgba(22,42,29,.62)";ctx.fillRect(tile.x,tile.y,tile.w,112);
       ctx.restore();
       ctx.strokeStyle="rgba(213,241,190,.24)";ctx.lineWidth=1;ctx.strokeRect(tile.x+.5,tile.y+.5,tile.w-1,111);
       ctx.fillStyle=tile.colour;ctx.fillRect(tile.x,tile.y,tile.w,7);
@@ -152,7 +156,11 @@
     ctx.textAlign="left";ctx.fillStyle="#c6d7c1";ctx.font="700 13px Arial";
     ctx.fillText("LIVE SERVER SNAPSHOT",92,505);
     ctx.textAlign="right";ctx.fillText(`UPDATED ${new Date(data.time).toLocaleString("en-GB")}`,1108,505);
-    ctx.textAlign="center";ctx.fillStyle="#d8edc7";ctx.font="800 14px Arial";
+    ctx.textAlign="center";ctx.fillStyle="#e3f4d5";ctx.font="700 12px Arial";
+    ctx.shadowColor="rgba(126,230,90,.75)";ctx.shadowBlur=8;
+    ctx.fillText("BANNER ART BY ZOBIE  •  YOUTUBE.COM/@ZOBI_3",600,528);
+    ctx.shadowBlur=0;
+    ctx.fillStyle="#d8edc7";ctx.font="800 14px Arial";
     ctx.fillText("STATS DISCORD MC  •  MINECRAFT ANALYTICS",600,548);
 
     // A bright pixel-XP footer gives the card a clear Minecraft finish.
