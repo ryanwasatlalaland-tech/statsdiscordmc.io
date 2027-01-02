@@ -1,4 +1,5 @@
 name: Update Discord race embed
+# Configuration is checked in a step-level shell script; secrets are not referenced in if expressions.
 
 on:
   workflow_dispatch:
