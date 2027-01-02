@@ -872,3 +872,20 @@ html[data-theme="light"] .changelog-action-dialog .version-compare-result{backgr
 html[data-theme="light"] .changelog-action-dialog .compare-result-heading{color:#294b2b}
 html[data-theme="light"] .changelog-notify-dialog .notify-shell>label{background:#f0f6ec;border-color:#d1e0c9;color:#203326}
 html[data-theme="light"] .changelog-notify-dialog .notify-shell small{color:#536b50}
+
+
+/* Reading view keeps its roomy layout but shares the same Minecraft frame as every other modal. */
+.changelog-reader-dialog{
+  border:3px solid #b78b52;outline:2px solid #172719;border-radius:4px;
+  background:linear-gradient(145deg,#263b2b,#142219);color:#f4f8ed;
+  box-shadow:10px 12px 0 rgba(0,0,0,.42),0 0 70px rgba(105,181,77,.18);
+}
+.changelog-reader-dialog::backdrop{background:rgba(3,9,5,.82);backdrop-filter:blur(7px)}
+.changelog-reader-dialog .reader-header,.changelog-reader-dialog .reader-footer{border-color:rgba(183,139,82,.35)}
+.changelog-reader-dialog .reader-header{background:linear-gradient(120deg,rgba(80,132,57,.23),rgba(18,37,25,.08))}
+.changelog-reader-dialog .reader-close{border:1px solid #78936d;border-radius:4px;background:#203627}
+html[data-theme="light"] .changelog-reader-dialog{background:linear-gradient(145deg,#f8fff3,#e8f1e2);color:#203326;border-color:#9a7444;outline-color:#d5e4ce}
+html[data-theme="light"] .changelog-reader-dialog .reader-header{background:linear-gradient(120deg,#e7f2df,#f7fbf4)}
+html[data-theme="light"] .changelog-reader-dialog .reader-header h2{color:#203326}
+html[data-theme="light"] .changelog-reader-dialog .reader-header p{color:#536b50}
+html[data-theme="light"] .changelog-reader-dialog .reader-close{background:#e4efdf;color:#203326;border-color:#a8c39b}
