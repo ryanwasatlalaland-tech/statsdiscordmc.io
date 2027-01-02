@@ -198,7 +198,7 @@ for (const feature of ["portal-ripple", "easter-jukebox"]) {
 }
 assert.ok(read("app.js").includes("konamiCode") && read("app.js").includes('"ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"') && read("app.js").includes("konami-unlocked"), "The classic Konami code must unlock the temporary secret mode.");
 assert.ok(read("app.js").includes("playJukeboxDiscoverySound") && read("app.js").includes("AudioContextClass") && read("app.js").includes("oscillator.type = \"square\""), "The jukebox must play its original synthesised discovery sound only after interaction.");
-assert.ok(read("light-mode-contrast.css").includes("Enchanted glint") && read("light-mode-contrast.css").includes("background-position:-130% 0") && read("light-mode-contrast.css").includes("prefers-reduced-motion:reduce"), "Interactive cards and controls must have a restrained enchanted hover glint with reduced-motion support.");
+assert.ok(read("light-mode-contrast.css").includes("Minecraft-green glint") && read("light-mode-contrast.css").includes("background-position:-130% 0") && read("light-mode-contrast.css").includes("prefers-reduced-motion:reduce"), "Interactive cards and controls must have a restrained enchanted hover glint with reduced-motion support.");
 assert.ok(index.includes("analytics-enhancements.css?v=20270102-hidden-mobs3") && index.includes("mobile-stats.css?v=20270102-hidden-mobs3") && index.includes("app.js?v=20270102-konami-jukebox1"), "Dashboard asset changes must bust browser caches.");
 
 
