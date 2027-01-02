@@ -78,7 +78,7 @@ for (const feature of ["DISCORD_RACE_WEBHOOK_URL", "approximate_member_count", "
 assert.ok(read(".github/workflows/update-race-embed.yml").includes("DISCORD_RACE_WEBHOOK_URL"), "The live race embed workflow must use its webhook secret.");
 
 const shareCard = read("share-card.js");
-for (const feature of ["statsShareCanvas", "discord-stats-updated", "downloadStatsCard", "shareStatsCard", "toBlob", "navigator.share", "TOTAL MEMBERS", "GROWTH · 24 HOURS", 'bannerImage.src = "./2026-12-25_14.51.06.png"', "drawImage(bannerImage", "Pixel sparks and corner flares", "pixel-XP footer", "rgba(5,15,9,.08)", "rgba(5,15,9,.52)", "rgba(10,24,15,.48)", "rgba(22,42,29,.62)", "BANNER ART BY ZOBIE", "YOUTUBE.COM/@ZOBI_3"]) {
+for (const feature of ["statsShareCanvas", "discord-stats-updated", "downloadStatsCard", "shareStatsCard", "toBlob", "navigator.share", "TOTAL MEMBERS", "GROWTH · 24 HOURS", 'bannerImage.src = "./2026-12-25_14.51.06.png"', "drawImage(bannerImage", "Pixel sparks and corner flares", "pixel-XP footer", "rgba(5,15,9,.08)", "rgba(4,13,8,.52)", "rgba(10,24,15,.48)", "rgba(22,42,29,.62)", "BANNER ART BY ZOBIE", "YOUTUBE.COM/@ZOBI_3"]) {
   assert.ok(shareCard.includes(feature), `Missing shareable dashboard card feature: ${feature}`);
 }
 assert.ok(index.includes('class="theme-icon"') && index.includes('aria-label="Switch to light mode"'), "The dashboard theme control must use an accessible icon-only toggle.");
