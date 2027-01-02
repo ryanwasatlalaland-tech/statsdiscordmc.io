@@ -7,6 +7,10 @@ const state = {
   track:"all",
   hotfixOnly:false,
   savedOnly:false,
+  notificationPrefs:null,
+  notificationBaseline:new Set(),
+  notificationTimer:null,
+  readerIndex:0,
   saved:new Set((()=>{try{return JSON.parse(localStorage.getItem("minecraft-changelog-saved")||"[]")}catch{return []}})())
 };
 
@@ -125,6 +129,7 @@ function makeArticle(article,index){
       <div class="article-footer">
         <span>Automatically collected from Minecraft Feedback</span>
         ${safeArticleUrl(article.url) ? `<a href="${escapeHtml(safeArticleUrl(article.url))}" target="_blank" rel="noopener noreferrer">Open original article ↗</a>` : ""}
+        <button class="read-article-link" type="button" data-read-id="${escapeHtml(article.id)}">▣ Reading view</button>
         <button class="share-article-link" type="button" data-share-id="${escapeHtml(safeId)}">↗ Share this update</button>
       </div>
     </div>`;
@@ -164,6 +169,102 @@ function renderArchiveOverview(data = {}) {
     latestLink.setAttribute("aria-disabled",String(!latest));
     latestLink.tabIndex = latest ? 0 : -1;
   }
+}
+
+
+function addVersionJump(){
+  if(byId("versionJump"))return;
+  const wrap=document.createElement("label");wrap.className="version-jump-control";
+  wrap.innerHTML='<span>Jump to version</span><select id="versionJump"><option value="">Choose a changelog…</option></select>';
+  document.querySelector(".changelog-search")?.insertAdjacentElement("afterend",wrap);
+  wrap.querySelector("select").addEventListener("change",event=>{
+    const target=event.target.value;if(!target)return;
+    state.query="";state.edition="all";state.track="all";state.hotfixOnly=false;state.savedOnly=false;
+    byId("changelogSearch").value="";byId("hotfixOnly").checked=false;
+    byId("editionFilters").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.edition==="all"));
+    byId("trackFilters").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.track==="all"));
+    byId("savedOnly")?.classList.remove("active");render();
+    const card=byId(target);if(card){card.open=true;card.scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"","#"+card.id);}
+    event.target.value="";
+  });
+}
+function populateVersionJump(){
+  const select=byId("versionJump");if(!select)return;
+  select.replaceChildren(new Option("Choose a changelog…",""));
+  [...state.articles].sort((a,b)=>new Date(b.createdAt||b.updatedAt||0)-new Date(a.createdAt||a.updatedAt||0)).forEach(article=>{
+    const safeId=String(article.id??"").replace(/[^a-zA-Z0-9_-]/g,"-");select.add(new Option(article.title,"changelog-"+safeId));
+  });
+}
+function openReader(index){
+  const articles=[...state.articles].sort((a,b)=>new Date(b.createdAt||b.updatedAt||0)-new Date(a.createdAt||a.updatedAt||0));
+  if(index<0||index>=articles.length)return;state.readerIndex=index;const article=articles[index];
+  byId("readerTitle").textContent=article.title||"Minecraft changelog";
+  byId("readerMeta").textContent=(article.edition==="java"?"Java":article.edition==="bedrock"?"Bedrock":"Minecraft")+" · "+articleDate(article)+" · "+(article.track==="snapshot"?"Snapshot":article.track==="beta_preview"?"Beta / Preview":"Release");
+  const content=byId("readerContent");content.innerHTML=sanitiseArticleHtml(article.body||"<p>No article content was returned.</p>");enhanceArticleContent(content);
+  const original=safeArticleUrl(article.url);byId("readerOriginal").hidden=!original;byId("readerOriginal").href=original||"#";
+  byId("readerPrevious").disabled=index>=articles.length-1;byId("readerNext").disabled=index<=0;byId("readerProgress").style.width="0%";content.scrollTop=0;
+  if(!byId("changelogReader").open)byId("changelogReader").showModal();
+}
+function updateReaderProgress(){const c=byId("readerContent");if(!c)return;const max=c.scrollHeight-c.clientHeight;byId("readerProgress").style.width=(max>0?Math.min(100,c.scrollTop/max*100):100)+"%";}
+function setupReader(){
+  byId("changelogList").addEventListener("click",event=>{
+    const button=event.target.closest("[data-read-id]");if(!button)return;event.preventDefault();event.stopPropagation();
+    const list=[...state.articles].sort((a,b)=>new Date(b.createdAt||b.updatedAt||0)-new Date(a.createdAt||a.updatedAt||0));
+    openReader(list.findIndex(item=>String(item.id)===button.dataset.readId));
+  });
+  byId("readerContent").addEventListener("scroll",updateReaderProgress,{passive:true});
+  byId("readerPrevious").addEventListener("click",()=>openReader(state.readerIndex+1));
+  byId("readerNext").addEventListener("click",()=>openReader(state.readerIndex-1));
+  byId("changelogReader").addEventListener("click",e=>{if(e.target===byId("changelogReader"))byId("changelogReader").close();});
+  document.querySelector("[data-close-reader]").addEventListener("click",()=>byId("changelogReader").close());
+}
+function matchesAlertEdition(article,prefs){return article.edition==="java"?prefs.java:article.edition==="bedrock"?prefs.bedrock:Boolean(prefs.java||prefs.bedrock);}
+function sendChangelogNotification(article){
+  const url=new URL(location.href);url.hash="changelog-"+String(article.id).replace(/[^a-zA-Z0-9_-]/g,"-");
+  const options={body:article.summary||"A new changelog has been added.",tag:"minecraft-changelog-"+article.id,data:{url:url.href}};
+  if("serviceWorker" in navigator)navigator.serviceWorker.ready.then(reg=>reg.showNotification(article.title||"New Minecraft update",options)).catch(()=>{});
+  else if("Notification" in window)new Notification(article.title||"New Minecraft update",options);
+}
+async function checkForNewChangelogs(){
+  if(!state.notificationPrefs||!("Notification" in window)||Notification.permission!=="granted")return;
+  try{
+    const response=await fetch(API_BASE+"/changelogs",{cache:"no-store"});if(!response.ok)return;
+    const data=await response.json(),articles=Array.isArray(data.articles)?data.articles:[];
+    const fresh=articles.filter(a=>!state.notificationBaseline.has(String(a.id))&&matchesAlertEdition(a,state.notificationPrefs));
+    articles.forEach(a=>state.notificationBaseline.add(String(a.id)));fresh.slice(0,5).forEach(sendChangelogNotification);
+    try{localStorage.setItem("minecraft-changelog-notification-baseline",JSON.stringify([...state.notificationBaseline]));}catch{}
+  }catch{}
+}
+function setupNotifications(){
+  const dialog=byId("changelogNotifyDialog");
+  byId("openChangelogNotifications").addEventListener("click",()=>dialog.showModal());
+  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+  byId("enableChangelogNotifications").addEventListener("click",async()=>{
+    const status=byId("notifyStatus");if(!("Notification" in window)){status.textContent="This browser does not support notifications.";return;}
+    try{
+      const permission=await Notification.requestPermission();
+      if(permission!=="granted"){status.textContent=permission==="denied"?"Notifications are blocked in browser settings.":"Notification permission was not granted.";return;}
+      const form=byId("notifyForm");state.notificationPrefs={java:form.elements.java.checked,bedrock:form.elements.bedrock.checked};
+      localStorage.setItem("minecraft-changelog-notification-prefs",JSON.stringify(state.notificationPrefs));
+      try{state.notificationBaseline=new Set(JSON.parse(localStorage.getItem("minecraft-changelog-notification-baseline")||"[]"));}catch{state.notificationBaseline=new Set();}
+      const response=await fetch(API_BASE+"/changelogs",{cache:"no-store"});
+      if(response.ok){const data=await response.json();(data.articles||[]).forEach(a=>state.notificationBaseline.add(String(a.id)));localStorage.setItem("minecraft-changelog-notification-baseline",JSON.stringify([...state.notificationBaseline]));}
+      if("serviceWorker" in navigator)await navigator.serviceWorker.register("./changelog-sw.js");
+      if(state.notificationTimer)clearInterval(state.notificationTimer);
+      state.notificationTimer=setInterval(checkForNewChangelogs,300000);
+      status.textContent="Enabled. New matching updates are checked every 5 minutes while this page is open.";
+      byId("enableChangelogNotifications").textContent="Notifications enabled";
+    }catch{status.textContent="Could not enable notifications. Please try again.";}
+  });
+  try{
+    const saved=JSON.parse(localStorage.getItem("minecraft-changelog-notification-prefs")||"null");
+    if(saved&&("Notification" in window)&&Notification.permission==="granted"){
+      state.notificationPrefs=saved;state.notificationBaseline=new Set(JSON.parse(localStorage.getItem("minecraft-changelog-notification-baseline")||"[]"));
+      if("serviceWorker" in navigator)navigator.serviceWorker.register("./changelog-sw.js").catch(()=>{});
+      state.notificationTimer=setInterval(checkForNewChangelogs,300000);
+      byId("notifyStatus").textContent="Notifications are enabled on this device.";byId("enableChangelogNotifications").textContent="Notifications enabled";
+    }
+  }catch{}
 }
 
 function render(){
@@ -227,6 +328,7 @@ async function load(){
     renderArchiveOverview(data);
     addSavedFilter();
     addVersionCompare();populateVersionCompare();
+    addVersionJump();populateVersionJump();
     render();
   }catch(error){
     errorBox.textContent = error.message || "Unable to load changelogs.";
@@ -383,6 +485,8 @@ byId("themeToggle").addEventListener("click",()=>{
 });
 
 setTheme(document.documentElement.dataset.theme || "dark");
+setupReader();
+setupNotifications();
 load();
 
 
