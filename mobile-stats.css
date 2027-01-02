@@ -238,3 +238,18 @@
 @media(prefers-reduced-motion:reduce){
   body.analytics-page .stats article{transition:none!important}
 }
+
+
+/* Mobile figures: retain pixel labels, prioritise clear, stable numerals. */
+@media(max-width:760px){
+  body.analytics-page .stats article>strong{
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;
+    font-weight:850!important;
+    letter-spacing:-.045em!important;
+    font-variant-numeric:tabular-nums lining-nums!important;
+    line-height:1.12!important;
+    text-shadow:1px 2px 0 #172719,0 0 1px rgba(0,0,0,.35)!important;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+}
