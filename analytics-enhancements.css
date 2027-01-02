@@ -502,3 +502,32 @@ html[data-theme="light"] .analytics-page .stats article{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
+
+
+/* Animated Minecraft resource cards: staggered block-in entrance and a small pixel glint on hover. */
+.analytics-page .stats article{
+  opacity:0;
+  translate:0 12px;
+  animation:stat-block-arrive .52s cubic-bezier(.2,.75,.25,1) forwards;
+  will-change:opacity,translate;
+}
+.analytics-page .stats article:nth-child(1){animation-delay:.04s}
+.analytics-page .stats article:nth-child(2){animation-delay:.10s}
+.analytics-page .stats article:nth-child(3){animation-delay:.16s}
+.analytics-page .stats article:nth-child(4){animation-delay:.22s}
+.analytics-page .stats article:nth-child(5){animation-delay:.28s}
+.analytics-page .stats article:nth-child(6){animation-delay:.34s}
+.analytics-page .stats article:nth-child(7){animation-delay:.40s}
+.analytics-page .stats article:nth-child(8){animation-delay:.46s}
+.analytics-page .stats article:nth-child(9){animation-delay:.52s}
+.analytics-page .stats article:before{background-size:200% 100%;transition:background-position .35s ease,filter .35s ease}
+.analytics-page .stats article:hover:before{background-position:100% 0;filter:brightness(1.3)}
+.analytics-page .stats article:hover{box-shadow:inset 0 0 0 2px rgba(255,236,170,.18),0 6px 0 #17251a,0 13px 24px rgba(0,0,0,.3),0 0 18px color-mix(in srgb,var(--stat-accent,#70c34c) 22%,transparent)!important}
+@keyframes stat-block-arrive{
+  from{opacity:0;translate:0 12px}
+  to{opacity:1;translate:0 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .analytics-page .stats article{opacity:1;translate:none;animation:none!important;will-change:auto}
+  .analytics-page .stats article:before{transition:none!important}
+}
