@@ -73,6 +73,7 @@ const shareCard = read("share-card.js");
 for (const feature of ["statsShareCanvas", "discord-stats-updated", "downloadStatsCard", "shareStatsCard", "toBlob", "navigator.share", "TOTAL MEMBERS", "GROWTH · 24 HOURS"]) {
   assert.ok(shareCard.includes(feature), `Missing shareable dashboard card feature: ${feature}`);
 }
+assert.ok(index.includes('id="refreshButton"') && index.indexOf('id="refreshButton"') < index.indexOf('id="themeToggle"') && index.slice(index.indexOf('class="mobile-utility-bar"'), index.indexOf('class="mobile-sidebar-backdrop"')).includes('id="refreshButton"'), "Refresh data must sit in the floating utility bar alongside the theme toggle.");
 assert.ok(index.includes('id="openHistoryFromHeader"') && index.includes('data-open-history'), "Count history must have a top-level header launcher.");
 assert.ok(!index.includes("page-history-launcher"), "Count history must not remain as a bottom-of-page launcher.");
 assert.ok(index.includes("statsShareCanvas") && index.includes('id="statsShareDialog"') && index.includes('id="openStatsShareDialog"'), "The share card must open from a top-level button into its own modal.");
