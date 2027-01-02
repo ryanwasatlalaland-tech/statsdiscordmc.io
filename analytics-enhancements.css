@@ -304,3 +304,52 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){
   .analytics-page .unified-nav a{transition:none}
 }
+
+
+/* Mobile hamburger menu: the desktop sidebar becomes an off-canvas drawer. */
+.mobile-menu-toggle,.mobile-sidebar-backdrop{display:none}
+@media(max-width:920px){
+  .mobile-menu-toggle{
+    position:fixed;top:12px;left:12px;z-index:132;display:flex;align-items:center;gap:10px;
+    min-height:46px;padding:0 14px;border:1px solid rgba(139,205,112,.58);border-radius:12px;
+    background:linear-gradient(180deg,#294b30,#172b20);color:#f3ffe9;
+    box-shadow:0 7px 22px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.12);
+    font:800 10px/1 "DM Sans",sans-serif;letter-spacing:.12em;cursor:pointer;
+  }
+  .mobile-menu-bars{display:grid;gap:4px;width:17px}
+  .mobile-menu-bars i{display:block;width:17px;height:2px;border-radius:2px;background:#d9ffc2;transition:transform .18s,opacity .18s}
+  .mobile-menu-toggle[aria-expanded="true"] .mobile-menu-bars i:first-child{transform:translateY(6px) rotate(45deg)}
+  .mobile-menu-toggle[aria-expanded="true"] .mobile-menu-bars i:nth-child(2){opacity:0}
+  .mobile-menu-toggle[aria-expanded="true"] .mobile-menu-bars i:last-child{transform:translateY(-6px) rotate(-45deg)}
+  .mobile-sidebar-backdrop:not([hidden]){
+    position:fixed;inset:0;z-index:128;display:block;width:100%;height:100%;
+    border:0;background:rgba(3,9,6,.68);backdrop-filter:blur(4px);
+  }
+  .analytics-page .shell>aside.unified-sidebar{
+    position:fixed!important;inset:0 auto 0 0!important;z-index:130!important;
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    width:min(340px,88vw)!important;height:100dvh!important;max-height:100dvh!important;
+    overflow-y:auto!important;overscroll-behavior:contain;padding:76px 15px 18px!important;
+    background:linear-gradient(180deg,#17251c 0%,#101914 100%)!important;
+    border-right:2px solid rgba(119,190,87,.42);box-shadow:18px 0 55px rgba(0,0,0,.42);
+    transform:translateX(-110%);visibility:hidden;transition:transform .24s ease,visibility .24s;
+  }
+  .analytics-page .shell>aside.unified-sidebar.mobile-sidebar-open{transform:translateX(0);visibility:visible}
+  .analytics-page .unified-sidebar .minecraft-brand{margin-bottom:18px}
+  .analytics-page .unified-sidebar .minecraft-nav{display:grid!important;grid-template-columns:1fr!important}
+  .analytics-page .unified-sidebar .minecraft-nav a{min-height:44px}
+  .analytics-page .unified-sidebar .rivalry-race{flex:0 0 auto}
+  .analytics-page .unified-sidebar .sidebar-bottom{margin-top:auto;padding-top:16px}
+  .analytics-page .unified-sidebar .status-card div,.analytics-page .unified-sidebar .theme-toggle>span{display:block!important}
+  .analytics-page .unified-sidebar .theme-toggle{width:100%;justify-content:space-between}
+  .analytics-page .shell>main{padding-top:76px!important}
+  .analytics-page .mobile-nav{display:none!important}
+  body.mobile-menu-active{overflow:hidden}
+}
+@media(max-width:420px){
+  .analytics-page .shell>aside.unified-sidebar{width:min(320px,90vw)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .analytics-page .shell>aside.unified-sidebar{transition:none!important}
+  .mobile-menu-bars i{transition:none!important}
+}
