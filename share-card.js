@@ -129,7 +129,7 @@
     ctx.fillRect(1128,598,34,4);ctx.fillRect(1158,568,4,34);
     ctx.textAlign="center";ctx.textBaseline="middle";
 
-    fitText("MINECRAFT COMMUNITY",600,91,980,16,"#c9ed9e",\'"Press Start 2P", monospace\',700);
+    fitText("MINECRAFT DISCORD",600,91,980,16,"#c9ed9e","Press Start 2P",700);
     fitText(data.serverName,600,143,980,38,"#fff8df",\'"Manrope", system-ui, sans-serif\',800);
     ctx.fillStyle="rgba(147,207,111,.42)";ctx.fillRect(104,179,992,2);
     ctx.fillStyle="rgba(113,194,79,.12)";ctx.fillRect(104,184,992,1);
