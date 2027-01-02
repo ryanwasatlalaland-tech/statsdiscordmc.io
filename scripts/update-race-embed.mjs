@@ -4,25 +4,23 @@ import path from "node:path";
 const minecraftInvite = process.env.DISCORD_INVITE?.trim();
 const webhookInput = process.env.DISCORD_RACE_WEBHOOK_URL?.trim();
 if (!minecraftInvite) throw new Error("DISCORD_INVITE is missing.");
-if (!webhookInput) throw new Error("DISCORD_RACE_WEBHOOK_URL is missing. Add it as a GitHub Actions secret.");
+if (!webhookInput) throw new Error("DISCORD_RACE_WEBHOOK_URL is missing.");
 
 const inviteCode = value => value
-  .replace(/^Value:\\s*/i, "")
-  .replace(/^https?:\\/\\/(www\\.)?(discord\\.gg|discord(app)?\\.com\\/invite)\\//i, "")
+  .replace(/^Value:\s*/i, "")
+  .replace(/^https?:\/\/(www\.)?(discord\.gg|discord(app)?\.com\/invite)\//i, "")
   .split(/[/?#]/)[0];
 
 const fetchJson = async (url, options = {}) => {
   const response = await fetch(url, { ...options, signal: AbortSignal.timeout(15000) });
-  if (!response.ok) {
-    const detail = (await response.text()).slice(0, 300);
-    throw new Error(`Request failed (${response.status}): ${detail}`);
-  }
+  if (!response.ok) throw new Error(\`Request failed (\${response.status}): \${(await response.text()).slice(0, 300)}\`);
   return response.json();
 };
 
 const minecraftCode = inviteCode(minecraftInvite);
+if (!minecraftCode) throw new Error("Could not extract the Minecraft Discord invite code.");
 const [minecraft, marvel] = await Promise.all([
-  fetchJson(`https://discord.com/api/v10/invites/${encodeURIComponent(minecraftCode)}?with_counts=true`),
+  fetchJson(\`https://discord.com/api/v10/invites/\${encodeURIComponent(minecraftCode)}?with_counts=true\`),
   fetchJson("https://discord.com/api/v10/invites/marvelrivals?with_counts=true")
 ]);
 
@@ -34,16 +32,15 @@ if (!Number.isFinite(minecraftCount) || !Number.isFinite(marvelCount) || minecra
 
 const gap = Math.abs(marvelCount - minecraftCount);
 const caughtUp = minecraftCount >= marvelCount;
-const progress = caughtUp ? 100 : Math.max(0, Math.min(100, (minecraftCount / marvelCount) * 100));
-const barWidth = 14;
-const filled = Math.round((progress / 100) * barWidth);
-const bar = "🟩".repeat(filled) + "⬛".repeat(barWidth - filled);
+const progress = caughtUp ? 100 : Math.max(0, Math.min(100, minecraftCount / marvelCount * 100));
+const filled = Math.round(progress / 100 * 14);
+const bar = "🟩".repeat(filled) + "⬛".repeat(14 - filled);
 const format = value => Math.round(value).toLocaleString("en-GB");
 const iconUrl = invite => {
   const guild = invite.guild;
   if (!guild?.id || !guild.icon) return null;
   const extension = guild.icon.startsWith("a_") ? "gif" : "png";
-  return `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.${extension}?size=128`;
+  return \`https://cdn.discordapp.com/icons/\${guild.id}/\${guild.icon}.\${extension}?size=128\`;
 };
 const minecraftIcon = iconUrl(minecraft);
 const marvelIcon = iconUrl(marvel);
@@ -55,26 +52,23 @@ const embed = {
   url: raceUrl,
   description: caughtUp
     ? "🏆 **Minecraft has caught up and taken the lead!**"
-    : `**Minecraft progress to the lead**\\n${bar} **${progress.toFixed(2)}%**`,
+    : \`**Minecraft progress to the lead**\n\${bar} **\${progress.toFixed(2)}%**\`,
   color: caughtUp ? 0x65c466 : 0x55a84f,
   fields: [
-    { name: "⛏️ Minecraft", value: `**${format(minecraftCount)}** members`, inline: true },
-    { name: "🦸 Marvel Rivals", value: `**${format(marvelCount)}** members`, inline: true },
-    { name: caughtUp ? "Lead" : "Members to catch", value: `**${format(gap)}**`, inline: true },
-    { name: "Race progress", value: `**${progress.toFixed(2)}%**`, inline: true }
+    { name: "⛏️ Minecraft", value: \`**\${format(minecraftCount)}** members\`, inline: true },
+    { name: "🦸 Marvel Rivals", value: \`**\${format(marvelCount)}** members\`, inline: true },
+    { name: caughtUp ? "Lead" : "Members to catch", value: \`**\${format(gap)}**\`, inline: true },
+    { name: "Race progress", value: \`**\${progress.toFixed(2)}%**\`, inline: true }
   ],
-  thumbnail: marvelIcon ? { url: marvelIcon } : undefined,
-  author: {
-    name: "THE OVERWORLD RACE",
-    ...(minecraftIcon ? { icon_url: minecraftIcon } : {})
-  },
+  ...(marvelIcon ? { thumbnail: { url: marvelIcon } } : {}),
+  author: { name: "THE OVERWORLD RACE", ...(minecraftIcon ? { icon_url: minecraftIcon } : {}) },
   footer: { text: "Live race • Refreshes every 5 minutes" },
   timestamp: now.toISOString()
 };
 
 const webhookUrl = new URL(webhookInput);
 if (!["discord.com", "discordapp.com", "canary.discord.com", "ptb.discord.com"].includes(webhookUrl.hostname)
-  || !/^\\/api\\/webhooks\\/\\d+\\//.test(webhookUrl.pathname)) {
+  || !/^\/api\/webhooks\/\d+\//.test(webhookUrl.pathname)) {
   throw new Error("DISCORD_RACE_WEBHOOK_URL must be a Discord webhook URL.");
 }
 
@@ -86,35 +80,34 @@ try {
 } catch {}
 
 const payload = JSON.stringify({ embeds: [embed], allowed_mentions: { parse: [] } });
-let result;
 if (messageId) {
   const editUrl = new URL(webhookUrl);
-  editUrl.pathname = `${editUrl.pathname.replace(/\\/$/, "")}/messages/${encodeURIComponent(messageId)}`;
-  result = await fetch(editUrl, {
+  editUrl.pathname = \`\${editUrl.pathname.replace(/\/$/, "")}/messages/\${encodeURIComponent(messageId)}\`;
+  const edited = await fetch(editUrl, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: payload,
     signal: AbortSignal.timeout(15000)
   });
-  if (result.status === 404) messageId = null;
-  else if (!result.ok) throw new Error(`Could not update race embed (${result.status}): ${(await result.text()).slice(0, 300)}`);
+  if (edited.status === 404) messageId = null;
+  else if (!edited.ok) throw new Error(\`Could not update race embed (\${edited.status}): \${(await edited.text()).slice(0, 300)}\`);
 }
 
 if (!messageId) {
   const postUrl = new URL(webhookUrl);
   postUrl.searchParams.set("wait", "true");
-  result = await fetch(postUrl, {
+  const createdResponse = await fetch(postUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: payload,
     signal: AbortSignal.timeout(15000)
   });
-  if (!result.ok) throw new Error(`Could not create race embed (${result.status}): ${(await result.text()).slice(0, 300)}`);
-  const created = await result.json();
-  if (!created.id) throw new Error("Discord created the webhook message but did not return its message ID.");
+  if (!createdResponse.ok) throw new Error(\`Could not create race embed (\${createdResponse.status}): \${(await createdResponse.text()).slice(0, 300)}\`);
+  const created = await createdResponse.json();
+  if (!created.id) throw new Error("Discord did not return the new message ID.");
   messageId = created.id;
 }
 
 await fs.mkdir(path.dirname(statePath), { recursive: true });
-await fs.writeFile(statePath, JSON.stringify({ messageId, updatedAt: now.toISOString() }, null, 2) + "\\n");
-console.log(`Race embed updated: Minecraft ${format(minecraftCount)} vs Marvel Rivals ${format(marvelCount)} (gap ${format(gap)}).`);
+await fs.writeFile(statePath, JSON.stringify({ messageId, updatedAt: now.toISOString() }, null, 2) + "\n");
+console.log(\`Race embed updated: Minecraft \${format(minecraftCount)} vs Marvel Rivals \${format(marvelCount)} (gap \${format(gap)}).\`);
