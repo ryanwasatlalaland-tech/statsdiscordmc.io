@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 const read = path => fs.readFileSync(path, "utf8");
 const index = read("index.html");
+assert.ok(index.includes('class="worker-diagnostics-section" id="diagnostics"') && index.includes("worker-diagnostics-grid") && read("analytics-enhancements.css").includes(".worker-diagnostics-section{display:block!important"), "Worker diagnostics must use a dedicated full-width layout rather than the old two-column slot.");
 assert.ok(index.includes('id="openInviteDetails"') && index.includes('id="inviteDetailsDialog"') && index.includes('id="inviteCode"') && !index.includes('<h2>Invite details</h2><p>The Discord server source being monitored'), "Invite details must be moved into a modal launched from the invite button.");
 assert.ok(read("invite-details.js").includes("showModal") && read("invite-details.js").includes("data-close-invite-details"), "Invite details modal must support opening and closing.");
 const racePage = read("race.html");
