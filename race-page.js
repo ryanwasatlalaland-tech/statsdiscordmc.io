@@ -587,6 +587,7 @@
     byId("rivalryCreeper")?.addEventListener("click",triggerSecretInteraction);
     byId("raceShareButton")?.addEventListener("click",copyRaceLink);
     byId("raceEmbedSetupButton")?.addEventListener("click",openEmbedSetup);
+    if(window.location.hash==="#discord-setup")openEmbedSetup();
     byId("raceEmbedSetup")?.querySelectorAll("[data-close-embed-setup]").forEach(button=>button.addEventListener("click",closeEmbedSetup));
     byId("raceRefreshButton")?.addEventListener("click",()=>refreshRaceData(true));
     byId("raceShareCardButton")?.addEventListener("click",downloadShareCard);
