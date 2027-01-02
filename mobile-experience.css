@@ -1,0 +1,233 @@
+/* ==========================================================
+   MOBILE-FIRST EXPERIENCE
+   A distinct touch-first presentation for the dashboard,
+   changelog library and live race — desktop remains untouched.
+   ========================================================== */
+@media (max-width: 920px) {
+  html { scroll-padding-top: 76px; }
+  body.minecraft-page { -webkit-text-size-adjust: 100%; }
+  body.mobile-menu-active { overflow: hidden; touch-action: none; }
+
+  /* Shared compact app bar + full-height navigation drawer */
+  .mobile-menu-toggle {
+    position: fixed; top: max(10px,env(safe-area-inset-top)); left: 12px; z-index: 132;
+    display: inline-flex; align-items: center; gap: 10px; min-height: 46px;
+    padding: 0 14px; border: 1px solid rgba(166,224,125,.55); border-radius: 14px;
+    background: linear-gradient(180deg,#315b36,#183020); color: #f4ffe9;
+    box-shadow: 0 8px 24px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.14);
+    font: 900 10px/1 "DM Sans",sans-serif; letter-spacing: .12em; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-menu-bars { display:grid; gap:4px; width:17px; }
+  .mobile-menu-bars i { display:block; width:17px; height:2px; border-radius:2px; background:#ddffc5; transition:transform .18s,opacity .18s; }
+  .mobile-menu-toggle[aria-expanded="true"] .mobile-menu-bars i:first-child { transform:translateY(6px) rotate(45deg); }
+  .mobile-menu-toggle[aria-expanded="true"] .mobile-menu-bars i:nth-child(2) { opacity:0; }
+  .mobile-menu-toggle[aria-expanded="true"] .mobile-menu-bars i:last-child { transform:translateY(-6px) rotate(-45deg); }
+  .mobile-sidebar-backdrop:not([hidden]) { position:fixed; inset:0; z-index:128; display:block; width:100%; height:100%; border:0; background:rgba(3,9,6,.72); backdrop-filter:blur(5px); }
+  .analytics-page .shell>aside.unified-sidebar,
+  .changelog-page .shell>aside.unified-sidebar {
+    position:fixed!important; inset:0 auto 0 0!important; z-index:130!important;
+    display:flex!important; flex-direction:column!important; align-items:stretch!important;
+    width:min(350px,89vw)!important; height:100dvh!important; max-height:100dvh!important;
+    overflow-y:auto!important; overscroll-behavior:contain;
+    padding: max(76px,calc(env(safe-area-inset-top) + 66px)) 16px max(20px,env(safe-area-inset-bottom))!important;
+    background:linear-gradient(180deg,#1b2b20 0%,#101914 100%)!important;
+    border-right:2px solid rgba(119,190,87,.42); box-shadow:18px 0 55px rgba(0,0,0,.46);
+    transform:translateX(-110%); visibility:hidden; transition:transform .24s ease,visibility .24s;
+  }
+  .analytics-page .shell>aside.unified-sidebar.mobile-sidebar-open,
+  .changelog-page .shell>aside.unified-sidebar.mobile-sidebar-open { transform:translateX(0); visibility:visible; }
+  .unified-sidebar .minecraft-brand { margin-bottom:18px; }
+  .unified-sidebar .minecraft-nav { display:grid!important; grid-template-columns:1fr!important; gap:6px!important; }
+  .unified-sidebar .minecraft-nav a { min-height:48px; padding:9px 12px; font-size:13px; }
+  .unified-sidebar .rivalry-race { flex:0 0 auto; margin-top:18px; }
+  .unified-sidebar .sidebar-bottom { margin-top:auto; padding-top:18px; }
+  .unified-sidebar .status-card div,.unified-sidebar .theme-toggle>span { display:block!important; }
+  .unified-sidebar .theme-toggle { width:100%; justify-content:space-between; min-height:46px; }
+  .analytics-page .shell>main,.changelog-page .shell>.changelog-main { padding-top:78px!important; }
+  .analytics-page .mobile-nav,.changelog-page .mobile-nav {
+    position:fixed; z-index:90; left:10px; right:10px;
+    bottom:calc(8px + env(safe-area-inset-bottom)); display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px;
+    padding:7px; border:1px solid rgba(157,201,139,.25); border-radius:18px;
+    background:rgba(17,27,21,.94); box-shadow:0 12px 36px rgba(0,0,0,.42);
+    backdrop-filter:blur(18px);
+  }
+  .mobile-nav a { display:grid; place-items:center; align-content:center; gap:3px; min-width:0; min-height:52px; border-radius:12px; color:#aebfae; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+  .mobile-nav a.active { background:linear-gradient(180deg,rgba(104,177,73,.3),rgba(104,177,73,.1)); color:#e9ffd6; box-shadow:inset 0 0 0 1px rgba(166,224,125,.22); }
+  .mobile-nav span { font-size:19px; line-height:1; }
+  .mobile-nav small { font-size:9px; font-weight:850; letter-spacing:.01em; white-space:nowrap; }
+
+  /* Dashboard: glanceable command centre, not a squeezed desktop grid */
+  .analytics-page .shell>main { width:100%; min-width:0; padding:82px 14px calc(105px + env(safe-area-inset-bottom))!important; }
+  .analytics-page .page-actions { display:flex; flex-direction:column; align-items:stretch; gap:14px; margin-bottom:16px; }
+  .analytics-page .page-actions h1 { max-width:13ch; font-size:clamp(29px,8.5vw,39px); line-height:1.02; letter-spacing:-.055em; }
+  .analytics-page .page-actions>div:first-child p:last-child { max-width:38ch; font-size:13px; line-height:1.55; }
+  .analytics-page .header-actions { display:grid; grid-template-columns:1fr 1fr; gap:9px; width:100%; margin:0; }
+  .analytics-page .header-actions>* { min-width:0; }
+  .analytics-page .header-actions .mc-button { min-height:46px; padding:10px 9px; font-size:11px; justify-content:center; }
+  .analytics-page .server-hero { overflow:hidden; border-radius:18px; }
+  .analytics-page .server-banner { height:116px; }
+  .analytics-page .server-hero-content { display:grid; grid-template-columns:68px minmax(0,1fr); gap:12px; padding:0 14px 16px; margin-top:-34px; }
+  .analytics-page .server-icon-wrap,.analytics-page .server-icon,.analytics-page .server-icon-fallback { width:68px; height:68px; }
+  .analytics-page .server-identity { min-width:0; padding-top:37px; }
+  .analytics-page .server-identity h2 { font-size:19px; line-height:1.1; overflow-wrap:anywhere; }
+  .analytics-page .server-identity #serverMeta { font-size:10px; line-height:1.4; overflow-wrap:anywhere; }
+  .analytics-page .server-identity .server-description { font-size:11px; line-height:1.45; }
+  .analytics-page .hero-counts { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .analytics-page .hero-counts>div { min-width:0; padding:12px; border-radius:12px; background:rgba(5,17,10,.45); }
+  .analytics-page .hero-counts strong { font-size:clamp(23px,7vw,30px); }
+  .analytics-page .server-hero .invite-button { grid-column:1/-1; width:100%; min-height:46px; margin:0; justify-content:center; }
+  .analytics-page .status-banner { display:grid; grid-template-columns:1fr auto; gap:12px; padding:13px; border-radius:14px; }
+  .analytics-page .status-milestone { grid-column:1/-1; }
+  .analytics-page .status-age { max-width:110px; text-align:right; font-size:10px; }
+  .analytics-page .range-bar { position:sticky; top:8px; z-index:35; display:block; margin:14px -2px; padding:10px; border-radius:14px; box-shadow:0 8px 22px rgba(0,0,0,.16); backdrop-filter:blur(14px); }
+  .analytics-page .range-bar>span { display:block; margin:0 0 8px; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.12em; }
+  .analytics-page .range-buttons { display:flex; width:100%; flex-wrap:nowrap; gap:5px; overflow-x:auto; scrollbar-width:none; }
+  .analytics-page .range-buttons::-webkit-scrollbar { display:none; }
+  .analytics-page .range-buttons button { flex:1 0 42px; min-height:40px; padding:0 7px; border-radius:9px; font-size:10px; }
+  .analytics-page .stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:9px; }
+  .analytics-page .stats article { display:flex; min-width:0; min-height:126px; flex-direction:column; justify-content:space-between; gap:7px; padding:13px!important; border-radius:14px; }
+  .analytics-page .stats article>span { font-size:10px!important; line-height:1.3; }
+  .analytics-page .stats article>strong { font-size:clamp(23px,6.5vw,30px)!important; line-height:1; overflow-wrap:anywhere; }
+  .analytics-page .stats article>small { font-size:9px!important; line-height:1.35; }
+  .analytics-page .panel,.analytics-page .stats-share-section { margin-top:14px; padding:16px!important; border-radius:16px; }
+  .analytics-page .panel-head { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+  .analytics-page .panel-head h2,.analytics-page .stats-share-heading h2 { font-size:19px; line-height:1.15; }
+  .analytics-page .panel-head p,.analytics-page .stats-share-heading p { font-size:11px; line-height:1.5; }
+  .analytics-page .member-chart-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+  .analytics-page .member-chart-summary>div { min-width:0; padding:10px 7px; border-radius:10px; }
+  .analytics-page .member-chart-summary span { font-size:9px; }
+  .analytics-page .member-chart-summary strong { font-size:clamp(14px,4.5vw,18px); overflow-wrap:anywhere; }
+  .analytics-page .member-chart-guide { display:flex; flex-wrap:wrap; gap:8px 12px; font-size:10px; }
+  .analytics-page .member-chart-guide small { flex-basis:100%; font-size:10px; line-height:1.45; }
+  .analytics-page .chart-wrap,.analytics-page .chart-wrap.donut { height:260px; min-height:230px; }
+  .analytics-page .chart-wrap.large { height:300px; min-height:270px; }
+  .analytics-page .grid,.analytics-page .grid.lower { display:grid; grid-template-columns:1fr; gap:12px; }
+  .analytics-page .grid .panel { margin:0; min-width:0; }
+  .analytics-page .heatmap-scroll { margin:0 -4px; }
+  .analytics-page .summary dl div { align-items:flex-start; gap:14px; padding:12px 0; }
+  .analytics-page .summary dt,.analytics-page .summary dd { font-size:11px; }
+  .analytics-page .summary dd { max-width:58%; overflow-wrap:anywhere; }
+  .analytics-page .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:12px; }
+  .analytics-page table { min-width:620px; font-size:11px; }
+  .analytics-page th,.analytics-page td { padding:12px 10px; }
+  .analytics-page .stats-share-heading { display:grid; gap:14px; }
+  .analytics-page .stats-share-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .analytics-page .stats-share-actions button { min-height:46px; padding:8px; font-size:10px; }
+  .analytics-page .stats-share-preview { margin-inline:-5px; overflow:hidden; border-radius:10px; }
+  .analytics-page .stats-share-preview canvas { display:block; width:100%; height:auto; }
+  .analytics-page .stats-share-status { font-size:11px; line-height:1.5; }
+  .analytics-page footer { margin-top:18px; padding:16px 8px; font-size:10px; }
+
+  /* Changelog library: thumb-sized filters, sticky shelf, readable release cards */
+  .changelog-page .shell>.changelog-main { width:100%; min-width:0; padding:82px 14px calc(105px + env(safe-area-inset-bottom))!important; }
+  .changelog-page .changelog-heading { display:grid; gap:14px; padding-bottom:16px; }
+  .changelog-page .changelog-heading h1 { max-width:14ch; font-size:clamp(28px,8vw,37px); line-height:1.04; }
+  .changelog-page .changelog-heading>div:first-child>p:last-child { font-size:12px; line-height:1.5; }
+  .changelog-page .source-links { display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; }
+  .changelog-page .source-links .source-button { min-height:46px; padding:9px 8px; font-size:10px; line-height:1.3; }
+  .changelog-page .archive-intro { min-height:0; padding:17px; border-radius:15px; }
+  .changelog-page .archive-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .changelog-page .archive-stats>* { min-width:0; }
+  .changelog-page .archive-guide { padding:12px; font-size:11px; line-height:1.5; }
+  .changelog-page .changelog-toolbar { position:sticky; top:8px; z-index:40; display:grid; grid-template-columns:1fr; gap:10px; max-height:58vh; overflow-y:auto; padding:12px; border-radius:15px; box-shadow:0 10px 28px rgba(0,0,0,.26); backdrop-filter:blur(16px); }
+  .changelog-page .changelog-toolbar .filter-stack { min-width:0; gap:7px; }
+  .changelog-page .changelog-toolbar .filter-row { display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; padding:2px 1px 7px; scrollbar-width:none; }
+  .changelog-page .changelog-toolbar .filter-row::-webkit-scrollbar { display:none; }
+  .changelog-page .changelog-toolbar .filter-row button { flex:0 0 auto; min-height:40px; padding:0 12px; border-radius:10px; font-size:10px; white-space:nowrap; }
+  .changelog-page .changelog-toolbar label,.changelog-page .changelog-toolbar .hotfix-toggle { min-height:42px; }
+  .changelog-page .changelog-toolbar select,.changelog-page .changelog-toolbar input { min-height:44px; font-size:16px; }
+  .changelog-page .collapse-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .changelog-page .collapse-actions button { min-height:42px; }
+  .changelog-page .changelog-status { display:grid; gap:5px; padding:12px; border-radius:12px; }
+  .changelog-page .changelog-list { display:grid; gap:12px; }
+  .changelog-page .changelog-card { border-radius:14px; overflow:hidden; }
+  .changelog-page .changelog-card>summary { display:grid; gap:10px; padding:15px!important; min-height:0; }
+  .changelog-page .changelog-card>summary h2 { font-size:17px; line-height:1.25; }
+  .changelog-page .changelog-card>summary p { font-size:11px; line-height:1.45; }
+  .changelog-page .changelog-summary-meta { display:flex; flex-wrap:wrap; gap:6px 10px; font-size:10px; }
+  .changelog-page .changelog-body-wrap { padding:14px!important; }
+  .changelog-page .changelog-body-wrap :is(p,li) { font-size:13px; line-height:1.65; }
+  .changelog-page .changelog-body-wrap img { max-width:100%; height:auto; }
+  .changelog-page .changelog-body-wrap pre { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .changelog-page footer { margin-top:18px; padding:16px 8px; }
+
+  /* The live race has its own game HUD and vertically stacked cards */
+  .race-page { padding:0; overflow-x:hidden; }
+  .race-page-shell { width:100%; max-width:none; padding:0 13px 36px; }
+  .race-page-header { position:sticky; top:0; z-index:60; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px; margin:0 -13px 16px; padding:calc(10px + env(safe-area-inset-top)) 13px 10px; background:rgba(13,24,18,.88); border-bottom:1px solid rgba(183,224,154,.18); backdrop-filter:blur(16px); }
+  .race-page-header .race-back-link { min-height:40px; display:inline-flex; align-items:center; padding:0 11px; font-size:10px; }
+  .race-header-status { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+  .race-header-status>* { min-height:34px; display:inline-flex; align-items:center; padding:7px 9px; font-size:8px; }
+  .race-page-hero { padding-top:4px; }
+  .race-page-kicker { font-size:8px; letter-spacing:.1em; }
+  .race-page-hero h1 { font-size:clamp(27px,8vw,42px); line-height:1.04; letter-spacing:-.04em; }
+  .race-page-intro { max-width:38ch; font-size:12px; line-height:1.55; }
+  .race-page-card { margin:16px -2px 0; padding:13px; border-radius:17px; }
+  .race-page-contestants { display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:9px; }
+  .race-page-side-label { min-width:0; font-size:9px; }
+  .race-page-versus { flex:0 0 auto; font-size:10px; }
+  .race-page-race { padding:14px 11px; border-radius:13px; }
+  .race-page-race .rivalry-race-title { font-size:13px; line-height:1.3; }
+  .race-page-race .rivalry-track { height:58px; margin:12px 0 10px; }
+  .race-page-race .rivalry-creeper,.race-page-race .rivalry-target { width:43px; height:43px; }
+  .race-page-race .rivalry-race-status { font-size:12px; line-height:1.4; }
+  .race-page-race .rivalry-counts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .race-page-race .rivalry-counts>div { min-width:0; padding:11px 8px; border-radius:10px; }
+  .race-page-race .rivalry-counts span { font-size:9px; line-height:1.3; }
+  .race-page-race .rivalry-counts strong { font-size:clamp(18px,5.5vw,25px); overflow-wrap:anywhere; }
+  .race-live-details { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .race-detail-card { min-width:0; padding:12px 10px; border-radius:12px; }
+  .race-detail-card>strong { font-size:clamp(17px,5vw,23px); overflow-wrap:anywhere; }
+  .race-feature-grid { display:grid; grid-template-columns:1fr; gap:11px; margin-top:13px; }
+  .race-panel { min-width:0; padding:14px; border-radius:14px; }
+  .race-panel-heading h2 { font-size:18px; }
+  .race-panel-footnote,.race-forecast { font-size:11px; line-height:1.55; }
+  .race-chart-panel canvas { max-width:100%; }
+  .race-record-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .race-record-grid>div { min-width:0; padding:11px 9px; }
+  .race-record-grid strong { overflow-wrap:anywhere; }
+  .race-achievements { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .race-achievement { min-width:0; }
+  .race-page-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .race-page-actions button { min-width:0; min-height:46px; padding:10px 8px; font-size:10px; }
+  .race-page-note,.race-page-footnote { font-size:10px; line-height:1.5; }
+  .race-page-footer { display:grid; gap:12px; font-size:10px; line-height:1.5; }
+  .race-page-footer .race-portal-link { min-height:44px; justify-content:center; }
+  .race-embed-setup { padding:8px; }
+  .race-embed-dialog { width:100%; max-height:calc(100dvh - 16px); padding:22px 16px; border-radius:15px; }
+  .race-embed-steps { gap:13px; }
+  .race-embed-steps span { font-size:12px; line-height:1.6; }
+  .race-secret-toast { left:12px; right:12px; bottom:calc(14px + env(safe-area-inset-bottom)); width:auto; text-align:center; }
+}
+@media (max-width: 520px) {
+  .analytics-page .stats { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  .analytics-page .stats article { min-height:118px; }
+  .analytics-page .status-banner { grid-template-columns:1fr; }
+  .analytics-page .status-age { max-width:none; text-align:left; }
+  .changelog-page .source-links { grid-template-columns:1fr 1fr; }
+  .changelog-page .archive-stats { grid-template-columns:1fr 1fr; }
+  .race-page-header { align-items:flex-start; }
+  .race-header-status { max-width:56%; }
+  .race-page-race .rivalry-counts strong { font-size:19px; }
+  .race-live-details { grid-template-columns:1fr 1fr; }
+}
+@media (max-width: 380px) {
+  .analytics-page .shell>main,.changelog-page .shell>.changelog-main { padding-inline:10px!important; }
+  .analytics-page .stats article { padding:11px!important; }
+  .analytics-page .stats article>strong { font-size:22px!important; }
+  .mobile-nav { left:6px; right:6px; }
+  .mobile-nav small { font-size:8px; }
+  .race-page-header .race-back-link { max-width:48%; font-size:9px; }
+  .race-page-card { padding:10px; }
+  .race-page-actions { grid-template-columns:1fr; }
+}
+@media (hover:none) and (pointer:coarse) {
+  button,a,summary,input,select { touch-action:manipulation; }
+  .analytics-page button,.changelog-page button,.race-page button { -webkit-tap-highlight-color:transparent; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mobile-menu-bars i,.analytics-page .shell>aside.unified-sidebar,.changelog-page .shell>aside.unified-sidebar { transition:none!important; }
+  .mobile-nav a { scroll-behavior:auto; }
+}
