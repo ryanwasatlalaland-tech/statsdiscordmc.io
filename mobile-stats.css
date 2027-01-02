@@ -273,3 +273,12 @@
 @media(prefers-reduced-motion:reduce){
   body.analytics-page .stats article,body.analytics-page .stats article>strong{opacity:1!important;transform:none!important;animation:none!important}
 }
+
+
+/* Keep the XP meter crisp and card glow restrained on mobile. */
+@media(max-width:760px){
+  body.analytics-page .status-milestone-track{height:12px!important}
+  body.analytics-page .stats article{transition:box-shadow .2s ease,border-color .2s ease!important}
+  body.analytics-page .stats article:hover{transform:none!important}
+  body.analytics-page .stats article:active{filter:brightness(1.06)!important;box-shadow:0 0 10px color-mix(in srgb,var(--stat-accent,#70c34c) 22%,transparent)!important}
+}
