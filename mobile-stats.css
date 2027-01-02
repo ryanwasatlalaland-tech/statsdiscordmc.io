@@ -263,3 +263,13 @@
 @media(prefers-reduced-motion:reduce){
   body.analytics-page .stats article{opacity:1!important;translate:none!important;animation:none!important}
 }
+
+
+/* Make the block-drop and number-pop animations obvious on touch screens too. */
+@media(max-width:760px){
+  body.analytics-page .stats article{animation-duration:.68s;transform-origin:50% 85%}
+  body.analytics-page .stats article:active{transform:translateY(-3px) scale(1.025)!important;filter:brightness(1.16) saturate(1.12)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.analytics-page .stats article,body.analytics-page .stats article>strong{opacity:1!important;transform:none!important;animation:none!important}
+}
