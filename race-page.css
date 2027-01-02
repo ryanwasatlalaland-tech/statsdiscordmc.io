@@ -778,3 +778,18 @@ body.race-embed-open{overflow:hidden}
 .race-embed-dialog-actions a{margin:0}
 .race-embed-dialog-actions button{min-height:40px;padding:0 18px;border:1px solid #9bd174;border-radius:4px;background:linear-gradient(180deg,#78b84e,#4d8737);color:#fff;font-weight:900;cursor:pointer}
 @media(max-width:560px){.race-embed-setup{padding:9px}.race-embed-dialog{max-height:94vh;padding:23px 18px}.race-embed-dialog-actions{align-items:stretch;flex-direction:column}.race-embed-dialog-actions button{width:100%}}
+
+
+/* Clear, high-contrast numerals for race counts and records; keep pixel fonts for labels. */
+.race-page-race .rivalry-counts strong,
+.race-detail-card>strong,
+.race-record-grid strong{
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  font-weight:850!important;
+  letter-spacing:-.045em!important;
+  font-variant-numeric:tabular-nums lining-nums!important;
+  line-height:1.12!important;
+  text-shadow:1px 2px 0 #172719,0 0 1px rgba(0,0,0,.35)!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
