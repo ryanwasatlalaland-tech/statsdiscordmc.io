@@ -37,11 +37,11 @@
       .sort((a,b) => new Date(a.time || 0) - new Date(b.time || 0));
     return points[points.length - 1] || null;
   }
-  async function getJson(url) {
+  async function getJson(url, cacheMode = "no-store") {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), API_TIMEOUT);
     try {
-      const response = await fetch(url,{cache:"no-store",headers:{Accept:"application/json"},signal:controller.signal});
+      const response = await fetch(url,{cache:cacheMode,headers:{Accept:"application/json"},signal:controller.signal});
       if (!response.ok) throw new Error("HTTP " + response.status);
       return await response.json();
     } finally { clearTimeout(timeout); }
@@ -514,7 +514,7 @@
     return Number.isFinite(count)&&count>0?count:null;
   }
   async function loadSaved() {
-    const data=await getJson("./data/data.json?v="+Date.now());
+    const data=await getJson("./data/data.json","no-cache");
     if(!applyPayload(data,"saved site history"))throw new Error("The saved statistics file contains no usable member count.");
     return data;
   }
@@ -524,11 +524,12 @@
       const status=byId("racePageStatus"),button=byId("raceRefreshButton");
       if(button)button.disabled=true;
       if(force&&status)status.textContent="Checking for the latest community counts…";
+      let invitePromise = null;
       try{
         if(!lastPayload){try{await loadSaved();}catch(error){if(status)status.textContent="Saved history unavailable; checking live API…";}}
         const base=String(window.DISCORD_STATS_API||"").trim().replace(/\/+$/,"");
         if(!base.startsWith("https://"))throw new Error("The statistics API is not configured.");
-        const invitePromise=loadMinecraftInvite().catch(error=>{console.warn("Minecraft invite details unavailable.",error);return null;});
+        invitePromise=loadMinecraftInvite().catch(error=>{console.warn("Minecraft invite details unavailable.",error);return null;});
         const live=await getJson(base+"/stats?cache="+Date.now());
         if(!applyPayload(live,"live API"))throw new Error("The live API returned no usable member history.");
         await invitePromise;
@@ -536,7 +537,7 @@
       }catch(error){
         if(!lastPayload){try{await loadSaved();if(status)status.textContent="Showing saved Minecraft history · live API unavailable.";}catch(savedError){if(status)status.textContent="Unable to load live or saved Minecraft member counts.";}}
         else if(status)status.textContent="Showing last available Minecraft reading · live API unavailable.";
-        try{const inviteCount=await loadMinecraftInvite();if(inviteCount){ourMembers=inviteCount;ourUpdatedAt=Date.now();window.dispatchEvent(new CustomEvent("discord-member-count-updated",{detail:{members:inviteCount,updatedAt:new Date().toISOString()}}));addSample();updateProgress();if(status)status.textContent="Showing live Discord invite count · statistics API unavailable.";}}
+        try{const inviteCount=await (invitePromise||loadMinecraftInvite());if(inviteCount){ourMembers=inviteCount;ourUpdatedAt=Date.now();window.dispatchEvent(new CustomEvent("discord-member-count-updated",{detail:{members:inviteCount,updatedAt:new Date().toISOString()}}));addSample();updateProgress();if(status)status.textContent="Showing live Discord invite count · statistics API unavailable.";}}
         catch(inviteError){console.warn("Minecraft invite fallback unavailable.",inviteError);}
         console.warn("Standalone race refresh failed; retaining saved data.",error);
       }finally{if(button)button.disabled=false;refreshPromise=null;renderRecords();renderForecast();drawChart();updateAchievements();}
