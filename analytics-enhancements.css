@@ -581,3 +581,43 @@ html[data-theme="light"] .analytics-page .stats article{
   .analytics-page .stats article,.analytics-page .stats article>strong{opacity:1!important;transform:none!important;animation:none!important;will-change:auto}
   .analytics-page .stats article:hover:after{animation:none!important}
 }
+
+
+/* Subtle Minecraft XP polish: milestone bar, resource-edge glow and live XP-style counters. */
+.analytics-page .status-milestone-track{
+  height:13px!important;
+  padding:2px!important;
+  border:2px solid #273a28!important;
+  border-radius:2px!important;
+  background:repeating-linear-gradient(90deg,#17231a 0 7px,#1c2b1e 7px 9px)!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.72),0 1px 0 rgba(255,255,255,.08)!important;
+  image-rendering:pixelated;
+}
+.analytics-page .status-milestone-track>span{
+  border-radius:0!important;
+  background:repeating-linear-gradient(90deg,#58d83e 0 8px,#75ed4b 8px 10px,#42bd35 10px 12px)!important;
+  box-shadow:0 0 5px rgba(91,235,65,.48),0 0 10px rgba(91,235,65,.22)!important;
+  transition:width .85s cubic-bezier(.2,.75,.25,1)!important;
+}
+.analytics-page .stats article{
+  border-color:color-mix(in srgb,var(--stat-accent,#70c34c) 48%,#344a35)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.035),0 0 0 1px rgba(0,0,0,.28),0 0 10px color-mix(in srgb,var(--stat-accent,#70c34c) 13%,transparent)!important;
+  transition:box-shadow .24s ease,border-color .24s ease,filter .24s ease!important;
+}
+.analytics-page .stats article:hover{
+  transform:translateY(-3px)!important;
+  filter:brightness(1.04)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 0 13px color-mix(in srgb,var(--stat-accent,#70c34c) 24%,transparent),0 5px 12px rgba(0,0,0,.2)!important;
+}
+.analytics-page .stats article>strong.xp-number-updated{
+  animation:xp-number-glint .72s ease-out both!important;
+}
+@keyframes xp-number-glint{
+  0%{filter:brightness(1);text-shadow:1px 2px 0 #172719,0 0 1px rgba(0,0,0,.35)}
+  28%{filter:brightness(1.42);text-shadow:1px 2px 0 #172719,0 0 8px color-mix(in srgb,var(--stat-accent,#70c34c) 48%,transparent)}
+  100%{filter:brightness(1);text-shadow:1px 2px 0 #172719,0 0 1px rgba(0,0,0,.35)}
+}
+@media(prefers-reduced-motion:reduce){
+  .analytics-page .status-milestone-track>span{transition:none!important}
+  .analytics-page .stats article>strong.xp-number-updated{animation:none!important}
+}
