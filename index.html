@@ -41,10 +41,7 @@
   <script src="./site-extras.js?v=20270101-instant-snapshot1" defer></script>
 </head>
 <body class="minecraft-page analytics-page">
-<button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileSidebar">
-  <span class="mobile-menu-bars" aria-hidden="true"><i></i><i></i><i></i></span><span>MENU</span>
-</button>
-<button class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop" type="button" aria-label="Close navigation menu" tabindex="-1" hidden></button>
+<div class="mobile-utility-bar" aria-label="Quick controls"><button class="mobile-widget-toggle" id="mobileWidgetToggle" type="button" aria-label="Open widget" aria-expanded="false" aria-controls="mobileSidebar">▣ <span>Widget</span></button><div class="status-card mobile-status-card"><i class="pulse live" id="statusDot"></i><div><strong id="trackerStatus">Connected</strong><small id="statusSmall">Live community data</small></div></div><button class="theme-toggle mobile-theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme" aria-pressed="true"><span>Dark mode</span><i><b></b></i></button></div><button class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop" type="button" aria-label="Close widget" tabindex="-1" hidden></button>
 <div class="shell">
   <aside class="unified-sidebar" id="mobileSidebar">
     <div class="minecraft-brand" aria-label="BlockPulse">
@@ -101,15 +98,7 @@
       <button class="rivalry-embed-link" id="rivalryEmbedSetupButton" type="button" aria-haspopup="dialog" aria-controls="raceEmbedSetup">▣ Add race to your Discord</button>
       <a class="rivalry-share-link" href="./race.html">Open shareable live race ↗</a>
     </section>
-    <div class="sidebar-bottom">
-      <div class="status-card">
-        <i class="pulse live" id="statusDot"></i>
-        <div><strong id="trackerStatus">Connected</strong><small id="statusSmall">Live community data</small></div>
-      </div>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme" aria-pressed="true">
-        <span>Dark mode</span><i><b></b></i>
-      </button>
-    </div>
+
   </aside>
 
   <main id="overview">
@@ -321,38 +310,11 @@
   })();
 </script>
 <script>
-  // Mobile hamburger navigation reuses the complete desktop sidebar.
-  (() => {
-    const sidebar = document.getElementById("mobileSidebar");
-    const toggle = document.getElementById("mobileMenuToggle");
-    const backdrop = document.getElementById("mobileSidebarBackdrop");
-    if (!sidebar || !toggle || !backdrop) return;
-    const close = () => {
-      sidebar.classList.remove("mobile-sidebar-open");
-      backdrop.hidden = true;
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open navigation menu");
-      document.body.classList.remove("mobile-menu-active");
-    };
-    const open = () => {
-      sidebar.classList.add("mobile-sidebar-open");
-      backdrop.hidden = false;
-      toggle.setAttribute("aria-expanded", "true");
-      toggle.setAttribute("aria-label", "Close navigation menu");
-      document.body.classList.add("mobile-menu-active");
-      sidebar.querySelector(".unified-nav a")?.focus({preventScroll:true});
-    };
-    toggle.addEventListener("click", () => sidebar.classList.contains("mobile-sidebar-open") ? close() : open());
-    backdrop.addEventListener("click", close);
-    sidebar.querySelectorAll(".unified-nav a, .rivalry-share-link").forEach(link => link.addEventListener("click", close));
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && sidebar.classList.contains("mobile-sidebar-open")) {
-        close();
-        toggle.focus({preventScroll:true});
-      }
-    });
-    window.matchMedia("(min-width: 921px)").addEventListener?.("change", event => { if (event.matches) close(); });
-  })();
+  // The bottom tab bar handles navigation; this control opens only the dashboard widget.
+  (()=>{const sidebar=document.getElementById("mobileSidebar"),toggle=document.getElementById("mobileWidgetToggle"),backdrop=document.getElementById("mobileSidebarBackdrop");if(!sidebar||!backdrop)return;
+  const close=()=>{sidebar.classList.remove("mobile-sidebar-open");backdrop.hidden=true;toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open widget");document.body.classList.remove("mobile-menu-active");};
+  const open=()=>{sidebar.classList.add("mobile-sidebar-open");backdrop.hidden=false;toggle?.setAttribute("aria-expanded","true");toggle?.setAttribute("aria-label","Close widget");document.body.classList.add("mobile-menu-active");};
+  toggle?.addEventListener("click",()=>sidebar.classList.contains("mobile-sidebar-open")?close():open());backdrop.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sidebar.classList.contains("mobile-sidebar-open"))close();});window.matchMedia("(min-width: 921px)").addEventListener?.("change",e=>{if(e.matches)close();});})();
 </script>
 
         <section class="race-embed-setup" id="raceEmbedSetup" hidden aria-labelledby="raceEmbedSetupTitle">
