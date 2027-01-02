@@ -425,3 +425,23 @@
     -webkit-text-fill-color:#ffffff!important;
   }
 }
+
+
+/* Exact selectors for the generated expandable update summaries. */
+@media (max-width:760px) {
+  body.changelog-page #changelogList > details.changelog-card > summary .changelog-summary-main > h2 {
+    color:#fff!important; -webkit-text-fill-color:#fff!important;
+    text-shadow:none!important; opacity:1!important;
+  }
+  body.changelog-page #changelogList > details.changelog-card > summary .changelog-summary-main > p {
+    color:#e1ebe0!important; -webkit-text-fill-color:#e1ebe0!important;
+    text-shadow:none!important; opacity:1!important;
+  }
+  body.changelog-page #changelogList > details.changelog-card > summary .changelog-summary-meta,
+  body.changelog-page #changelogList > details.changelog-card > summary .changelog-summary-meta time {
+    color:#d2dfcd!important; -webkit-text-fill-color:#d2dfcd!important;
+  }
+  body.changelog-page #changelogList > details.changelog-card > summary {
+    color:#edf5e9!important; -webkit-text-fill-color:#edf5e9!important;
+  }
+}
