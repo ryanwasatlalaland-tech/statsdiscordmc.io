@@ -63,39 +63,29 @@ html[data-theme="light"] body.changelog-page input::placeholder {color:#647568;o
 html[data-theme="light"] :is(.analytics-page,.changelog-page) :is(button,input,select):disabled {color:#66756a;opacity:.78}
 
 
-/* Show the complete Discord server banner without cropping, dimming or overlays. */
+/* Permanent community banner artwork; retain the existing compact hero styling. */
 .minecraft-page .minecraft-world-card::before,
-.minecraft-page .minecraft-world-card .world-cloud {
-  display:none!important;
-}
+.minecraft-page .minecraft-world-card .world-cloud {display:none!important;}
 .minecraft-page .minecraft-world-card .server-banner {
-  height:auto!important;
-  min-height:0!important;
-  aspect-ratio:16 / 5;
+  position:relative;height:auto!important;min-height:0!important;aspect-ratio:16 / 5;
   background-color:#111719!important;
-  background-size:cover!important;
-  background-position:center!important;
-  background-repeat:no-repeat!important;
-  opacity:1!important;
-  filter:none!important;
+  background-image:url("./2026-12-25_14.51.06.png")!important;
+  background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+  opacity:1!important;filter:none!important;
 }
-.minecraft-page .minecraft-world-card .server-hero-content {
-  margin-top:0!important;
-  padding-top:22px!important;
+.minecraft-page .minecraft-world-card .server-banner-credit {
+  position:absolute;right:clamp(8px,1.5vw,18px);bottom:8px;z-index:2;padding:4px 8px;
+  border:1px solid rgba(255,255,255,.22);border-radius:4px;background:rgba(10,15,12,.72);
+  color:#e6eee7;font:600 10px/1.2 "DM Sans",sans-serif;letter-spacing:.025em;
+  text-shadow:0 1px 2px rgba(0,0,0,.65);pointer-events:none;
 }
+.minecraft-page .minecraft-world-card .server-banner-credit strong {color:#fff;font-weight:800;}
+.minecraft-page .minecraft-world-card .server-hero-content {margin-top:0!important;padding-top:22px!important;}
 .minecraft-page .minecraft-world-card .server-identity,
 .minecraft-page .minecraft-world-card .hero-counts,
-.minecraft-page .minecraft-world-card .invite-button {
-  padding-top:0!important;
-  margin-top:0!important;
-}
+.minecraft-page .minecraft-world-card .invite-button {padding-top:0!important;margin-top:0!important;}
 @media(max-width:760px) {
-  .minecraft-page .minecraft-world-card .server-banner {
-    height:auto!important;
-    aspect-ratio:16 / 5;
-  }
-  .minecraft-page .minecraft-world-card .server-hero-content {
-    margin-top:0!important;
-    padding-top:16px!important;
-  }
+  .minecraft-page .minecraft-world-card .server-banner {height:auto!important;aspect-ratio:16 / 5;}
+  .minecraft-page .minecraft-world-card .server-banner-credit {right:7px;bottom:6px;padding:3px 6px;font-size:9px;}
+  .minecraft-page .minecraft-world-card .server-hero-content {margin-top:0!important;padding-top:16px!important;}
 }
