@@ -1,5 +1,17 @@
 const API_BASE = String(window.STATS_API_BASE || "https://statsdiscordmc-api.discordstatsmc.workers.dev").replace(/\/+$/,"");
 
+const ARCHIVE_CACHE_KEY = "minecraft-changelogs-cache-v1";
+const ARCHIVE_TIMEOUT_MS = 10000;
+async function fetchChangelogFeed() {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), ARCHIVE_TIMEOUT_MS);
+  try {
+    return await fetch(API_BASE + "/changelogs", {cache:"no-store", signal:controller.signal});
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 const state = {
   articles:[],
   query:"",
@@ -241,7 +253,7 @@ function sendChangelogNotification(article){
 async function checkForNewChangelogs(){
   if(!state.notificationPrefs||!("Notification" in window)||Notification.permission!=="granted")return;
   try{
-    const response=await fetch(API_BASE+"/changelogs",{cache:"no-store"});if(!response.ok)return;
+    const response=await fetchChangelogFeed();if(!response.ok)return;
     const data=await response.json(),articles=Array.isArray(data.articles)?data.articles:[];
     const fresh=articles.filter(a=>!state.notificationBaseline.has(String(a.id))&&matchesAlertEdition(a,state.notificationPrefs));
     articles.forEach(a=>state.notificationBaseline.add(String(a.id)));fresh.slice(0,5).forEach(sendChangelogNotification);
@@ -260,7 +272,7 @@ function setupNotifications(){
       const form=byId("notifyForm");state.notificationPrefs={java:form.elements.java.checked,bedrock:form.elements.bedrock.checked};
       localStorage.setItem("minecraft-changelog-notification-prefs",JSON.stringify(state.notificationPrefs));
       try{state.notificationBaseline=new Set(JSON.parse(localStorage.getItem("minecraft-changelog-notification-baseline")||"[]"));}catch{state.notificationBaseline=new Set();}
-      const response=await fetch(API_BASE+"/changelogs",{cache:"no-store"});
+      const response=await fetchChangelogFeed();
       if(response.ok){const data=await response.json();(data.articles||[]).forEach(a=>state.notificationBaseline.add(String(a.id)));localStorage.setItem("minecraft-changelog-notification-baseline",JSON.stringify([...state.notificationBaseline]));}
       if("serviceWorker" in navigator)await navigator.serviceWorker.register("./changelog-sw.js");
       if(state.notificationTimer)clearInterval(state.notificationTimer);
@@ -320,11 +332,14 @@ function runVersionCompare(){
 async function load(){
   const errorBox = byId("changelogError");
   try{
-    const response = await fetch(`${API_BASE}/changelogs`,{cache:"no-store"});
+    const response = await fetchChangelogFeed();
     const data = await response.json();
     if(!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
     state.articles = Array.isArray(data.articles) ? data.articles : [];
+    try { localStorage.setItem(ARCHIVE_CACHE_KEY, JSON.stringify({cachedAt:Date.now(), data})); } catch {}
+    byId("statusDot")?.classList.remove("offline");
     byId("statusDot")?.classList.add("live");
+    byId("pageStatusDot")?.classList.remove("offline");
     byId("pageStatusDot")?.classList.add("live");
     const trackerStatus = byId("trackerStatus");
     if (trackerStatus) trackerStatus.textContent = "Connected";
@@ -343,12 +358,41 @@ async function load(){
     addVersionCompare();populateVersionCompare();
     addVersionJump();populateVersionJump();
     render();
+    errorBox.classList.add("hidden");
   }catch(error){
-    errorBox.textContent = error.message || "Unable to load changelogs.";
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(ARCHIVE_CACHE_KEY) || "null"); } catch {}
+    if (Array.isArray(cached?.data?.articles) && cached.data.articles.length) {
+      const data = cached.data;
+      state.articles = data.articles;
+      byId("statusDot")?.classList.remove("live");
+      byId("statusDot")?.classList.add("offline");
+      byId("pageStatusDot")?.classList.remove("live");
+      byId("pageStatusDot")?.classList.add("offline");
+      const trackerStatus = byId("trackerStatus");
+      if (trackerStatus) trackerStatus.textContent = "Saved archive";
+      const cachedAt = cached.cachedAt ? new Date(cached.cachedAt).toLocaleString("en-GB") : "an earlier visit";
+      byId("changelogMeta").textContent = `Saved archive from ${cachedAt} · live service unavailable`;
+      renderArchiveOverview(data);
+      addSavedFilter();
+      addVersionCompare();populateVersionCompare();
+      addVersionJump();populateVersionJump();
+      render();
+      errorBox.textContent = "The live changelog service could not be reached. Showing the last saved archive from this device.";
+      errorBox.classList.remove("hidden");
+      return;
+    }
+    errorBox.textContent = error.name === "AbortError"
+      ? "The changelog service took too long to respond. Please try again."
+      : (error.message || "Unable to load changelogs.");
     errorBox.classList.remove("hidden");
     byId("pageStatus").textContent = "Changelogs unavailable";
     const trackerStatus = byId("trackerStatus");
     if (trackerStatus) trackerStatus.textContent = "Connection error";
+    byId("statusDot")?.classList.remove("live");
+    byId("statusDot")?.classList.add("offline");
+    byId("pageStatusDot")?.classList.remove("live");
+    byId("pageStatusDot")?.classList.add("offline");
     byId("changelogList").replaceChildren();
   }
 }
