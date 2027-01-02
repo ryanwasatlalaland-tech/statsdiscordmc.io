@@ -71,9 +71,9 @@ html[data-theme="light"] :is(.analytics-page,.changelog-page) :is(button,input,s
 .minecraft-page .minecraft-world-card .server-banner {
   height:auto!important;
   min-height:0!important;
-  aspect-ratio:16 / 6;
+  aspect-ratio:16 / 5;
   background-color:#111719!important;
-  background-size:contain!important;
+  background-size:100% 100%!important;
   background-position:center!important;
   background-repeat:no-repeat!important;
   opacity:1!important;
@@ -92,7 +92,7 @@ html[data-theme="light"] :is(.analytics-page,.changelog-page) :is(button,input,s
 @media(max-width:760px) {
   .minecraft-page .minecraft-world-card .server-banner {
     height:auto!important;
-    aspect-ratio:16 / 6;
+    aspect-ratio:16 / 5;
   }
   .minecraft-page .minecraft-world-card .server-hero-content {
     margin-top:0!important;
