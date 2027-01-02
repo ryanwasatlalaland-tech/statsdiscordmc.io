@@ -71,7 +71,7 @@ const iconUrl = invite => {
 };
 const minecraftIcon = iconUrl(minecraft);
 const marvelIcon = iconUrl(marvel);
-const raceUrl = "https://ryanwasatlalaland-tech.github.io/statsdiscordmc.io/race.html";
+const raceUrl = "https://ryanfol94.github.io/statsdiscordmc.io/race.html";
 const now = new Date();
 
 const embed = {
