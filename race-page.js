@@ -556,12 +556,38 @@
     catch{button.textContent="Select the page URL to share";}
     setTimeout(()=>{button.textContent="Copy race link";},2200);
   }
+  function openEmbedSetup() {
+    const panel=byId("raceEmbedSetup");
+    const dialog=panel?.querySelector(".race-embed-dialog");
+    if(!panel||!dialog)return;
+    panel.hidden=false;
+    document.body.classList.add("race-embed-open");
+    dialog.focus();
+    const closeOnEscape=event=>{
+      if(event.key==="Escape"){
+        closeEmbedSetup();
+        document.removeEventListener("keydown",closeOnEscape);
+      }
+    };
+    document.addEventListener("keydown",closeOnEscape);
+    panel._closeOnEscape=closeOnEscape;
+  }
+  function closeEmbedSetup() {
+    const panel=byId("raceEmbedSetup");
+    if(!panel)return;
+    panel.hidden=true;
+    document.body.classList.remove("race-embed-open");
+    if(panel._closeOnEscape)document.removeEventListener("keydown",panel._closeOnEscape);
+    byId("raceEmbedSetupButton")?.focus();
+  }
   function init() {
     loadMarvelPageIcon();
     setWeather();
     weatherTimer=setInterval(setWeather,12*60*1000);
     byId("rivalryCreeper")?.addEventListener("click",triggerSecretInteraction);
     byId("raceShareButton")?.addEventListener("click",copyRaceLink);
+    byId("raceEmbedSetupButton")?.addEventListener("click",openEmbedSetup);
+    byId("raceEmbedSetup")?.querySelectorAll("[data-close-embed-setup]").forEach(button=>button.addEventListener("click",closeEmbedSetup));
     byId("raceRefreshButton")?.addEventListener("click",()=>refreshRaceData(true));
     byId("raceShareCardButton")?.addEventListener("click",downloadShareCard);
     byId("raceSoundButton")?.addEventListener("click",event=>{
