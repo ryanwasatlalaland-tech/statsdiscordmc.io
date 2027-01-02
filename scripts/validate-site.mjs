@@ -194,3 +194,11 @@ for (const feature of ["chicken-wander", "slime-hop", "tnt-rumble", "portal-ripp
   assert.ok(read("analytics-enhancements.css").includes(feature), `Missing encounter animation: ${feature}`);
 }
 assert.ok(index.includes("analytics-enhancements.css?v=20270102-hidden-mobs2") && index.includes("mobile-stats.css?v=20270102-hidden-mobs2") && index.includes("app.js?v=20270102-hidden-mobs2"), "Hidden mob encounter assets must bust browser caches.");
+
+
+assert.ok(app.includes("activeLoadPromise") && app.includes("if (activeLoadPromise) return activeLoadPromise"), "Dashboard refreshes must be deduplicated so slow requests cannot stack.");
+assert.ok(app.includes("if (!document.hidden) load()") && app.includes("lastLoadCompletedAt"), "The dashboard must pause background refreshes and catch up when the tab becomes visible.");
+assert.ok(archive.includes("fetchChangelogFeed") && archive.includes("ARCHIVE_TIMEOUT_MS") && archive.includes("AbortController"), "Changelog API requests must have a finite timeout.");
+assert.ok(archive.includes("ARCHIVE_CACHE_KEY") && archive.includes("Showing the last saved archive"), "Changelogs must retain a device-local fallback when the live feed is unavailable.");
+assert.ok(archivePage.includes("changelogs.js?v=20270102-load-resilience1"), "Changelog resilience changes must bust cached JavaScript.");
+assert.ok(raceScript.includes("if(!document.hidden)refreshRaceData(false)") && raceScript.includes("visibilitychange"), "The standalone race page must avoid unnecessary background refreshes and catch up when visible.");
