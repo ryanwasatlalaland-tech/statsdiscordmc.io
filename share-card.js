@@ -9,6 +9,8 @@
   const noticeTitle = document.getElementById("statsShareNoticeTitle");
   const noticeMessage = document.getElementById("statsShareNoticeMessage");
   const closeNoticeButton = document.getElementById("closeStatsShareNotice");
+  const cardDialog = document.getElementById("statsShareDialog");
+  const openCardButton = document.getElementById("openStatsShareDialog");
   if (!canvas || !downloadButton || !shareButton) return;
 
   function showNotice(title, message) {
@@ -26,7 +28,7 @@
     if (!notice || notice.hidden) return;
     notice.hidden = true;
     document.body.classList.remove("stats-share-dialog-open");
-    shareButton.focus();
+    openCardButton?.focus();
   }
 
   const ctx = canvas.getContext("2d");
@@ -199,6 +201,10 @@
     }
   }
 
+  function closeCardDialog() { if(cardDialog?.open) cardDialog.close(); }
+  openCardButton?.addEventListener("click",()=>{ if(cardDialog && !cardDialog.open) cardDialog.showModal(); });
+  cardDialog?.querySelectorAll("[data-close-stats-card]").forEach(button=>button.addEventListener("click",closeCardDialog));
+  cardDialog?.addEventListener("click",event=>{if(event.target===cardDialog)closeCardDialog();});
   downloadButton.addEventListener("click",download);
   shareButton.addEventListener("click",share);
   closeNoticeButton?.addEventListener("click",closeNotice);
