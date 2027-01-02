@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./minecraft-theme.css">
   <link rel="stylesheet" href="./unified-theme.css">
-  <link rel="stylesheet" href="./analytics-enhancements.css?v=20270102-jukebox-icon1">
+  <link rel="stylesheet" href="./analytics-enhancements.css?v=20270102-invite-preview1">
   <link rel="stylesheet" href="./site-extras.css?v=20270101-instant-snapshot1">
   <link rel="stylesheet" href="./rivalry-race.css?v=20270101-overworld-sky1">
   <link rel="stylesheet" href="./mobile-experience.css?v=20270102-mobile-redesign1">
@@ -41,6 +41,7 @@
   <script src="./app.js?v=20270102-jukebox-icon1" defer></script>
   <script src="./share-card.js?v=20270102-modal-fix1" defer></script>
   <script src="./invite-details.js?v=20270102-invite-modal1" defer></script>
+  <script src="./invite-preview.js?v=20270102-invite-preview1" defer></script>
   <script src="./rivalry-race.js?v=20270101-pixel-match1" defer></script>
   <script src="./analytics-plus.js?v=20270102-daily-chart-contrast1" defer></script>
   <script src="./site-extras.js?v=20270102-reliability-speed1" defer></script>
@@ -117,13 +118,7 @@
       <div class="header-actions minecraft-actions">
         <button class="secondary mc-button" id="openStatsShareDialog" type="button" aria-haspopup="dialog" aria-controls="statsShareDialog"><span>▣</span> Community stats card</button>
         <button class="secondary mc-button" id="openHistoryFromHeader" type="button" data-open-history><span aria-hidden="true">▤</span> View count history</button>
-        <div class="export-menu">
-          <button class="secondary mc-button" id="exportButton" type="button" aria-expanded="false"><span>▣</span> Export ▾</button>
-          <div class="export-popover hidden" id="exportPopover">
-            <button type="button" data-export="csv">Download CSV</button>
-            <button type="button" data-export="json">Download JSON</button>
-          </div>
-        </div>
+        <button class="secondary mc-button" id="exportButton" type="button" aria-haspopup="dialog" aria-controls="exportDialog"><span>▣</span> Export ▾</button>
       </div>
     </header>
 
@@ -149,7 +144,7 @@
           <div><span>Online</span><strong id="heroOnline">—</strong></div>
         </div>
         <div class="invite-actions">
-          <a class="invite-button" id="inviteButton" href="#" target="_blank" rel="noopener noreferrer">Open Discord invite ↗</a>
+          <button class="invite-button" id="inviteButton" type="button" aria-haspopup="dialog" aria-controls="invitePreviewDialog">Open Discord invite ↗</button>
           <button class="secondary mc-button invite-details-button" id="openInviteDetails" type="button" aria-haspopup="dialog" aria-controls="inviteDetailsDialog">ⓘ Invite details</button>
         </div>
       </div>
@@ -243,6 +238,38 @@
       <div class="stats-share-preview"><canvas id="statsShareCanvas" width="1200" height="630" role="img" aria-label="Shareable Minecraft community statistics card preview."></canvas></div>
       <p class="stats-share-status" id="statsShareStatus" role="status" aria-live="polite">Waiting for the latest saved or live server statistics…</p>
       <div class="stats-share-actions"><button class="secondary mc-button" id="shareStatsCard" type="button" disabled>↗ Share card</button><button class="secondary mc-button" id="downloadStatsCard" type="button" disabled>▣ Download PNG</button></div>
+    </dialog>
+    <dialog class="stats-card-dialog invite-preview-dialog" id="invitePreviewDialog" aria-labelledby="invitePreviewTitle">
+      <div class="stats-card-dialog-head">
+        <div><p class="eyebrow">DISCORD SERVER</p><h2 id="invitePreviewTitle">Server preview</h2><p>Take a look at the community before joining.</p></div>
+        <button class="stats-card-close" type="button" data-close-invite-preview aria-label="Close server preview">×</button>
+      </div>
+      <div class="invite-preview-card">
+        <div class="invite-preview-banner" id="invitePreviewBanner" hidden></div>
+        <div class="invite-preview-identity">
+          <img id="invitePreviewIcon" class="invite-preview-icon" alt="" hidden>
+          <div><h3 id="invitePreviewName">Loading Discord server…</h3><p id="invitePreviewDescription">Fetching the public invite preview.</p></div>
+        </div>
+        <div class="invite-preview-stats">
+          <div><span>Members</span><strong id="invitePreviewMembers">—</strong></div>
+          <div><span>Online</span><strong id="invitePreviewOnline">—</strong></div>
+        </div>
+        <p class="invite-preview-status" id="invitePreviewStatus" role="status" aria-live="polite">Contacting Discord…</p>
+      </div>
+      <div class="stats-share-actions invite-preview-actions">
+        <a class="invite-button" id="joinDiscordServer" href="#" target="_blank" rel="noopener noreferrer">Join server on Discord ↗</a>
+      </div>
+    </dialog>
+    <dialog class="stats-card-dialog export-dialog" id="exportDialog" aria-labelledby="exportDialogTitle">
+      <div class="stats-card-dialog-head">
+        <div><p class="eyebrow">DATA DOWNLOAD</p><h2 id="exportDialogTitle">Export statistics</h2><p>Choose a format for your server history and statistics.</p></div>
+        <button class="stats-card-close" type="button" data-close-export aria-label="Close export options">×</button>
+      </div>
+      <div class="export-option-list">
+        <button type="button" class="export-option" data-export="csv"><span class="export-option-icon">▤</span><span><strong>Download CSV</strong><small>Spreadsheet-friendly table of historical readings.</small></span><span class="export-option-arrow">↗</span></button>
+        <button type="button" class="export-option" data-export="json"><span class="export-option-icon">{ }</span><span><strong>Download JSON</strong><small>Structured data including server details and readings.</small></span><span class="export-option-arrow">↗</span></button>
+      </div>
+      <p class="export-dialog-note">Exports use the currently selected date range.</p>
     </dialog>
     <dialog class="stats-card-dialog invite-details-dialog" id="inviteDetailsDialog" aria-labelledby="inviteDetailsTitle">
       <div class="stats-card-dialog-head">
