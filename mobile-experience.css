@@ -465,3 +465,540 @@
   .race-page-race .rivalry-counts strong { font-size: 18px; }
   .race-page-footer { overflow-wrap: anywhere; }
 }
+
+
+/* CHANGELOGS: bespoke pocket-sized Minecraft update companion */
+.changelog-page {
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(105,169,67,.16), transparent 42%),
+    #101813;
+}
+@media (max-width: 920px) {
+  .changelog-page .shell {
+    display:block !important;
+    min-height:100dvh;
+    background:transparent;
+  }
+  .changelog-page .shell > .changelog-main {
+    width:100% !important;
+    max-width:760px;
+    margin-inline:auto !important;
+    padding:calc(76px + env(safe-area-inset-top)) 14px calc(100px + env(safe-area-inset-bottom)) !important;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+  }
+  .changelog-page .changelog-heading {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:13px;
+    margin:0;
+    padding:4px 2px 16px;
+    border-bottom:1px solid rgba(177,211,160,.16);
+  }
+  .changelog-page .changelog-heading .eyebrow {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    width:max-content;
+    max-width:100%;
+    margin:0;
+    padding:6px 10px;
+    border:1px solid rgba(139,198,103,.28);
+    border-radius:999px;
+    background:rgba(75,119,54,.16);
+    color:#b6d99c;
+    font-size:9px;
+    letter-spacing:.12em;
+  }
+  .changelog-page .changelog-heading h1 {
+    max-width:15ch;
+    margin:0;
+    color:#f1f6ec;
+    font-size:clamp(29px,8.5vw,39px);
+    line-height:1.02;
+    letter-spacing:-.055em;
+  }
+  .changelog-page .changelog-heading h1 .title-small {
+    display:block;
+    margin-bottom:5px;
+    color:#9bc77c;
+    font-size:.52em;
+    letter-spacing:.13em;
+    line-height:1.2;
+    text-transform:uppercase;
+  }
+  .changelog-page .changelog-heading p:not(.eyebrow) {
+    max-width:42ch;
+    margin:8px 0 0;
+    color:#b6c5b8;
+    font-size:12px;
+    line-height:1.55;
+  }
+  .changelog-page .source-links {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    width:100%;
+  }
+  .changelog-page .source-links .source-button {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-width:0;
+    min-height:42px;
+    padding:8px 9px;
+    border:1px solid rgba(178,205,160,.2);
+    border-radius:11px;
+    background:#202d25;
+    color:#dcebd7;
+    font-size:10px;
+    font-weight:750;
+    line-height:1.3;
+    text-align:center;
+    white-space:normal;
+  }
+  .changelog-page .changelog-overview {
+    gap:10px;
+    margin:0;
+  }
+  .changelog-page .archive-intro {
+    display:grid;
+    grid-template-columns:38px minmax(0,1fr);
+    align-items:start;
+    gap:11px;
+    padding:14px;
+    border:1px solid rgba(143,194,113,.25);
+    border-left:3px solid #83bd5f;
+    border-radius:15px;
+    background:linear-gradient(135deg,rgba(88,139,62,.18),rgba(31,46,37,.96) 68%);
+    box-shadow:0 8px 22px rgba(0,0,0,.14);
+  }
+  .changelog-page .archive-icon {
+    width:38px;
+    height:38px;
+    flex-basis:38px;
+    border:1px solid #6e8c57;
+    border-radius:11px;
+    background:#354c30;
+    box-shadow:none;
+    font-size:19px;
+  }
+  .changelog-page .archive-intro strong {
+    font-size:13px;
+    line-height:1.35;
+  }
+  .changelog-page .archive-intro p {
+    margin-top:4px;
+    color:#c0d0c2;
+    font-size:11px;
+    line-height:1.55;
+  }
+  .changelog-page .archive-stats {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  .changelog-page .archive-stat {
+    min-height:94px;
+    align-content:space-between;
+    gap:6px;
+    padding:12px;
+    border:1px solid rgba(177,204,163,.17);
+    border-radius:13px;
+    background:linear-gradient(145deg,rgba(255,255,255,.035),transparent 60%),#1d2922;
+    box-shadow:0 5px 14px rgba(0,0,0,.12);
+  }
+  .changelog-page .archive-stat > span {
+    color:#b7c9b8;
+    font-size:9px;
+    letter-spacing:.055em;
+    line-height:1.35;
+  }
+  .changelog-page .archive-stat strong {
+    color:#f3f7ef;
+    font-size:clamp(21px,6vw,27px);
+    line-height:1.1;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .changelog-page .archive-stat small {
+    color:#91a493;
+    font-size:9px;
+    line-height:1.35;
+  }
+  .changelog-page .archive-stat.latest-stat {
+    border-color:rgba(139,198,103,.38);
+    background:linear-gradient(145deg,rgba(95,149,64,.18),transparent 70%),#243428;
+  }
+  .changelog-page .archive-stat.latest-stat strong {
+    display:-webkit-box;
+    overflow:hidden;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    font-size:13px;
+    line-height:1.3;
+  }
+  .changelog-page .latest-open-hint { font-size:7px; }
+  .changelog-page .archive-guide {
+    display:flex;
+    gap:7px;
+    padding:0;
+    border:0;
+    background:transparent;
+    box-shadow:none;
+    overflow-x:auto;
+    scrollbar-width:none;
+    scroll-snap-type:x proximity;
+  }
+  .changelog-page .archive-guide::-webkit-scrollbar { display:none; }
+  .changelog-page .archive-guide > div {
+    flex:0 0 145px;
+    min-width:0;
+    gap:4px;
+    padding:9px 10px;
+    border:1px solid rgba(177,204,163,.15);
+    border-radius:11px;
+    background:#1c2821;
+    scroll-snap-align:start;
+  }
+  .changelog-page .archive-guide b { font-size:9px; }
+  .changelog-page .archive-guide span { color:#9eafa1; font-size:9px; line-height:1.4; }
+  .changelog-page .changelog-toolbar {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+    margin:0;
+    padding:13px;
+    border:1px solid rgba(177,204,163,.2);
+    border-radius:16px;
+    background:linear-gradient(145deg,rgba(255,255,255,.035),transparent 55%),#1b2720;
+    box-shadow:0 10px 25px rgba(0,0,0,.18);
+    position:static !important;
+    inset:auto !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+  .changelog-page .changelog-search { gap:6px; }
+  .changelog-page .changelog-search span,
+  .changelog-page .filter-label {
+    color:#9fb39f;
+    font-size:9px;
+    letter-spacing:.11em;
+  }
+  .changelog-page .changelog-search input {
+    width:100%;
+    min-width:0;
+    min-height:46px;
+    padding:0 14px;
+    border:1px solid rgba(176,205,161,.22);
+    border-radius:12px;
+    outline:none;
+    background:#111b15;
+    color:#f0f5ed;
+    font-size:14px;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.25);
+  }
+  .changelog-page .changelog-search input::placeholder { color:#788a7b; }
+  .changelog-page .changelog-toolbar .filter-stack {
+    display:grid;
+    min-width:0;
+    gap:7px;
+  }
+  .changelog-page .changelog-toolbar .filter-row {
+    display:flex;
+    flex-wrap:nowrap;
+    gap:7px;
+    min-width:0;
+    max-width:100%;
+    margin:0;
+    padding:1px 1px 6px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    scroll-snap-type:x proximity;
+  }
+  .changelog-page .changelog-toolbar .filter-row::-webkit-scrollbar { display:none; }
+  .changelog-page .changelog-toolbar .filter-row button {
+    flex:0 0 auto;
+    min-height:37px;
+    padding:0 12px;
+    border:1px solid rgba(174,199,161,.18);
+    border-radius:999px;
+    background:#26352b;
+    color:#b7c7b8;
+    font-size:10px;
+    font-weight:750;
+    white-space:nowrap;
+    scroll-snap-align:start;
+  }
+  .changelog-page .changelog-toolbar .filter-row button.active {
+    border-color:#8fbd6d;
+    background:#426b35;
+    color:#fff;
+    box-shadow:0 0 0 2px rgba(143,189,109,.12);
+  }
+  .changelog-page .changelog-toolbar .hotfix-toggle {
+    justify-content:flex-start;
+    min-height:40px;
+    padding:0 12px;
+    border:1px solid rgba(174,199,161,.18);
+    border-radius:11px;
+    background:#202e25;
+    color:#d6e4d4;
+    font-size:11px;
+  }
+  .changelog-page .changelog-toolbar .collapse-actions {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px;
+  }
+  .changelog-page .changelog-toolbar .collapse-actions button {
+    min-width:0;
+    min-height:38px;
+    padding:7px 5px;
+    border:1px solid rgba(174,199,161,.18);
+    border-radius:10px;
+    background:#26352b;
+    color:#dce8d9;
+    font-size:9px;
+    line-height:1.2;
+  }
+  .changelog-page .changelog-status {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:7px;
+    margin:0;
+    padding:9px 12px;
+    border:1px solid rgba(139,198,103,.2);
+    border-radius:12px;
+    background:rgba(47,75,43,.24);
+  }
+  .changelog-page .changelog-status > div { gap:8px; }
+  .changelog-page .changelog-status strong { color:#dcebd8; font-size:10px; }
+  .changelog-page .changelog-status span { color:#91a795; font-size:9px; }
+  .changelog-page .changelog-list {
+    gap:10px;
+    margin:0;
+  }
+  .changelog-page .changelog-card {
+    position:relative;
+    min-width:0;
+    border:1px solid rgba(174,199,161,.18) !important;
+    border-left:3px solid #7eac5c !important;
+    border-radius:14px !important;
+    background:#1d2922 !important;
+    box-shadow:0 6px 18px rgba(0,0,0,.16) !important;
+    overflow:hidden;
+  }
+  .changelog-page .changelog-card[data-track="beta_preview"] { border-left-color:#62a9c4 !important; }
+  .changelog-page .changelog-card[data-track="snapshot"] { border-left-color:#b18bd2 !important; }
+  .changelog-page .changelog-card > summary {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:start;
+    gap:10px;
+    min-height:0;
+    padding:14px !important;
+    background:transparent !important;
+    color:#eff5eb !important;
+    list-style:none;
+  }
+  .changelog-page .changelog-card > summary::-webkit-details-marker { display:none; }
+  .changelog-page .changelog-badges {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:5px;
+    margin:0 0 8px;
+  }
+  .changelog-page .changelog-badges > span,
+  .changelog-page .changelog-badges > button {
+    min-height:23px;
+    display:inline-flex;
+    align-items:center;
+    padding:3px 7px;
+    border-radius:7px;
+    font-size:8px;
+    line-height:1.2;
+    letter-spacing:.04em;
+  }
+  .changelog-page .changelog-card h2 {
+    margin:0;
+    color:#f1f6ed !important;
+    font-size:16px;
+    font-weight:800;
+    line-height:1.25;
+    letter-spacing:-.025em;
+    overflow-wrap:anywhere;
+  }
+  .changelog-page .changelog-card summary p {
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    overflow:hidden;
+    margin:6px 0 0;
+    color:#aebfaf !important;
+    font-size:10px;
+    line-height:1.45;
+  }
+  .changelog-page .changelog-summary-meta {
+    display:grid;
+    justify-items:end;
+    gap:8px;
+    min-width:0;
+    color:#9eaf9f !important;
+    font-size:8px;
+    white-space:normal;
+    text-align:right;
+  }
+  .changelog-page .changelog-summary-meta time { max-width:78px; line-height:1.3; }
+  .changelog-page .changelog-card .chevron {
+    width:27px;
+    height:27px;
+    border:1px solid rgba(174,199,161,.2);
+    border-radius:9px;
+    background:#2a3b30;
+    color:#e6f0e2;
+    font-size:17px;
+  }
+  .changelog-page .changelog-card[open] {
+    border-color:rgba(139,198,103,.45) !important;
+    background:#1b2821 !important;
+  }
+  .changelog-page .changelog-card[open] > summary {
+    display:block;
+    padding:15px !important;
+    border-bottom:1px solid rgba(174,199,161,.17);
+    background:linear-gradient(110deg,rgba(105,169,67,.12),transparent 72%),#243329 !important;
+  }
+  .changelog-page .changelog-card[open] > summary:after { display:none !important; }
+  .changelog-page .changelog-card[open] > summary .changelog-summary-meta {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:10px;
+    text-align:left;
+  }
+  .changelog-page .changelog-card[open] > summary .changelog-summary-meta time { max-width:none; }
+  .changelog-page .changelog-body-wrap {
+    padding:12px !important;
+    background:#141f18 !important;
+  }
+  .changelog-page .changelog-body-wrap:before {
+    height:3px;
+    margin-bottom:12px;
+    border:0;
+    box-shadow:none;
+  }
+  .changelog-page .changelog-body {
+    width:100%;
+    max-width:100%;
+    padding:16px 13px;
+    border:1px solid rgba(174,199,161,.17);
+    border-radius:11px;
+    background:#202e25 !important;
+    color:#e4eee2 !important;
+    font-size:13px;
+    line-height:1.75;
+    overflow-wrap:anywhere;
+  }
+  .changelog-page .changelog-body h1,
+  .changelog-page .changelog-body h2,
+  .changelog-page .changelog-body h3,
+  .changelog-page .changelog-body h4 {
+    font-size:1.12em;
+    line-height:1.3;
+    overflow-wrap:anywhere;
+  }
+  .changelog-page .changelog-body img {
+    width:auto;
+    max-width:100%;
+    height:auto;
+    margin:14px auto;
+  }
+  .changelog-page .changelog-body table {
+    display:block;
+    width:100%;
+    max-width:100%;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .changelog-page .changelog-body pre {
+    max-width:100%;
+    padding:12px;
+    overflow-x:auto;
+    font-size:11px;
+  }
+  .changelog-page .article-footer {
+    display:grid;
+    gap:10px;
+    margin-top:14px;
+    padding-top:12px;
+    font-size:9px;
+  }
+  .changelog-page .article-footer a {
+    width:100%;
+    min-height:42px;
+    justify-content:center;
+    border-radius:10px;
+    box-shadow:none;
+    font-size:10px;
+  }
+  .changelog-page .changelog-compare {
+    margin:0;
+    padding:13px;
+    border:1px solid rgba(174,199,161,.18);
+    border-radius:14px;
+    background:#1d2922;
+  }
+  .changelog-page .compare-controls { grid-template-columns:1fr; }
+  .changelog-page .compare-controls select,
+  .changelog-page #versionCompareRun {
+    width:100%;
+    min-width:0;
+    min-height:44px;
+    border-radius:10px;
+  }
+  .changelog-page .diff-section { min-width:0; overflow-wrap:anywhere; }
+  .changelog-page .changelog-skeleton {
+    height:116px;
+    border-radius:14px;
+    background:linear-gradient(90deg,#1d2922,#29392d,#1d2922);
+    background-size:200% 100%;
+  }
+}
+@media (max-width: 520px) {
+  .changelog-page .shell > .changelog-main {
+    padding-inline:12px !important;
+    gap:13px;
+  }
+  .changelog-page .archive-stats { gap:7px; }
+  .changelog-page .archive-stat { min-height:88px; padding:10px; }
+  .changelog-page .archive-guide > div { flex-basis:132px; }
+  .changelog-page .changelog-card > summary { padding:12px !important; gap:7px; }
+  .changelog-page .changelog-card h2 { font-size:15px; }
+  .changelog-page .changelog-summary-meta { font-size:7px; }
+  .changelog-page .changelog-toolbar { padding:11px; }
+  .changelog-page .changelog-toolbar .collapse-actions { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 380px) {
+  .changelog-page .shell > .changelog-main {
+    padding-inline:10px !important;
+    gap:11px;
+  }
+  .changelog-page .changelog-heading h1 { font-size:29px; }
+  .changelog-page .source-links { grid-template-columns:1fr; }
+  .changelog-page .archive-intro { grid-template-columns:32px minmax(0,1fr); padding:11px; }
+  .changelog-page .archive-icon { width:32px; height:32px; flex-basis:32px; font-size:16px; }
+  .changelog-page .archive-stat { min-height:82px; padding:9px; }
+  .changelog-page .archive-stat > span { font-size:8px; }
+  .changelog-page .archive-stat strong { font-size:19px; }
+  .changelog-page .archive-stat.latest-stat strong { font-size:11px; }
+  .changelog-page .changelog-card > summary { grid-template-columns:minmax(0,1fr) 26px; }
+  .changelog-page .changelog-summary-meta { display:contents; }
+  .changelog-page .changelog-summary-meta time { grid-column:1; grid-row:2; max-width:none; justify-self:start; }
+  .changelog-page .changelog-card .chevron { grid-column:2; grid-row:1; }
+}
