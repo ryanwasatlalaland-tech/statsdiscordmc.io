@@ -185,3 +185,12 @@ assert.ok(index.includes('id="pickaxeLoader"') && index.includes('id="minecraftE
 assert.ok(read("app.js").includes("setPickaxeLoading(true)") && read("app.js").includes("setPickaxeLoading(false)") && read("app.js").includes("setupMinecraftEasterEggs") && read("app.js").includes("Legendary Grass Block"), "Loading feedback and both Minecraft easter eggs must be wired to real interactions.");
 assert.ok(read("analytics-enhancements.css").includes("@keyframes pickaxe-mine") && read("analytics-enhancements.css").includes("creeper-peeking") && read("analytics-enhancements.css").includes("easter-toast-pop") && read("analytics-enhancements.css").includes("prefers-reduced-motion:reduce"), "Pickaxe loading and easter eggs must be styled and respect reduced motion.");
 assert.ok(index.includes("analytics-enhancements.css?v=20270102-pickaxe-secrets1") && index.includes("mobile-stats.css?v=20270102-pickaxe-secrets1") && index.includes("app.js?v=20270102-pickaxe-secrets1"), "Pickaxe and easter-egg assets must bust browser caches.");
+
+
+for (const feature of ["easterChicken", "easterSlime", "easterTnt", "easterJukebox", "easterPortal", "portalFlash", "triggerEncounter"]) {
+  assert.ok(read("app.js").includes(feature), `Missing hidden Minecraft encounter: ${feature}`);
+}
+for (const feature of ["chicken-wander", "slime-hop", "tnt-rumble", "portal-ripple", "easter-jukebox"]) {
+  assert.ok(read("analytics-enhancements.css").includes(feature), `Missing encounter animation: ${feature}`);
+}
+assert.ok(index.includes("analytics-enhancements.css?v=20270102-hidden-mobs2") && index.includes("mobile-stats.css?v=20270102-hidden-mobs2") && index.includes("app.js?v=20270102-hidden-mobs2"), "Hidden mob encounter assets must bust browser caches.");
