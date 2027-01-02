@@ -1121,7 +1121,13 @@ setTimeout(refreshAllChartContrast, 1200);
     lastTrigger?.focus?.();
   };
   document.addEventListener("click", event => {
+    const button = event.target.closest("[data-open-history]");
     const link = event.target.closest('a[href$="#history"], a[href*="#history"]');
+    if (button) {
+      event.preventDefault();
+      open(button);
+      return;
+    }
     if (link && new URL(link.href, location.href).pathname === location.pathname && new URL(link.href, location.href).hash === "#history") {
       event.preventDefault();
       open(link);
