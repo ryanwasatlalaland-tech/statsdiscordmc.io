@@ -974,6 +974,7 @@ function setupMinecraftEasterEggs() {
       setTimeout(() => cube.classList.remove("secret-cube-found"), 1500);
     }
   });
+
   const creeper = byId("creeperPeek");
   if (creeper) {
     const appear = () => {
@@ -984,6 +985,7 @@ function setupMinecraftEasterEggs() {
         creeper.classList.remove("creeper-peeking");
         creeper.hidden = true;
       }, 6500);
+      setTimeout(() => { if (!document.hidden) setTimeout(appear, 24000 + Math.random() * 36000); }, 6800);
     };
     setTimeout(appear, 18000 + Math.random() * 30000);
     creeper.addEventListener("click", () => {
@@ -992,6 +994,71 @@ function setupMinecraftEasterEggs() {
       showMinecraftEasterToast("Sssss… just kidding. Your stats are safe. 💚");
     });
   }
+
+  // Small, optional Overworld encounters. They are created lazily and never
+  // alter dashboard data or intercept normal page interaction.
+  const encounters = [
+    {id:"easterChicken", label:"A wandering chicken", glyph:"🐔", className:"easter-chicken", message:"Bawk! A feathered visitor from the Overworld."},
+    {id:"easterSlime", label:"A bouncing slime", glyph:"🟩", className:"easter-slime", message:"Boing! You found a friendly little slime."},
+    {id:"easterTnt", label:"A suspicious TNT block", glyph:"TNT", className:"easter-tnt", message:"TNT discovered! Don't worry — only pixels were harmed."},
+    {id:"easterJukebox", label:"A hidden jukebox", glyph:"♫", className:"easter-jukebox", message:"Music disc discovered! A tiny Minecraft moment, no autoplay."},
+    {id:"easterPortal", label:"A Nether portal", glyph:"▥", className:"easter-portal", message:"Portal activated! The Overworld is looking a little… Nether-y."}
+  ];
+  const host = document.createElement("div");
+  host.className = "minecraft-easter-encounters";
+  host.setAttribute("aria-label", "Hidden Minecraft encounters");
+  document.body.appendChild(host);
+
+  const portalFlash = document.createElement("div");
+  portalFlash.className = "nether-portal-flash";
+  portalFlash.setAttribute("aria-hidden", "true");
+  document.body.appendChild(portalFlash);
+
+  const triggerEncounter = item => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = item.id;
+    button.className = `minecraft-easter-encounter ${item.className}`;
+    button.textContent = item.glyph;
+    button.setAttribute("aria-label", item.label);
+    button.title = item.label;
+    host.appendChild(button);
+    requestAnimationFrame(() => button.classList.add("encounter-visible"));
+    const dismiss = () => {
+      button.classList.remove("encounter-visible", "encounter-action");
+      setTimeout(() => button.remove(), 420);
+    };
+    const timeout = setTimeout(dismiss, 9000);
+    button.addEventListener("click", () => {
+      clearTimeout(timeout);
+      if (item.id === "easterTnt") {
+        button.classList.add("encounter-action");
+        document.body.classList.add("tnt-pixel-rumble");
+        setTimeout(() => document.body.classList.remove("tnt-pixel-rumble"), 480);
+        showMinecraftEasterToast(item.message);
+      } else if (item.id === "easterJukebox") {
+        button.classList.add("encounter-action");
+        showMinecraftEasterToast(item.message);
+      } else if (item.id === "easterPortal") {
+        portalFlash.classList.add("portal-open");
+        setTimeout(() => portalFlash.classList.remove("portal-open"), 1800);
+        showMinecraftEasterToast(item.message);
+      } else {
+        button.classList.add("encounter-action");
+        showMinecraftEasterToast(item.message);
+      }
+      setTimeout(dismiss, item.id === "easterPortal" ? 1900 : 1200);
+    });
+  };
+
+  let encounterIndex = 0;
+  const scheduleEncounter = () => {
+    if (document.hidden) { setTimeout(scheduleEncounter, 12000); return; }
+    triggerEncounter(encounters[encounterIndex % encounters.length]);
+    encounterIndex++;
+    setTimeout(scheduleEncounter, 26000 + Math.random() * 26000);
+  };
+  setTimeout(scheduleEncounter, 14000 + Math.random() * 12000);
 }
 
 async function load(showSpinner = false) {
