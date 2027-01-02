@@ -12,7 +12,7 @@ const extras = read("site-extras.js");
 
 // The count history lives in an accessible modal, not in the dashboard flow.
 assert.ok(index.includes('id="history"') && index.includes('<dialog class="history-dialog"'), "Count history must be contained in its own modal.");
-assert.ok(index.includes('data-close-history') && index.includes('data-open-history') && index.includes('history-launcher-icon'), "History must have a main-page launcher retaining its book icon and a close control.");
+assert.ok(index.includes('data-close-history') && index.includes('data-open-history') && index.includes('<span aria-hidden="true">▤</span> View count history'), "History must use the original compact header button icon and retain a close control.");
 assert.ok(!index.includes('>History</a>') && !index.includes('<small>History</small>'), "History must no longer occupy sidebar or mobile navigation space.");
 assert.ok(app.includes("History is presented as a focused modal") && app.includes("showModal"), "History modal must open from navigation and support native dialog behavior.");
 assert.ok(read("history-modal.css").includes(".history-dialog"), "The history modal must have dedicated styling.");
