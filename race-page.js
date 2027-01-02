@@ -602,7 +602,8 @@
     });
     renderRecords();renderFeed();drawChart();renderForecast();updateDayNight();updateMoonPhase();updateAchievements();
     refreshRaceData(true);
-    setInterval(()=>refreshRaceData(false),REFRESH_INTERVAL);
+    setInterval(()=>{if(!document.hidden)refreshRaceData(false)},REFRESH_INTERVAL);
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshRaceData(false)});
     setInterval(updateDayNight,60000);
     setInterval(updateMoonPhase,60*60*1000);
     setInterval(updateSnowCover,60000);
