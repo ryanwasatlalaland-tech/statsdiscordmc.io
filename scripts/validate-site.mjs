@@ -168,3 +168,6 @@ for (const feature of ["race-feature-grid", "race-achievement", "race-victory-po
 
 assert.ok(read("analytics-enhancements.css").includes("Keep the Minecraft pixel styling, but use a clean display face for the actual figures") && read("analytics-enhancements.css").includes('font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important'), "Headline statistic figures must use clear, tabular sans-serif numerals while retaining the pixel-themed card styling.");
 assert.ok(read("mobile-stats.css").includes("Mobile figures: retain pixel labels, prioritise clear, stable numerals"), "Mobile headline statistic figures must use the more readable numeral treatment.");
+
+assert.ok(read("race-page.css").includes("Clear, high-contrast numerals for race counts and records") && read("race-page.css").includes('font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important'), "Race counts, detail values and records must use clear tabular numerals.");
+assert.ok(read("mobile-race.css").includes("Keep race figures crisp on small screens"), "Mobile race figures must retain the readable numeral treatment.");
