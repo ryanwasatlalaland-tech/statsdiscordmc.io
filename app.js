@@ -1,4 +1,6 @@
 const charts = {};
+let activeLoadPromise = null;
+let lastLoadCompletedAt = 0;
 const byId = id => document.getElementById(id);
 const fmt = value => Number(value || 0).toLocaleString();
 const signed = value => `${Number(value) > 0 ? "+" : ""}${Number(value || 0).toLocaleString()}`;
@@ -1061,7 +1063,7 @@ function setupMinecraftEasterEggs() {
   setTimeout(scheduleEncounter, 14000 + Math.random() * 12000);
 }
 
-async function load(showSpinner = false) {
+async function performLoad(showSpinner = false) {
   const apiStatus = byId("apiStatus");
   const errorBox = byId("errorBox");
   const refreshButton = byId("refreshButton");
@@ -1211,6 +1213,15 @@ async function load(showSpinner = false) {
   }
 }
 
+function load(showSpinner = false) {
+  if (activeLoadPromise) return activeLoadPromise;
+  activeLoadPromise = performLoad(showSpinner).finally(() => {
+    lastLoadCompletedAt = Date.now();
+    activeLoadPromise = null;
+  });
+  return activeLoadPromise;
+}
+
 function download(content, filename, type) {
   const blob = new Blob([content], {type});
   const url = URL.createObjectURL(blob);
@@ -1263,7 +1274,10 @@ byId("themeToggle")?.addEventListener("click", () => {
 
 load();
 setInterval(()=>fullPayload?.history?.length && setStatus(fullPayload.history.at(-1).time), 30_000);
-setInterval(load, 60_000);
+setInterval(() => { if (!document.hidden) load(); }, 60_000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && Date.now() - lastLoadCompletedAt > 60_000) load();
+});
 
 
 function applyReadableChartOptions(chartInstance){
