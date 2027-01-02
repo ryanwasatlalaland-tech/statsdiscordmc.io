@@ -57,9 +57,9 @@
     return latest.members-previous.members;
   }
 
-  function fitText(text, x, y, maxWidth, size, colour, family="Arial") {
+  function fitText(text, x, y, maxWidth, size, colour, family="Arial", weight=900) {
     let fontSize=size;
-    ctx.font=`900 ${fontSize}px ${family}`;
+    ctx.font=`${weight} ${fontSize}px ${family}`;
     while (ctx.measureText(String(text)).width>maxWidth && fontSize>12) {
       fontSize--;
       ctx.font=`900 ${fontSize}px ${family}`;
@@ -129,8 +129,8 @@
     ctx.fillRect(1128,598,34,4);ctx.fillRect(1158,568,4,34);
     ctx.textAlign="center";ctx.textBaseline="middle";
 
-    fitText("MINECRAFT COMMUNITY",600,91,980,22,"#c9ed9e","'Courier New', monospace");
-    fitText(data.serverName,600,143,980,38,"#fff8df","'Arial', sans-serif");
+    fitText("MINECRAFT COMMUNITY",600,91,980,16,"#c9ed9e",\'"Press Start 2P", monospace\',700);
+    fitText(data.serverName,600,143,980,38,"#fff8df",\'"Manrope", system-ui, sans-serif\',800);
     ctx.fillStyle="rgba(147,207,111,.42)";ctx.fillRect(104,179,992,2);
     ctx.fillStyle="rgba(113,194,79,.12)";ctx.fillRect(104,184,992,1);
 
@@ -150,18 +150,18 @@
       ctx.strokeStyle="rgba(213,241,190,.52)";ctx.lineWidth=1.5;ctx.strokeRect(tile.x+.75,tile.y+.75,tile.w-1.5,110.5);
       ctx.fillStyle=tile.colour;ctx.fillRect(tile.x,tile.y,6,tile.h||112);
       ctx.fillStyle="rgba(255,255,255,.13)";ctx.fillRect(tile.x+8,tile.y+10,tile.w-16,1);
-      ctx.fillStyle="#e0ecd9";ctx.font="900 14px Arial";ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=5;ctx.fillText(tile.label,tile.x+tile.w/2,tile.y+34);ctx.shadowBlur=0;
-      ctx.shadowColor="rgba(0,0,0,.95)";ctx.shadowBlur=7;fitText(tile.value,tile.x+tile.w/2,tile.y+78,tile.w-24,36,"#fff8df","Arial");ctx.shadowBlur=0;
+      ctx.fillStyle="#e0ecd9";ctx.font=\'700 10px "Press Start 2P", monospace\';ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=5;ctx.fillText(tile.label,tile.x+tile.w/2,tile.y+34);ctx.shadowBlur=0;
+      ctx.shadowColor="rgba(0,0,0,.95)";ctx.shadowBlur=7;fitText(tile.value,tile.x+tile.w/2,tile.y+78,tile.w-24,36,"#fff8df","system-ui, sans-serif",850);ctx.shadowBlur=0;
     }
 
-    ctx.textAlign="left";ctx.fillStyle="#c6d7c1";ctx.font="700 13px Arial";
+    ctx.textAlign="left";ctx.fillStyle="#c6d7c1";ctx.font=\'600 13px "DM Sans", system-ui, sans-serif\';
     ctx.fillText("LIVE SERVER SNAPSHOT",92,505);
     ctx.textAlign="right";ctx.fillText(`UPDATED ${new Date(data.time).toLocaleString("en-GB")}`,1108,505);
-    ctx.textAlign="center";ctx.fillStyle="#e3f4d5";ctx.font="700 12px Arial";
+    ctx.textAlign="center";ctx.fillStyle="#e3f4d5";ctx.font=\'700 11px "DM Sans", system-ui, sans-serif\';
     ctx.shadowColor="rgba(126,230,90,.75)";ctx.shadowBlur=8;
     ctx.fillText("BANNER ART BY ZOBIE  •  YOUTUBE.COM/@ZOBI_3",600,528);
     ctx.shadowBlur=0;
-    ctx.fillStyle="#d8edc7";ctx.font="800 14px Arial";
+    ctx.fillStyle="#d8edc7";ctx.font=\'800 12px "DM Sans", system-ui, sans-serif\';
     ctx.fillText("STATS DISCORD MC  •  MINECRAFT ANALYTICS",600,548);
 
     // A bright pixel-XP footer gives the card a clear Minecraft finish.
