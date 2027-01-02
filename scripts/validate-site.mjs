@@ -238,7 +238,7 @@ assert.ok(read("site-extras.js").includes("items.slice(0,18)") && read("site-ext
 assert.ok(raceScript.includes('getJson("./data/data.json","no-cache")') && raceScript.includes("invitePromise||loadMinecraftInvite()"), "The race page must revalidate its saved snapshot and avoid duplicate invite fallback requests.");
 assert.ok(read("rivalry-race.js").includes("if (!document.hidden) refreshMarvelCount()"), "The sidebar race must pause external polling in hidden tabs.");
 assert.ok(archive.includes("ARCHIVE_CACHE_KEY") && archive.includes("Showing the last saved archive"), "Changelogs must retain a device-local fallback when the live feed is unavailable.");
-assert.ok(archivePage.includes("changelogs.js?v=20270102-reliability-speed1") && archivePage.includes("site-extras.js?v=20270102-reliability-speed1"), "Changelog reliability changes must bust cached JavaScript.");
+assert.ok(archivePage.includes("changelogs.js?v=20270102-modal-system1") && archivePage.includes("site-extras.js?v=20270102-reliability-speed1"), "Changelog reliability changes must bust cached JavaScript.");
 assert.ok(raceScript.includes("if(!document.hidden)refreshRaceData(false)") && raceScript.includes("visibilitychange"), "The standalone race page must avoid unnecessary background refreshes and catch up when visible.");
 
 
