@@ -1,0 +1,63 @@
+/* LIGHT MODE CONTRAST AUDIT — final readable colour overrides */
+@media (min-width:761px) {
+  html[data-theme="light"] body.analytics-page .stats article>span {color:#344b38!important;text-shadow:none!important}
+  html[data-theme="light"] body.analytics-page .stats article>strong {color:#17251c!important;text-shadow:none!important}
+  html[data-theme="light"] body.analytics-page .stats article>small {color:#526557!important;text-shadow:none!important}
+  html[data-theme="light"] body.analytics-page .insight-row>span,
+  html[data-theme="light"] body.analytics-page .hour-row {color:#263d2d!important}
+  html[data-theme="light"] body.analytics-page .insight-row>strong,
+  html[data-theme="light"] body.analytics-page .hour-row strong {color:#17251c!important}
+  html[data-theme="light"] body.analytics-page .insight-row>small,
+  html[data-theme="light"] body.analytics-page .insight-unavailable,
+  html[data-theme="light"] body.analytics-page .insight-hours>p {color:#526557!important}
+  html[data-theme="light"] body.analytics-page .hour-rank {color:#236b36!important}
+  html[data-theme="light"] body.analytics-page .comparison-panel th {color:#36563c!important}
+  html[data-theme="light"] body.analytics-page .anomaly-item {background:#fff4dc!important;color:#493313!important;border-left-color:#a96a12!important}
+  html[data-theme="light"] body.analytics-page .member-chart-summary>div {background:#eff7ed!important;border-color:#c5d9bf!important}
+  html[data-theme="light"] body.analytics-page .member-chart-summary span {color:#405b45!important}
+  html[data-theme="light"] body.analytics-page .member-chart-summary strong,
+  html[data-theme="light"] body.analytics-page .member-chart-summary strong.is-positive,
+  html[data-theme="light"] body.analytics-page .member-chart-summary strong.is-negative {color:#203b28!important;text-shadow:none!important}
+  html[data-theme="light"] body.analytics-page .member-chart-summary strong.is-positive {color:#216b32!important}
+  html[data-theme="light"] body.analytics-page .member-chart-summary strong.is-negative {color:#a33427!important}
+  html[data-theme="light"] body.analytics-page .member-chart-guide {color:#36563c!important}
+  html[data-theme="light"] body.analytics-page .member-chart-guide small,
+  html[data-theme="light"] body.analytics-page .member-chart-footnote {color:#526b56!important}
+}
+@media (max-width:760px) {
+  html[data-theme="light"] body.analytics-page .stats article {background:linear-gradient(155deg,#263e29,#14251b 62%,#101b17)!important}
+  html[data-theme="light"] body.analytics-page .stats article>span {color:#d8e9d1!important;text-shadow:none!important}
+  html[data-theme="light"] body.analytics-page .stats article>strong {color:#fff!important;text-shadow:none!important}
+  html[data-theme="light"] body.analytics-page .stats article>small {color:#b3c6ad!important;text-shadow:none!important}
+  html[data-theme="light"] body.analytics-page .member-chart-summary>div {background:rgba(6,17,10,.72)!important;border-color:rgba(152,197,132,.3)!important}
+  html[data-theme="light"] body.analytics-page .member-chart-summary span,
+  html[data-theme="light"] body.analytics-page .member-chart-guide {color:#c3d3bd!important}
+  html[data-theme="light"] body.analytics-page .member-chart-summary strong {color:#fff!important}
+  html[data-theme="light"] body.analytics-page .member-chart-summary strong.is-positive {color:#a7e77c!important}
+  html[data-theme="light"] body.analytics-page .member-chart-summary strong.is-negative {color:#ff9b83!important}
+  html[data-theme="light"] body.analytics-page .member-chart-guide small,
+  html[data-theme="light"] body.analytics-page .member-chart-footnote {color:#aebfa9!important}
+  html[data-theme="light"] body.analytics-page .insights-heading h2 {color:#f2ffe9!important}
+  html[data-theme="light"] body.analytics-page .insights-heading>div>p:last-child {color:#b8cbb4!important}
+  html[data-theme="light"] body.analytics-page .insight-row>span,
+  html[data-theme="light"] body.analytics-page .hour-row,
+  html[data-theme="light"] body.analytics-page .insight-row>strong,
+  html[data-theme="light"] body.analytics-page .hour-row strong {color:#e2ece3!important}
+  html[data-theme="light"] body.analytics-page .insight-row>small,
+  html[data-theme="light"] body.analytics-page .insight-unavailable,
+  html[data-theme="light"] body.analytics-page .insight-hours>p {color:#b8c8ba!important}
+  html[data-theme="light"] body.analytics-page .anomaly-item {background:rgba(90,62,25,.72)!important;color:#fff0cc!important;border-left-color:#e6b45b!important}
+}
+@media (min-width:761px) {
+  html[data-theme="light"] body.changelog-page .changelog-card:not([open]) h2,
+  html[data-theme="light"] body.changelog-page .changelog-card:not([open]) .changelog-summary-meta,
+  html[data-theme="light"] body.changelog-page .changelog-card:not([open]) .changelog-summary-meta time {color:#f2f7ed!important;text-shadow:none!important}
+  html[data-theme="light"] body.changelog-page .changelog-card:not([open]) summary p {color:#c5d4c7!important}
+  html[data-theme="light"] body.changelog-page .changelog-card:not([open]) .edition-badge.other {color:#e0e9df!important}
+  html[data-theme="light"] body.changelog-page .changelog-toolbar .changelog-search span,
+  html[data-theme="light"] body.changelog-page .changelog-toolbar .filter-label {color:#d4e3d0!important}
+  html[data-theme="light"] body.changelog-page .changelog-status span {color:#e0e9df!important}
+}
+html[data-theme="light"] body.analytics-page input::placeholder,
+html[data-theme="light"] body.changelog-page input::placeholder {color:#647568;opacity:1}
+html[data-theme="light"] :is(.analytics-page,.changelog-page) :is(button,input,select):disabled {color:#66756a;opacity:.78}
