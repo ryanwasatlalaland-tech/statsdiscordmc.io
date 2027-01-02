@@ -370,3 +370,25 @@ html{scroll-behavior:smooth}
 .analytics-page .page-history-launcher{margin:24px 0 0}
 @media(max-width:920px){.analytics-page .stats-card-dialog{width:calc(100vw - 22px);max-width:calc(100vw - 22px);max-height:calc(100dvh - 34px);padding:14px}.analytics-page .stats-card-dialog-head h2{font-size:19px}.analytics-page .stats-card-dialog .stats-share-actions{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.analytics-page .stats-card-dialog{padding:12px}.analytics-page .stats-card-dialog .stats-share-actions{grid-template-columns:1fr}}
+
+
+/* Invite details launcher sits directly beneath the live Discord invite. */
+.analytics-page .server-hero .invite-actions{display:grid;grid-column:4;gap:8px;align-self:center;min-width:0;margin-top:44px}
+.analytics-page .server-hero .invite-actions .invite-button{width:100%;margin:0;justify-content:center;text-align:center}
+.analytics-page .server-hero .invite-details-button{width:100%;min-height:42px;justify-content:center;background:rgba(30,49,35,.94)!important;color:#e9f5e3!important;border-color:#72905f!important}
+.analytics-page .server-hero .invite-details-button:hover{background:#34543a!important}
+.analytics-page .invite-details-dialog{width:min(620px,calc(100vw - 36px))}
+.analytics-page .invite-details-list{display:grid;gap:0;margin:0;padding:5px 0}
+.analytics-page .invite-details-list>div{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:14px;padding:13px 4px;border-bottom:1px solid rgba(202,225,194,.16)}
+.analytics-page .invite-details-list>div:last-child{border-bottom:0}
+.analytics-page .invite-details-list dt{color:#b9d3ae;font-size:11px;font-weight:800}
+.analytics-page .invite-details-list dd{min-width:0;margin:0;color:#f4f8ed;font-size:12px;font-weight:750;text-align:right;overflow-wrap:anywhere}
+@media(max-width:920px){
+ .analytics-page .server-hero .invite-actions{grid-column:1/-1;width:100%;margin:0;gap:8px}
+ .analytics-page .server-hero .invite-actions .invite-button,.analytics-page .server-hero .invite-details-button{width:100%;min-height:44px}
+}
+@media(max-width:480px){
+ .analytics-page .invite-details-list>div{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:9px;padding:11px 2px}
+ .analytics-page .invite-details-list dt{font-size:10px}
+ .analytics-page .invite-details-list dd{font-size:11px}
+}
