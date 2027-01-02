@@ -47,7 +47,7 @@ A compact race widget appears in the analytics sidebar, and the full experience 
 - Animated progress track, using the Minecraft Discord server icon as the moving racer and the Marvel Rivals server icon as the target when available.
 - Displays both member counts, the gap to close, and an overtaking message when Minecraft takes the lead.
 - Marvel Rivals invite details are refreshed periodically; the last successful count and icon are cached locally so a temporary request failure does not immediately erase the display.
-- The standalone page has its own refresh and copy-link controls.
+- The standalone page has its own refresh and copy-link controls, plus an **Add race to your Discord** setup panel with instructions for creating a private webhook and running the updater from a fork.
 - Relative progress and gap movement between saved readings.
 - A race-history chart built from paired readings collected by that browser.
 - Hall-of-fame records: highest Minecraft count, biggest Minecraft lead, closest recorded gap, and first recorded overtake.
