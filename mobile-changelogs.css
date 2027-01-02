@@ -342,3 +342,86 @@
     color:#e0ebdc!important; background:#1b2b21!important;
   }
 }
+
+
+/* FINAL MOBILE INK OVERRIDE
+   The legacy archive stylesheet assigns parchment/brown ink to collapsed
+   entries. Force a complete mobile text palette across every nested node,
+   including article markup returned by the changelog feed. */
+@media (max-width:760px) {
+  .changelog-page .changelog-list,
+  .changelog-page .changelog-list .changelog-card,
+  .changelog-page .changelog-list .changelog-card > summary,
+  .changelog-page .changelog-list .changelog-card > summary *,
+  .changelog-page .changelog-list .changelog-card .changelog-body,
+  .changelog-page .changelog-list .changelog-card .changelog-body *,
+  .changelog-page .changelog-list .changelog-card .changelog-summary-meta,
+  .changelog-page .changelog-list .changelog-card .changelog-summary-meta * {
+    color:#edf5e9!important;
+    -webkit-text-fill-color:#edf5e9!important;
+    text-shadow:none!important;
+    opacity:1!important;
+  }
+  .changelog-page .changelog-list .changelog-card > summary {
+    background:#1b2b21!important;
+  }
+  .changelog-page .changelog-list .changelog-card > summary h1,
+  .changelog-page .changelog-list .changelog-card > summary h2,
+  .changelog-page .changelog-list .changelog-card > summary h3,
+  .changelog-page .changelog-list .changelog-card > summary strong,
+  .changelog-page .changelog-list .changelog-card > summary b {
+    color:#ffffff!important;
+    -webkit-text-fill-color:#ffffff!important;
+    font-weight:850!important;
+  }
+  .changelog-page .changelog-list .changelog-card > summary p,
+  .changelog-page .changelog-list .changelog-card > summary small,
+  .changelog-page .changelog-list .changelog-card > summary time,
+  .changelog-page .changelog-list .changelog-card > summary .changelog-summary-meta,
+  .changelog-page .changelog-list .changelog-card > summary .changelog-summary-meta * {
+    color:#d2dfcd!important;
+    -webkit-text-fill-color:#d2dfcd!important;
+  }
+  .changelog-page .changelog-list .changelog-card .changelog-body p,
+  .changelog-page .changelog-list .changelog-card .changelog-body li,
+  .changelog-page .changelog-list .changelog-card .changelog-body ul,
+  .changelog-page .changelog-list .changelog-card .changelog-body ol,
+  .changelog-page .changelog-list .changelog-card .changelog-body blockquote,
+  .changelog-page .changelog-list .changelog-card .changelog-body span,
+  .changelog-page .changelog-list .changelog-card .changelog-body div {
+    color:#e1ebe0!important;
+    -webkit-text-fill-color:#e1ebe0!important;
+  }
+  .changelog-page .changelog-list .changelog-card .changelog-body :is(h1,h2,h3,h4,h5,h6,strong,b) {
+    color:#ffffff!important;
+    -webkit-text-fill-color:#ffffff!important;
+  }
+  .changelog-page .changelog-list .changelog-card .changelog-body a {
+    color:#b8ed91!important;
+    -webkit-text-fill-color:#b8ed91!important;
+    text-decoration:underline!important;
+  }
+  .changelog-page .changelog-list .changelog-card .changelog-body code,
+  .changelog-page .changelog-list .changelog-card .changelog-body pre {
+    color:#f1f7ed!important;
+    -webkit-text-fill-color:#f1f7ed!important;
+    background:#0d1911!important;
+  }
+  .changelog-page .changelog-list .changelog-card .changelog-body th {
+    color:#ffffff!important;
+    -webkit-text-fill-color:#ffffff!important;
+    background:#36523b!important;
+  }
+  .changelog-page .changelog-list .changelog-card .changelog-body td {
+    color:#edf5e9!important;
+    -webkit-text-fill-color:#edf5e9!important;
+    background:#203126!important;
+  }
+  .changelog-page .changelog-list .changelog-card .changelog-badges *,
+  .changelog-page .changelog-list .changelog-card .recent-badge,
+  .changelog-page .changelog-list .changelog-card .save-article,
+  .changelog-page .changelog-list .changelog-card .chevron {
+    color:#ffffff!important;
+    -webkit-text-fill-color:#ffffff!important;
+  }
+}
