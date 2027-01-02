@@ -218,7 +218,9 @@ function openReader(index){
 }
 function updateReaderProgress(){const c=byId("readerContent");if(!c)return;const max=c.scrollHeight-c.clientHeight;byId("readerProgress").style.width=(max>0?Math.min(100,c.scrollTop/max*100):100)+"%";}
 function setupReader(){
-  byId("changelogList").addEventListener("click",event=>{
+  byId("shareChangelogArchive").addEventListener("click",()=>shareChangelogArchive(byId("shareChangelogArchive")));
+
+byId("changelogList").addEventListener("click",event=>{
     const button=event.target.closest("[data-read-id]");if(!button)return;event.preventDefault();event.stopPropagation();
     const list=[...state.articles].sort((a,b)=>new Date(b.createdAt||b.updatedAt||0)-new Date(a.createdAt||a.updatedAt||0));
     openReader(list.findIndex(item=>String(item.id)===button.dataset.readId));
@@ -372,6 +374,49 @@ byId("latestEntryLink").addEventListener("click",event=>{
     card.scrollIntoView({behavior:"smooth",block:"start"});
   }
 });
+
+async function shareChangelogArchive(button){
+  const url=new URL(location.href);
+  url.hash="";
+  const shareData={
+    title:"Minecraft Changelogs — Java & Bedrock Update Library",
+    text:"Explore the Minecraft community changelog library, with Java releases and snapshots, Bedrock updates, betas and previews, searchable notes, and links to original release information.",
+    url:url.href
+  };
+  const original=button.textContent;
+  button.disabled=true;
+  if(typeof navigator.share==="function"){
+    try{
+      await navigator.share(shareData);
+      button.textContent="✓ Shared";
+      button.classList.add("copied");
+      window.setTimeout(()=>{button.textContent=original;button.classList.remove("copied");button.disabled=false;},2600);
+      return;
+    }catch(error){
+      if(error?.name==="AbortError"){button.textContent=original;button.disabled=false;return;}
+    }
+  }
+  let copied=false;
+  try{
+    if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url.href);copied=true;}
+  }catch{}
+  if(!copied){
+    const field=document.createElement("textarea");
+    field.value=url.href;
+    field.setAttribute("readonly","");
+    field.style.position="fixed";
+    field.style.opacity="0";
+    document.body.append(field);
+    field.select();
+    try{copied=document.execCommand("copy")}catch{}
+    field.remove();
+  }
+  button.textContent=copied?"✓ Link copied":"Copy link manually";
+  button.classList.toggle("copied",copied);
+  if(!copied)button.title=url.href;
+  button.disabled=false;
+  window.setTimeout(()=>{button.textContent=original;button.classList.remove("copied");button.removeAttribute("title");},2600);
+}
 
 async function shareArticlePermalink(button){
   const card=button.closest(".changelog-card");
