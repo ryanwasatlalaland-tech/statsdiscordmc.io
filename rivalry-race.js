@@ -309,6 +309,29 @@
     }
     syncMinecraftServerIcon();
     render();
+    const embedButton = byId("rivalryEmbedSetupButton");
+    const embedPanel = byId("raceEmbedSetup");
+    const closeEmbedSetup = () => {
+      if (!embedPanel) return;
+      embedPanel.hidden = true;
+      document.body.classList.remove("race-embed-open");
+      if (embedPanel._closeOnEscape) document.removeEventListener("keydown", embedPanel._closeOnEscape);
+      embedButton?.focus();
+    };
+    const openEmbedSetup = () => {
+      const dialog = embedPanel?.querySelector(".race-embed-dialog");
+      if (!embedPanel || !dialog) return;
+      embedPanel.hidden = false;
+      document.body.classList.add("race-embed-open");
+      dialog.focus();
+      const closeOnEscape = event => {
+        if (event.key === "Escape") closeEmbedSetup();
+      };
+      document.addEventListener("keydown", closeOnEscape);
+      embedPanel._closeOnEscape = closeOnEscape;
+    };
+    embedButton?.addEventListener("click", openEmbedSetup);
+    embedPanel?.querySelectorAll("[data-close-embed-setup]").forEach(button => button.addEventListener("click", closeEmbedSetup));
     const expand = byId("rivalryExpandToggle"), extra = byId("rivalryExtra");
     expand?.addEventListener("click", () => {
       const open = expand.getAttribute("aria-expanded") !== "true";
