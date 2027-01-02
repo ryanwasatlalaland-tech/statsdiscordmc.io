@@ -669,13 +669,13 @@ function render(payload) {
         celebration.className = "milestone-celebration";
         celebration.setAttribute("role", "status");
         celebration.textContent = `✦ ${fmt(reached)} MEMBERS REACHED! ✦`;
-        for (let i = 0; i < 14; i++) {
+        for (let i = 0; i < 24; i++) {
           const spark = document.createElement("i");
           spark.className = "milestone-spark";
           spark.style.setProperty("--spark", String(i));
-          const angle = (i / 14) * Math.PI * 2;
-          spark.style.setProperty("--dx", `${Math.round(Math.cos(angle) * 76)}px`);
-          spark.style.setProperty("--dy", `${Math.round(Math.sin(angle) * 48 - 20)}px`);
+          const angle = (i / 24) * Math.PI * 2;
+          spark.style.setProperty("--dx", `${Math.round(Math.cos(angle) * 112)}px`);
+          spark.style.setProperty("--dy", `${Math.round(Math.sin(angle) * 72 - 24)}px`);
           celebration.append(spark);
         }
         banner.append(celebration);
