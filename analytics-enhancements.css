@@ -392,3 +392,22 @@ html{scroll-behavior:smooth}
  .analytics-page .invite-details-list dt{font-size:10px}
  .analytics-page .invite-details-list dd{font-size:11px}
 }
+
+
+/* Worker diagnostics now owns a full-width row instead of occupying half
+   of the old two-column layout left behind by the invite details panel. */
+.analytics-page .worker-diagnostics-section{display:block!important;width:100%;min-width:0;margin:22px 0 0}
+.analytics-page .worker-diagnostics-card{width:100%;min-width:0;padding:24px!important;background:linear-gradient(135deg,rgba(73,111,55,.13),transparent 58%),var(--panel,#202a2d)!important}
+.analytics-page .worker-diagnostics-card .panel-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.analytics-page .worker-diagnostics-card .panel-head h2{margin:3px 0 5px;font-size:clamp(21px,2vw,26px)!important}
+.analytics-page .worker-diagnostics-card .panel-head p:last-child{max-width:620px;margin:0}
+.analytics-page .worker-diagnostics-mark{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border:2px solid rgba(130,190,101,.45);background:rgba(81,133,58,.18);color:#b9e69c;font-size:25px;box-shadow:3px 3px 0 rgba(0,0,0,.2)}
+.analytics-page .worker-diagnostics-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;margin:0!important}
+.analytics-page .worker-diagnostics-grid>div{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center;gap:8px!important;min-width:0;min-height:82px;padding:14px 16px;border:1px solid rgba(139,188,119,.22);background:rgba(8,17,12,.25);border-radius:3px}
+.analytics-page .worker-diagnostics-grid dt{color:#a9c89e!important;font-size:10px;font-weight:850;letter-spacing:.07em;text-transform:uppercase}
+.analytics-page .worker-diagnostics-grid dd{min-width:0;margin:0;color:#f1f7ed!important;font-size:14px;font-weight:850;text-align:left!important;overflow-wrap:anywhere}
+html[data-theme="light"] .analytics-page .worker-diagnostics-card{background:linear-gradient(135deg,rgba(115,157,84,.12),transparent 58%),#fffdf6!important}
+html[data-theme="light"] .analytics-page .worker-diagnostics-mark{color:#286a32;border-color:#b8d3ad;background:#edf7e8}
+html[data-theme="light"] .analytics-page .worker-diagnostics-grid>div{background:#f0f6ec;border-color:#d1e0c9}
+html[data-theme="light"] .analytics-page .worker-diagnostics-grid dt{color:#526b4c!important}
+html[data-theme="light"] .analytics-page .worker-diagnostics-grid dd{color:#1e3022!important}
