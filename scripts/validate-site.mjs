@@ -174,3 +174,5 @@ assert.ok(read("mobile-race.css").includes("Keep race figures crisp on small scr
 
 assert.ok(read("analytics-enhancements.css").includes("Animated Minecraft resource cards") && read("analytics-enhancements.css").includes("@keyframes stat-block-arrive") && read("analytics-enhancements.css").includes("prefers-reduced-motion:reduce"), "Minecraft stat cards must have staggered entrance animation, hover polish and reduced-motion support.");
 assert.ok(read("mobile-stats.css").includes("staggered resource-card motion"), "Mobile stat cards must retain touch-friendly animation behaviour.");
+
+assert.ok(read("analytics-enhancements.css").includes("@keyframes stat-block-drop") && read("analytics-enhancements.css").includes("@keyframes stat-number-pop") && read("analytics-enhancements.css").includes("rotateX(3deg)"), "Stat cards must use pronounced block-drop, number-pop and 3D hover animations.");
