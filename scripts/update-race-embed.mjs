@@ -23,10 +23,38 @@ const [minecraft, marvel] = await Promise.all([
   requestJson("https://discord.com/api/v10/invites/marvelrivals?with_counts=true")
 ]);
 
-const minecraftCount = Number(minecraft.approximate_member_count);
 const marvelCount = Number(marvel.approximate_member_count);
-if (!Number.isFinite(minecraftCount) || !Number.isFinite(marvelCount) || minecraftCount <= 0 || marvelCount <= 0) {
-  throw new Error("Discord did not return valid member counts for both servers.");
+if (!Number.isFinite(marvelCount) || marvelCount <= 0) {
+  throw new Error("Discord did not return a valid Marvel Rivals member count.");
+}
+
+// The race must use the Minecraft guild recorded by the main stats collector.
+// This prevents a bad/incorrect invite response (for example, a one-member
+// invite target) from making the live race appear to start at zero.
+const snapshotPath = path.resolve("data/data.json");
+let snapshotData = null;
+try {
+  snapshotData = JSON.parse(await fs.readFile(snapshotPath, "utf8"));
+} catch {}
+const latestSnapshot = Array.isArray(snapshotData?.history) ? snapshotData.history.at(-1) : null;
+const snapshotCount = Number(latestSnapshot?.members);
+const expectedGuildId = snapshotData?.server?.guildId;
+const returnedGuildId = minecraft.guild?.id;
+const liveMinecraftCount = Number(minecraft.approximate_member_count);
+const inviteMatchesMinecraft = Boolean(expectedGuildId && returnedGuildId === expectedGuildId);
+const liveCountLooksValid = Number.isFinite(liveMinecraftCount) && liveMinecraftCount >= 1000;
+
+let minecraftCount;
+if (inviteMatchesMinecraft && liveCountLooksValid) {
+  minecraftCount = liveMinecraftCount;
+} else if (Number.isFinite(snapshotCount) && snapshotCount >= 1000) {
+  minecraftCount = snapshotCount;
+  console.warn(
+    "Minecraft invite response did not match the recorded Minecraft server or returned an implausible count; using the latest saved Minecraft snapshot (" +
+    Math.round(snapshotCount).toLocaleString("en-GB") + "). Check the DISCORD_INVITE repository variable."
+  );
+} else {
+  throw new Error("Minecraft invite returned an unexpected server/count and no valid saved Minecraft snapshot is available. Check DISCORD_INVITE.");
 }
 
 const gap = Math.abs(marvelCount - minecraftCount);
