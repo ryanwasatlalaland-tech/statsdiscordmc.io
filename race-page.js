@@ -409,10 +409,14 @@
       img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src=url;
     });
   }
-  async function downloadShareCard() {
-    if(!(ourMembers>0)||!(rivalMembers>0)){addFeed("Share card is waiting for both member counts.","normal");return;}
-    const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=630;
-    const ctx=canvas.getContext("2d");if(!ctx)return;
+  async function renderShareCard() {
+    const status=byId("raceShareStatus"),canvas=byId("raceShareCanvas");
+    if(!(ourMembers>0)||!(rivalMembers>0)){
+      if(status)status.textContent="The preview will be ready once both community counts have loaded.";
+      return false;
+    }
+    if(!canvas)return false;
+    const ctx=canvas.getContext("2d");if(!ctx)return false;
     const night=document.body.dataset.cycle==="night",ahead=ourMembers>rivalMembers;
     const difference=Math.abs(ourMembers-rivalMembers);
     const backgroundUrl="https://images.ctfassets.net/8y6ykjruobr4/4TbGiwmx9qMD6gzC3z6Wc/a6bde24f3614bdba062ba080ed09431c/1_20_cherry1.jpg";
@@ -479,19 +483,63 @@
     fit(ahead?format(difference)+" MEMBERS AHEAD":format(difference)+" MEMBERS TO CATCH",600,480,660,16,"#4b3a24","'Press Start 2P', monospace");
     fit("LIVE ESTIMATES  •  "+new Date().toLocaleString("en-GB"),600,566,1000,14,"#fff2c9","bold 16px 'DM Sans', sans-serif");
     fit("STATS DISCORD MC  /  LIVE RACE",600,597,1000,12,"#e5f5cf","bold 13px 'DM Sans', sans-serif");
+
     try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;}catch{}
+    if(status)status.textContent="Preview ready · "+new Date().toLocaleString("en-GB");
+    return true;
+  }
+  function raceCardBlob(){
+    const canvas=byId("raceShareCanvas");
+    return new Promise((resolve,reject)=>{
+      if(!canvas){reject(new Error("Race card preview is unavailable."));return;}
+      try{canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("The race card could not be exported.")),"image/png");}
+      catch(error){reject(error);}
+    });
+  }
+  async function downloadShareCard() {
+    const status=byId("raceShareStatus"),button=byId("raceDownloadCard");
     try{
-      canvas.toBlob(blob=>{
-        if(!blob){addFeed("The race card could not be exported. Check that the background and icon images allow sharing.","normal");return;}
-        const url=URL.createObjectURL(blob),link=document.createElement("a");
-        link.href=url;link.download="minecraft-discord-race-"+new Date().toISOString().slice(0,10)+".png";
-        document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
-        addFeed("Race card generated with the site background and Discord server icons.","normal");
-      },"image/png");
+      if(!await renderShareCard())return;
+      if(button)button.disabled=true;
+      const blob=await raceCardBlob(),url=URL.createObjectURL(blob),link=document.createElement("a");
+      link.href=url;link.download="minecraft-discord-race-"+new Date().toISOString().slice(0,10)+".png";
+      document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+      if(status)status.textContent="Race card downloaded successfully.";
     }catch(error){
-      console.warn("Race card image export failed; a cross-origin image may block canvas export.",error);
-      addFeed("The race card could not be exported because an image host blocked canvas access.","normal");
-    }
+      console.warn("Race card image export failed.",error);
+      if(status)status.textContent="The card could not be exported. An image host may be blocking canvas access.";
+    }finally{if(button)button.disabled=false;}
+  }
+  async function shareShareCard(){
+    const status=byId("raceShareStatus"),button=byId("raceShareImage");
+    try{
+      if(!await renderShareCard())return;
+      const blob=await raceCardBlob(),file=new File([blob],"minecraft-discord-race.png",{type:"image/png"});
+      if(typeof navigator.share==="function"&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+        await navigator.share({files:[file],title:"Minecraft vs. Marvel Rivals race",text:"The latest Minecraft Discord member race."});
+        if(status)status.textContent="Race card shared.";
+      }else{
+        if(status)status.textContent="Image sharing is not available here. Download the PNG instead.";
+      }
+    }catch(error){
+      if(error?.name==="AbortError"){if(status)status.textContent="Sharing cancelled.";return;}
+      console.warn("Race card sharing failed.",error);
+      if(status)status.textContent="Could not share the image on this device. Try downloading it instead.";
+    }finally{if(button)button.disabled=false;}
+  }
+  function openRaceShareDialog(){
+    const dialog=byId("raceShareDialog"),status=byId("raceShareStatus");
+    if(!dialog)return;
+    if(!dialog.open)dialog.showModal();
+    if(status)status.textContent="Preparing your live race card…";
+    renderShareCard().then(ready=>{
+      const download=byId("raceDownloadCard"),share=byId("raceShareImage");
+      if(download)download.disabled=!ready;
+      if(share)share.disabled=!ready;
+    }).catch(error=>{
+      console.warn("Race card preview failed.",error);
+      if(status)status.textContent="The preview could not be generated. Please try again.";
+    });
   }
   function applyPayload(payload,sourceLabel) {
     const latest=latestPoint(payload);if(!latest)return false;
@@ -586,12 +634,12 @@
     setWeather();
     weatherTimer=setInterval(setWeather,12*60*1000);
     byId("rivalryCreeper")?.addEventListener("click",triggerSecretInteraction);
-    byId("raceShareButton")?.addEventListener("click",copyRaceLink);
+    byId("raceCopyLinkButton")?.addEventListener("click",copyRaceLink);
     byId("raceEmbedSetupButton")?.addEventListener("click",openEmbedSetup);
     if(window.location.hash==="#discord-setup")openEmbedSetup();
     byId("raceEmbedSetup")?.querySelectorAll("[data-close-embed-setup]").forEach(button=>button.addEventListener("click",closeEmbedSetup));
     byId("raceRefreshButton")?.addEventListener("click",()=>refreshRaceData(true));
-    byId("raceShareCardButton")?.addEventListener("click",downloadShareCard);
+    byId("raceShareCardButton")?.addEventListener("click",openRaceShareDialog);\n    byId("raceDownloadCard")?.addEventListener("click",downloadShareCard);\n    byId("raceShareImage")?.addEventListener("click",shareShareCard);\n    byId("raceShareDialog")?.addEventListener("click",event=>{if(event.target===byId("raceShareDialog"))byId("raceShareDialog").close();});\n    byId("raceShareDialog")?.querySelector("[data-close-race-share]")?.addEventListener("click",()=>byId("raceShareDialog").close());
     byId("raceSoundButton")?.addEventListener("click",event=>{
       soundEnabled=!soundEnabled;event.currentTarget.setAttribute("aria-pressed",String(soundEnabled));
       event.currentTarget.textContent=soundEnabled?"♫ Victory sound: on":"♫ Victory sound: off";
