@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 
 const read = path => fs.readFileSync(path, "utf8");
 const index = read("index.html");
+assert.ok(index.includes('id="openInviteDetails"') && index.includes('id="inviteDetailsDialog"') && index.includes('id="inviteCode"') && !index.includes('<h2>Invite details</h2><p>The Discord server source being monitored'), "Invite details must be moved into a modal launched from the invite button.");
+assert.ok(read("invite-details.js").includes("showModal") && read("invite-details.js").includes("data-close-invite-details"), "Invite details modal must support opening and closing.");
 const racePage = read("race.html");
 const raceScript = read("race-page.js");
 const archivePage = read("changelogs.html");
@@ -21,7 +23,7 @@ assert.ok(!index.includes('id="history"\n      <div class="panel-head"'), "Count
 
 assert.ok(read("analytics-plus.js").includes('"#00e676"') && read("analytics-plus.js").includes('"#ff5252"') && read("analytics-plus.js").includes("borderWidth:1.5"), "Daily member gains and losses chart must use high-contrast colours and visible bar outlines.");
 assert.ok(index.includes("light-mode-contrast.css?v=20270102-light-audit1") && read("light-mode-contrast.css").includes("member-chart-summary") && read("light-mode-contrast.css").includes("changelog-card:not([open])"), "Light mode contrast overrides must cover dashboard and changelog text.");
-for (const asset of ["analytics-plus.js", "share-card.js", "site-extras.js", "site-extras.css", "config.js", "rivalry-race.js", "rivalry-race.css"]) {
+for (const asset of ["invite-details.js", "analytics-plus.js", "share-card.js", "site-extras.js", "site-extras.css", "config.js", "rivalry-race.js", "rivalry-race.css"]) {
   assert.ok(index.includes(asset), `Missing dashboard asset: ${asset}`);
 }
 for (const asset of ["site-extras.js", "site-extras.css"]) {
