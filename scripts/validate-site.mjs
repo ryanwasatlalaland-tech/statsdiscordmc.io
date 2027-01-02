@@ -176,3 +176,7 @@ assert.ok(read("analytics-enhancements.css").includes("Animated Minecraft resour
 assert.ok(read("mobile-stats.css").includes("staggered resource-card motion"), "Mobile stat cards must retain touch-friendly animation behaviour.");
 
 assert.ok(read("analytics-enhancements.css").includes("@keyframes stat-block-drop") && read("analytics-enhancements.css").includes("@keyframes stat-number-pop") && read("analytics-enhancements.css").includes("rotateX(3deg)"), "Stat cards must use pronounced block-drop, number-pop and 3D hover animations.");
+
+assert.ok(read("app.js").includes("setAnimatedStatValue") && read("app.js").includes("requestAnimationFrame(tick)") && read("app.js").includes("prefers-reduced-motion: reduce"), "Headline stat values must animate like XP when they load or change and respect reduced motion.");
+assert.ok(read("analytics-enhancements.css").includes("Subtle Minecraft XP polish") && read("analytics-enhancements.css").includes("repeating-linear-gradient(90deg,#58d83e") && read("analytics-enhancements.css").includes("xp-number-glint"), "The milestone meter must use a Minecraft XP-bar treatment and stat cards a gentle value-update glow.");
+assert.ok(index.includes("analytics-enhancements.css?v=20270102-xp-card-polish1") && index.includes("mobile-stats.css?v=20270102-xp-card-polish1") && index.includes("app.js?v=20270102-xp-number-countup1"), "The XP card styling and counter updates must bust cached dashboard assets.");
