@@ -1002,3 +1002,10 @@
   .changelog-page .changelog-summary-meta time { grid-column:1; grid-row:2; max-width:none; justify-self:start; }
   .changelog-page .changelog-card .chevron { grid-column:2; grid-row:1; }
 }
+
+
+/* Dashboard refresh lives with the floating theme/status controls. */
+.mobile-refresh-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:0 9px;border:1px solid rgba(166,224,125,.35);border-radius:10px;background:linear-gradient(180deg,#315b36,#183020);color:#f4ffe9;font:900 10px/1 "DM Sans",sans-serif;white-space:nowrap;cursor:pointer}
+.mobile-refresh-button:hover{background:linear-gradient(180deg,#426f3b,#25462d)}
+.mobile-refresh-button:disabled{opacity:.65;cursor:wait}
+@media(max-width:380px){.mobile-refresh-button{gap:3px;padding-inline:6px;font-size:9px}}
