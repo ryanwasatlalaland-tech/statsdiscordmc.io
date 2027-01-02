@@ -154,3 +154,5 @@
 @media (prefers-reduced-motion:reduce) {
   body.analytics-page .shell>aside.unified-sidebar { transition:none!important; }
 }
+
+@media(max-width:920px){body.analytics-page #openStatsShareDialog{min-height:44px;width:100%;justify-content:center;border-radius:12px;font-size:11px}body.analytics-page .page-history-launcher{margin-top:8px}}
