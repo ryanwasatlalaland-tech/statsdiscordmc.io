@@ -91,19 +91,51 @@ html[data-theme="light"] :is(.analytics-page,.changelog-page) :is(button,input,s
   opacity:1;background:rgba(55,190,58,.4);box-shadow:0 0 8px rgba(76,255,80,.7);outline:1px solid #8cff84;
 }
 .green-pixel-screen-flare {
-  position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;
+  position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;overflow:hidden;isolation:isolate;
   background:
-    repeating-linear-gradient(0deg,rgba(80,255,75,.16) 0 2px,transparent 2px 5px),
-    radial-gradient(ellipse at center,rgba(83,255,67,.42),rgba(30,190,40,.2) 48%,transparent 78%);
+    repeating-linear-gradient(0deg,rgba(80,255,75,.2) 0 2px,transparent 2px 5px),
+    radial-gradient(ellipse at center,rgba(150,255,112,.7),rgba(55,255,55,.3) 30%,rgba(30,190,40,.16) 58%,transparent 78%);
   mix-blend-mode:screen;
 }
-.green-pixel-screen-flare.pixel-flare-active {animation:green-pixel-flare .72s steps(5,end) both;}
+.green-pixel-screen-flare::before,
+.green-pixel-screen-flare::after {content:"";position:absolute;pointer-events:none;}
+.green-pixel-screen-flare::before {
+  inset:-25%;
+  background:
+    conic-gradient(from 12deg at 50% 50%,transparent 0 8%,rgba(160,255,105,.55) 9% 10%,transparent 11% 23%,rgba(90,255,75,.42) 24% 25%,transparent 26% 48%,rgba(180,255,125,.55) 49% 50%,transparent 51% 72%,rgba(90,255,75,.42) 73% 74%,transparent 75%),
+    radial-gradient(circle at center,rgba(220,255,175,.85),rgba(75,255,65,.24) 25%,transparent 62%);
+  opacity:0;transform:scale(.12) rotate(-24deg);
+}
+.green-pixel-screen-flare::after {
+  inset:0;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 7%,rgba(145,255,105,.72) 7.2% 7.7%,transparent 8% 14%),
+    repeating-linear-gradient(0deg,transparent 0 11%,rgba(95,255,75,.62) 11.2% 11.8%,transparent 12% 22%);
+  clip-path:polygon(50% 0,57% 35%,100% 50%,57% 58%,50% 100%,43% 58%,0 50%,43% 42%);
+  opacity:0;transform:scale(.16) rotate(0deg);
+}
+.green-pixel-screen-flare.pixel-flare-active {animation:green-pixel-flare 1.08s steps(7,end) both;}
+.green-pixel-screen-flare.pixel-flare-active::before {animation:pixel-flare-core 1.08s steps(7,end) both;}
+.green-pixel-screen-flare.pixel-flare-active::after {animation:pixel-flare-shards 1.08s steps(7,end) both;}
 @keyframes green-pixel-flare {
-  0%{opacity:0;clip-path:inset(48% 0 48% 0)}
-  18%{opacity:1;clip-path:inset(0 0 0 0)}
-  42%{opacity:.72;clip-path:inset(8% 0 12% 0)}
-  68%{opacity:.38;clip-path:inset(0 0 0 0)}
-  100%{opacity:0;clip-path:inset(0 0 0 0)}
+  0%{opacity:0;clip-path:inset(49% 0 49% 0)}
+  14%{opacity:1;clip-path:inset(0)}
+  32%{opacity:.82;clip-path:inset(4% 0 6%)}
+  58%{opacity:.46;clip-path:inset(0)}
+  78%{opacity:.2;clip-path:inset(12% 0 10%)}
+  100%{opacity:0;clip-path:inset(0)}
+}
+@keyframes pixel-flare-core {
+  0%{opacity:0;transform:scale(.12) rotate(-24deg)}
+  22%{opacity:1;transform:scale(1.12) rotate(8deg)}
+  48%{opacity:.72;transform:scale(1.28) rotate(18deg)}
+  100%{opacity:0;transform:scale(1.65) rotate(34deg)}
+}
+@keyframes pixel-flare-shards {
+  0%{opacity:0;transform:scale(.16) rotate(0deg)}
+  24%{opacity:.9;transform:scale(.72) rotate(12deg)}
+  52%{opacity:.52;transform:scale(1.25) rotate(28deg)}
+  100%{opacity:0;transform:scale(1.7) rotate(45deg)}
 }
 .minecraft-page .minecraft-world-card .server-hero-content {margin-top:0!important;padding-top:22px!important;}
 .minecraft-page .minecraft-world-card .server-identity,
