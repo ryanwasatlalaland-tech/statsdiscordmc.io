@@ -278,3 +278,29 @@ html[data-theme="light"] .analytics-page .member-chart-summary strong.is-negativ
 .analytics-page #shareCardSection{scroll-margin-top:28px}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Sidebar page-progress indicator: the active section reads like a selected inventory slot. */
+.analytics-page .unified-nav a{
+  position:relative;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+}
+.analytics-page .unified-nav a.active{
+  color:#f4ffe9;
+  background:linear-gradient(100deg,rgba(104,177,73,.28),rgba(104,177,73,.09));
+  border-color:rgba(158,222,112,.5);
+  box-shadow:inset 3px 0 0 #a4e36c,0 0 16px rgba(104,177,73,.12);
+  transform:translateX(2px);
+}
+.analytics-page .unified-nav a.active .nav-block{
+  outline:2px solid #d8f6ae;
+  outline-offset:2px;
+  filter:brightness(1.18);
+}
+.analytics-page .unified-nav a:focus-visible{
+  outline:2px solid #c7f39a;
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  .analytics-page .unified-nav a{transition:none}
+}
