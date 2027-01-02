@@ -129,12 +129,26 @@
     const blob=await makeBlob();
     if(!blob){status.textContent="The PNG could not be created in this browser.";return;}
     const file=new File([blob],`minecraft-community-stats-${new Date().toISOString().slice(0,10)}.png`,{type:"image/png"});
-    if(navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))){
-      try{await navigator.share({title:"Minecraft community stats",text:`${latestCard.serverName} — ${number(latestCard.members)} members`,files:[file]});status.textContent="Stats card shared.";}
-      catch(error){if(error.name!=="AbortError")status.textContent="Sharing was unavailable. Use Download PNG instead.";}
-    }else{
-      await download();
-      status.textContent="This browser cannot share files directly, so the PNG was downloaded instead.";
+    const shareUrl=window.location.href.split("#")[0];
+    try {
+      if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
+        await navigator.share({title:"Minecraft community stats",text:`${latestCard.serverName} — ${number(latestCard.members)} members`,files:[file]});
+        status.textContent="Stats image shared.";
+        return;
+      }
+      if(navigator.share) {
+        await navigator.share({title:"Minecraft community stats",text:`${latestCard.serverName} — ${number(latestCard.members)} members`,url:shareUrl});
+        status.textContent="Dashboard link shared. Download the PNG separately to share the image itself.";
+        return;
+      }
+      if(navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        status.textContent="Dashboard link copied. Use Download PNG to save the image itself.";
+        return;
+      }
+      status.textContent="Link sharing is unavailable in this browser. Use Download PNG to save the image.";
+    } catch(error) {
+      if(error.name!=="AbortError") status.textContent="Sharing was unavailable. You can still download the PNG or copy the page link.";
     }
   }
 
