@@ -35,7 +35,10 @@
   }
   .analytics-page .shell>aside.unified-sidebar.mobile-sidebar-open,
   .changelog-page .shell>aside.unified-sidebar.mobile-sidebar-open { transform:translateX(0); visibility:visible; }
-  .unified-sidebar .minecraft-brand,.unified-sidebar .minecraft-nav,.unified-sidebar .sidebar-bottom { display:none!important; }\n  .analytics-page .shell>aside.unified-sidebar{padding:0!important;width:min(350px,89vw)!important;height:auto!important;max-height:calc(100dvh - 90px)!important;top:62px!important;bottom:auto!important;left:10px!important;border:1px solid rgba(166,224,125,.35);border-radius:16px;overflow:visible!important;background:transparent!important;box-shadow:none!important}\n  .analytics-page .unified-sidebar .rivalry-race{display:block!important;width:100%;max-height:calc(100dvh - 105px);overflow-y:auto;margin:0!important;border-radius:15px}\n  .changelog-page .shell>aside.unified-sidebar{display:none!important;}
+  .unified-sidebar .minecraft-brand,.unified-sidebar .minecraft-nav,.unified-sidebar .sidebar-bottom { display:none!important; }
+  .analytics-page .shell>aside.unified-sidebar{padding:0!important;width:min(350px,89vw)!important;height:auto!important;max-height:calc(100dvh - 90px)!important;top:62px!important;bottom:auto!important;left:10px!important;border:1px solid rgba(166,224,125,.35);border-radius:16px;overflow:visible!important;background:transparent!important;box-shadow:none!important}
+  .analytics-page .unified-sidebar .rivalry-race{display:block!important;width:100%;max-height:calc(100dvh - 105px);overflow-y:auto;margin:0!important;border-radius:15px}
+  .changelog-page .shell>aside.unified-sidebar{display:none!important;}
   .unified-sidebar .minecraft-nav { display:grid!important; grid-template-columns:1fr!important; gap:6px!important; }
   .unified-sidebar .minecraft-nav a { min-height:48px; padding:9px 12px; font-size:13px; }
   .unified-sidebar .rivalry-race { flex:0 0 auto; margin-top:18px; }
