@@ -78,6 +78,7 @@ for (const feature of ["DISCORD_RACE_WEBHOOK_URL", "approximate_member_count", "
 assert.ok(read(".github/workflows/update-race-embed.yml").includes("DISCORD_RACE_WEBHOOK_URL"), "The live race embed workflow must use its webhook secret.");
 
 const shareCard = read("share-card.js");
+assert.doesNotThrow(() => new Function(shareCard), "The share-card script must parse so its modal launcher can bind.");
 for (const feature of ["statsShareCanvas", "discord-stats-updated", "downloadStatsCard", "shareStatsCard", "toBlob", "navigator.share", "TOTAL MEMBERS", "GROWTH · 24 HOURS", 'bannerImage.src = "./2026-12-25_14.51.06.png"', "drawImage(bannerImage", "Pixel sparks stay at the edges", "pixel-XP footer", "rgba(5,15,9,.025)", "rgba(4,13,8,.19)", "rgba(8,22,13,.22)", "rgba(4,12,7,.13)", "BANNER ART BY ZOBIE", "YOUTUBE.COM/@ZOBI_3"]) {
   assert.ok(shareCard.includes(feature), `Missing shareable dashboard card feature: ${feature}`);
 }
@@ -96,7 +97,7 @@ assert.ok(index.includes('id="refreshButton"') && index.indexOf('id="refreshButt
 assert.ok(index.includes('id="openHistoryFromHeader"') && index.includes('data-open-history'), "Count history must have a top-level header launcher.");
 assert.ok(!index.includes("page-history-launcher"), "Count history must not remain as a bottom-of-page launcher.");
 assert.ok(index.includes("statsShareCanvas") && index.includes('id="statsShareDialog"') && index.includes('id="openStatsShareDialog"'), "The share card must open from a top-level button into its own modal.");
-assert.ok(index.includes("share-card.js?v=20270102-minecraft-discord1"), "The Minecraft Discord share card must bust cached JavaScript.");
+assert.ok(index.includes("share-card.js?v=20270102-modal-fix1"), "The Minecraft Discord share card must bust cached JavaScript.");
 assert.ok(shareCard.includes('fitText("MINECRAFT DISCORD"') && !shareCard.includes("MINECRAFT COMMUNITY"), "The share card heading must read Minecraft Discord without redundant wording.");
 assert.ok(shareCard.includes('"Press Start 2P", monospace') && shareCard.includes('"Manrope", system-ui, sans-serif') && shareCard.includes('"DM Sans", system-ui, sans-serif'), "The share card must use the dashboard typography.");
 assert.ok(!shareCard.includes('ctx.fillStyle="#8a6237"') && !shareCard.includes('ctx.fillStyle="#b78b52"') && !shareCard.includes('rgba(22,42,29,.62)'), "The share card must not use opaque backing plates or heavy snapshot tiles.");
