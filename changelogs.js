@@ -239,6 +239,11 @@ function openReader(index){
 function updateReaderProgress(){const c=byId("readerContent");if(!c)return;const max=c.scrollHeight-c.clientHeight;byId("readerProgress").style.width=(max>0?Math.min(100,c.scrollTop/max*100):100)+"%";}
 function setupReader(){
   byId("shareChangelogArchive").addEventListener("click",()=>shareChangelogArchive(byId("shareChangelogArchive")));
+  const shareDialog=byId("shareChangelogDialog");
+  shareDialog?.addEventListener("click",event=>{if(event.target===shareDialog)shareDialog.close();});
+  shareDialog?.querySelector("[data-close-share-archive]")?.addEventListener("click",()=>shareDialog.close());
+  byId("shareChangelogNative")?.addEventListener("click",shareArchiveNatively);
+  byId("copyChangelogArchiveLink")?.addEventListener("click",copyChangelogArchiveLink);
 
 byId("changelogList").addEventListener("click",event=>{
     const button=event.target.closest("[data-read-id]");if(!button)return;event.preventDefault();event.stopPropagation();
@@ -317,25 +322,64 @@ function addSavedFilter(){
 }
 
 function addVersionCompare(){
- const toolbar=document.querySelector(".changelog-toolbar");if(!toolbar||byId("versionCompare"))return;
- const panel=document.createElement("section");panel.id="versionCompare";panel.className="changelog-compare panel";
- panel.innerHTML='<div class="panel-head"><div><h2>Compare versions</h2><p>Compare the release-note sections in two collected updates.</p></div></div><div class="compare-controls"><label>Older version<select id="versionOlder"></select></label><label>Newer version<select id="versionNewer"></select></label><button id="versionCompareRun" type="button">Compare updates</button></div><div id="versionCompareResult" aria-live="polite">Choose two versions to compare.</div>';
- toolbar.insertAdjacentElement("afterend",panel);byId("versionCompareRun").addEventListener("click",runVersionCompare);
+  const button=byId("openVersionCompare"),dialog=byId("versionCompareDialog");
+  if(!button||!dialog)return;
+  button.addEventListener("click",()=>{
+    populateVersionCompare();
+    if(!dialog.open)dialog.showModal();
+  });
+  dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+  dialog.querySelector("[data-close-version-compare]")?.addEventListener("click",()=>dialog.close());
+  byId("versionCompareRun")?.addEventListener("click",runVersionCompare);
 }
 function populateVersionCompare(){
- const a=byId("versionOlder"),b=byId("versionNewer");if(!a||!b)return;
- const items=[...state.articles].sort((x,y)=>new Date(x.createdAt||x.updatedAt||0)-new Date(y.createdAt||y.updatedAt||0));
- [a,b].forEach(sel=>{sel.replaceChildren();items.forEach(item=>{const o=document.createElement("option");o.value=String(item.id);o.textContent=item.title+" · "+articleDate(item);sel.append(o)})});
- if(items.length>1){a.selectedIndex=0;b.selectedIndex=items.length-1}
+  const older=byId("versionOlder"),newer=byId("versionNewer");
+  if(!older||!newer)return;
+  const previousOlder=older.value,previousNewer=newer.value;
+  const items=[...state.articles].sort((x,y)=>new Date(x.createdAt||x.updatedAt||0)-new Date(y.createdAt||y.updatedAt||0));
+  [older,newer].forEach(select=>{
+    select.replaceChildren();
+    items.forEach(item=>{
+      const option=document.createElement("option");
+      option.value=String(item.id);
+      option.textContent=(item.title||"Minecraft update")+" · "+articleDate(item);
+      select.append(option);
+    });
+  });
+  if(items.length){
+    older.value=items.some(item=>String(item.id)===previousOlder)?previousOlder:String(items[0].id);
+    newer.value=items.some(item=>String(item.id)===previousNewer)?previousNewer:String(items.at(-1).id);
+  }
+  const run=byId("versionCompareRun");
+  if(run)run.disabled=items.length<2;
+  if(items.length<2)byId("versionCompareResult").textContent="At least two collected updates are needed to compare versions.";
 }
 function runVersionCompare(){
- const old=state.articles.find(x=>String(x.id)===byId("versionOlder").value),fresh=state.articles.find(x=>String(x.id)===byId("versionNewer").value),out=byId("versionCompareResult");
- if(!old||!fresh||old===fresh){out.textContent="Choose two different updates.";return}
- const lines=x=>{const d=new DOMParser().parseFromString(String(x.body||""),"text/html");return [...d.body.querySelectorAll("h1,h2,h3,h4,p,li")].map(n=>n.textContent.trim()).filter(Boolean)};
- const before=lines(old),after=lines(fresh),bs=new Set(before),as=new Set(after),added=after.filter(x=>!bs.has(x)),removed=before.filter(x=>!as.has(x));out.replaceChildren();
- const h=document.createElement("p");h.textContent=old.title+" → "+fresh.title;out.append(h);
- [["Added",added,"diff-added"],["Removed",removed,"diff-removed"]].forEach(item=>{const sec=document.createElement("section");sec.className="diff-section "+item[2];const title=document.createElement("h3");title.textContent=item[0]+" ("+item[1].length+")";sec.append(title);const ul=document.createElement("ul");item[1].slice(0,100).forEach(line=>{const li=document.createElement("li");li.textContent=line;ul.append(li)});sec.append(ul);out.append(sec)});
- if(!added.length&&!removed.length)out.append(document.createTextNode("No text differences found in headings, paragraphs or lists."));
+  const older=byId("versionOlder"),newer=byId("versionNewer"),out=byId("versionCompareResult");
+  if(!older||!newer||!out)return;
+  const old=state.articles.find(item=>String(item.id)===older.value);
+  const fresh=state.articles.find(item=>String(item.id)===newer.value);
+  if(!old||!fresh||old===fresh){out.textContent="Choose two different updates to compare.";return;}
+  const lines=item=>{
+    const doc=new DOMParser().parseFromString(String(item.body||""),"text/html");
+    return [...doc.body.querySelectorAll("h1,h2,h3,h4,p,li")].map(node=>node.textContent.trim()).filter(Boolean);
+  };
+  const before=lines(old),after=lines(fresh),beforeSet=new Set(before),afterSet=new Set(after);
+  const added=after.filter(line=>!beforeSet.has(line)),removed=before.filter(line=>!afterSet.has(line));
+  out.replaceChildren();
+  const heading=document.createElement("p");
+  heading.className="compare-result-heading";
+  heading.textContent=old.title+" → "+fresh.title;
+  out.append(heading);
+  [["Added",added,"diff-added"],["Removed",removed,"diff-removed"]].forEach(([label,items,className])=>{
+    const section=document.createElement("section");section.className="diff-section "+className;
+    const title=document.createElement("h3");title.textContent=label+" ("+items.length+")";section.append(title);
+    const list=document.createElement("ul");
+    items.slice(0,100).forEach(line=>{const li=document.createElement("li");li.textContent=line;list.append(li);});
+    if(items.length>100){const more=document.createElement("li");more.textContent=(items.length-100)+" more differences not shown.";list.append(more);}
+    section.append(list);out.append(section);
+  });
+  if(!added.length&&!removed.length)out.append(document.createTextNode("No text differences found in headings, paragraphs or lists."));
 }
 
 async function load(){
@@ -426,47 +470,43 @@ byId("latestEntryLink").addEventListener("click",event=>{
   }
 });
 
-async function shareChangelogArchive(button){
-  const url=new URL(location.href);
-  url.hash="";
-  const shareData={
+function archiveShareData(){
+  const url=new URL(location.href);url.hash="";
+  return {
     title:"Minecraft Changelogs — Java & Bedrock Update Library",
     text:"Explore the Minecraft community changelog library, with Java releases and snapshots, Bedrock updates, betas and previews, searchable notes, and links to original release information.",
     url:url.href
   };
-  const original=button.textContent;
-  button.disabled=true;
-  if(typeof navigator.share==="function"){
-    try{
-      await navigator.share(shareData);
-      button.textContent="✓ Shared";
-      button.classList.add("copied");
-      window.setTimeout(()=>{button.textContent=original;button.classList.remove("copied");button.disabled=false;},2600);
-      return;
-    }catch(error){
-      if(error?.name==="AbortError"){button.textContent=original;button.disabled=false;return;}
-    }
+}
+function shareChangelogArchive(){
+  const dialog=byId("shareChangelogDialog");
+  if(dialog&&!dialog.open)dialog.showModal();
+}
+async function shareArchiveNatively(){
+  const status=byId("shareChangelogStatus"),data=archiveShareData();
+  if(typeof navigator.share!=="function"){
+    if(status)status.textContent="Native sharing is not available in this browser. Use Copy archive link instead.";
+    return;
   }
-  let copied=false;
   try{
-    if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url.href);copied=true;}
-  }catch{}
+    await navigator.share(data);
+    if(status)status.textContent="Archive shared successfully.";
+  }catch(error){
+    if(status)status.textContent=error?.name==="AbortError"?"Sharing cancelled.":"Could not open the share sheet. You can copy the archive link instead.";
+  }
+}
+async function copyChangelogArchiveLink(){
+  const status=byId("shareChangelogStatus"),button=byId("copyChangelogArchiveLink"),url=archiveShareData().url;
+  let copied=false;
+  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);copied=true;}}catch{}
   if(!copied){
-    const field=document.createElement("textarea");
-    field.value=url.href;
-    field.setAttribute("readonly","");
-    field.style.position="fixed";
-    field.style.opacity="0";
-    document.body.append(field);
-    field.select();
-    try{copied=document.execCommand("copy")}catch{}
+    const field=document.createElement("textarea");field.value=url;field.setAttribute("readonly","");
+    field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();
+    try{copied=document.execCommand("copy");}catch{}
     field.remove();
   }
-  button.textContent=copied?"✓ Link copied":"Copy link manually";
-  button.classList.toggle("copied",copied);
-  if(!copied)button.title=url.href;
-  button.disabled=false;
-  window.setTimeout(()=>{button.textContent=original;button.classList.remove("copied");button.removeAttribute("title");},2600);
+  if(status)status.textContent=copied?"Archive link copied.":"Copy was blocked. Select the page address in your browser to share it.";
+  if(button&&copied){const original=button.textContent;button.textContent="✓ Copied";setTimeout(()=>{button.textContent=original;},2200);}
 }
 
 async function shareArticlePermalink(button){
