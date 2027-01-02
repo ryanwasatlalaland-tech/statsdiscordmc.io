@@ -489,3 +489,16 @@ html[data-theme="light"] .analytics-page .stats article{
     linear-gradient(180deg,#304b32 0%,#223a29 48%,#1a2d20 100%)!important;
   box-shadow:inset 0 0 0 2px rgba(255,236,170,.10),0 4px 0 #59492d,0 9px 18px rgba(58,45,27,.16)!important;
 }
+
+
+/* Keep the Minecraft pixel styling, but use a clean display face for the actual figures. */
+.analytics-page .stats article>strong{
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  font-weight:850!important;
+  letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums lining-nums;
+  line-height:1.12!important;
+  text-shadow:1px 2px 0 #172719,0 0 1px rgba(0,0,0,.35)!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
