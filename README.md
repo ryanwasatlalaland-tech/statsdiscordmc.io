@@ -60,6 +60,12 @@ A compact race widget appears in the analytics sidebar, and the full experience 
 
 **Race-history limitation:** paired race readings, achievements, records, and the activity feed are stored in the visitor's browser. The chart starts building when that browser first collects paired readings; it is not a reconstructed historical record of Marvel Rivals membership. Clearing browser storage or using another browser/device starts a separate local record.
 
+### Live Discord race embed
+
+A persistent Discord webhook message can mirror the Minecraft vs. Marvel Rivals race. The GitHub Actions workflow edits the same embed on a five-minute schedule rather than posting a new message each time. It displays both public member counts, the current gap or lead, progress toward catching up, both server icons where available, and a link to the standalone race page.
+
+To enable it, create a webhook in the Discord channel where the race should appear, then add its complete URL as the repository Actions secret `DISCORD_RACE_WEBHOOK_URL`. The existing repository variable `DISCORD_INVITE` supplies the Minecraft invite. The first successful run creates the message; its message ID is saved in `data/race-discord-message.json` so later runs edit that same message. Keep the webhook URL private and do not commit it.
+
 ### 3. Minecraft Changelogs
 
 The changelog library brings official Minecraft update notes together in a searchable interface.
