@@ -26,6 +26,19 @@ assert.ok(!index.includes('id="history"\n      <div class="panel-head"'), "Count
 
 
 assert.ok(read("analytics-plus.js").includes('"#00e676"') && read("analytics-plus.js").includes('"#ff5252"') && read("analytics-plus.js").includes("borderWidth:1.5"), "Daily member gains and losses chart must use high-contrast colours and visible bar outlines.");
+assert.ok(index.includes('history-modal.css?v=20270102-modal-system1') && read("history-modal.css").includes("same framed, glassy Minecraft modal system") && read("history-modal.css").includes("border:3px solid #b78b52"), "Count history must match the newer framed Minecraft dashboard dialogs in dark and light themes.");
+assert.ok(racePage.includes('id="raceShareDialog"') && racePage.includes('id="raceShareCanvas"') && racePage.includes('id="raceDownloadCard"') && racePage.includes('id="raceShareImage"') && racePage.includes('id="raceCopyLinkButton"'), "The standalone race must offer a preview modal with download, native image share and copy-link actions.");
+for (const feature of ["renderShareCard", "openRaceShareDialog", "raceCardBlob", "shareShareCard", "raceShareDialog", "raceDownloadCard", "raceShareImage", "raceCopyLinkButton"]) {
+  assert.ok(raceScript.includes(feature), `Missing race share modal behavior: ${feature}`);
+}
+assert.ok(read("race-page.css").includes(".race-share-dialog") && read("race-page.css").includes(".race-share-preview canvas"), "The race card preview modal must use responsive Minecraft dialog styling.");
+assert.ok(racePage.includes('race-page.css?v=20270102-race-share-modal1') && racePage.includes('race-page.js?v=20270102-race-share-modal1'), "Race share modal assets must bust browser caches.");
+assert.ok(archivePage.includes('id="versionCompareDialog"') && archivePage.includes('id="openVersionCompare"') && archivePage.includes('id="shareChangelogDialog"') && archivePage.includes('id="shareChangelogNative"') && archivePage.includes('id="copyChangelogArchiveLink"'), "Changelog version comparison and archive sharing must use dedicated dialogs.");
+for (const feature of ["versionCompareDialog", "openVersionCompare", "populateVersionCompare", "runVersionCompare", "shareChangelogDialog", "shareArchiveNatively", "copyChangelogArchiveLink"]) {
+  assert.ok(archive.includes(feature), `Missing changelog modal behavior: ${feature}`);
+}
+assert.ok(read("changelogs.css").includes(".changelog-action-dialog") && read("changelogs.css").includes("Shared Minecraft frame for changelog action"), "Changelog action dialogs must share the updated Minecraft modal design.");
+assert.ok(archivePage.includes("changelogs.css?v=20270102-modal-system1") && archivePage.includes("changelogs.js?v=20270102-modal-system1"), "Changelog modal assets must bust browser caches.");
 assert.ok(index.includes("light-mode-contrast.css?v=20270102-seasonal-banner1") && read("light-mode-contrast.css").includes("member-chart-summary") && read("light-mode-contrast.css").includes("changelog-card:not([open])"), "Light mode contrast overrides must cover dashboard and changelog text.");
 assert.ok(!app.includes("server.bannerUrl") && index.includes("Banner artwork by <strong>Zobie</strong>") && index.includes("https://www.youtube.com/@Zobi_3") && index.includes(">🧟</a>") && app.includes("green-pixel-screen-flare"), "The permanent custom banner must not depend on the Discord banner API and must credit Zobie.");
 assert.ok(read("app.js").includes("setupSeasonalBannerEffects") && read("app.js").includes("dataset.season") && read("light-mode-contrast.css").includes("seasonal-banner-drift") && read("light-mode-contrast.css").includes("prefers-reduced-motion:reduce"), "The banner must show subtle date-aware seasonal particles with reduced-motion support.");
@@ -91,7 +104,7 @@ assert.ok(read("app.js").includes('icon.textContent = dark ? "☀" : "☾"') && 
 assert.ok(index.includes('class="utility-actions"') && index.includes("refresh-icon") && index.includes('title="Open community widget"'), "The utility bar must group polished refresh/theme actions and provide a labelled mobile widget control.");
 assert.ok(read("mobile-experience.css").includes("@media(min-width:921px)") && read("mobile-experience.css").includes(".mobile-widget-toggle{display:none}"), "The widget quick-toggle must remain hidden on desktop.");
 assert.ok(archive.includes('byId("statusDot")?.classList.add("live")') && archive.includes('if (trackerStatus) trackerStatus.textContent') && archive.includes('if (statusSmall) statusSmall.textContent'), "Changelog loading must tolerate tracker and status controls being removed from the utility bar.");
-assert.ok(archivePage.includes("changelogs.js?v=20270102-reliability-speed1"), "Individual changelog sharing must bust cached JavaScript.");
+assert.ok(archivePage.includes("changelogs.js?v=20270102-modal-system1"), "Individual changelog sharing must bust cached JavaScript.");
 assert.ok(read("app.js").includes('if (trackerStatus) trackerStatus.textContent') && read("app.js").includes('if (statusBanner) statusBanner.className'), "Tracker status rendering must tolerate the optional duplicate status controls being absent.");
 assert.ok(index.includes('app.js?v=20270102-jukebox-icon1'), "The dashboard must bust stale cached app.js assets after the hidden encounter update.");
 assert.ok(read("app.js").includes('"./data/data.json"') && read("app.js").includes('const localData = await loadLocalHistory(showSpinner)') && read("app.js").includes('render(savedPayload)'), "The dashboard must render the committed snapshot before attempting the live API.");
