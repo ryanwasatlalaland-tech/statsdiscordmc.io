@@ -1,11 +1,11 @@
 {
   "server": {
-    "name": "MINECRAFT",
-    "inviteCode": "minecraft",
-    "channel": "😎│rules",
-    "guildId": "302094807046684672"
+    "name": "Testing 123",
+    "inviteCode": "EFYMWnCcD",
+    "channel": "general",
+    "guildId": "1588847594753491059"
   },
-  "updatedAt": "2027-01-02T07:41:07.982Z",
+  "updatedAt": "2027-01-02T14:48:27.042Z",
   "history": [
     {
       "time": "2026-07-23T00:36:10.142Z",
@@ -11064,6 +11064,12 @@
       "members": 4542156,
       "online": 438218,
       "change": 1781
+    },
+    {
+      "time": "2027-01-02T14:48:27.042Z",
+      "members": 1,
+      "online": 1,
+      "change": -4542155
     }
   ]
 }
