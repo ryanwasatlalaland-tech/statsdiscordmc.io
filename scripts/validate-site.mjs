@@ -193,6 +193,7 @@ assert.ok(!/easterChicken|easterSlime|easterTnt|easter-chicken|easter-slime|east
 for (const feature of ["easterJukebox", "easterPortal", "portalFlash", "triggerEncounter"]) {
   assert.ok(read("app.js").includes(feature), `Missing retained Minecraft encounter: ${feature}`);
 }
+assert.ok(read("app.js").includes('glyph:"", className:"easter-portal"') && read("analytics-enhancements.css").includes(".easter-portal::before") && read("analytics-enhancements.css").includes(".easter-portal::after") && read("analytics-enhancements.css").includes("nether-portal-icon-flow"), "The portal easter egg must use a custom animated Minecraft Nether Portal icon.");
 for (const feature of ["portal-ripple", "easter-jukebox"]) {
   assert.ok(read("analytics-enhancements.css").includes(feature), `Missing retained encounter animation: ${feature}`);
 }
