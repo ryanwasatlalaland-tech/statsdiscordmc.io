@@ -283,3 +283,62 @@
 @media (prefers-reduced-motion:reduce) {
   .changelog-page * { scroll-behavior:auto!important; transition:none!important; animation-duration:.01ms!important; }
 }
+
+
+/* MOBILE READABILITY FIX — override legacy parchment/brown ink rules */
+@media (max-width:760px) {
+  .changelog-page .changelog-card:not([open]) > summary,
+  .changelog-page .changelog-card:not([open])[data-track="release"] > summary,
+  .changelog-page .changelog-card:not([open])[data-track="beta_preview"] > summary,
+  .changelog-page .changelog-card:not([open])[data-track="snapshot"] > summary {
+    color:#f1f7ed!important;
+    background:linear-gradient(115deg,rgba(108,157,78,.12),transparent 72%),#1b2b21!important;
+  }
+  .changelog-page .changelog-card:not([open]) > summary h2,
+  .changelog-page .changelog-card:not([open])[data-track] > summary h2 {
+    color:#f6faef!important;
+    text-shadow:none!important;
+    font-weight:850!important;
+  }
+  .changelog-page .changelog-card:not([open]) > summary p,
+  .changelog-page .changelog-card:not([open])[data-track] > summary p {
+    color:#c7d7c1!important;
+    font-weight:500!important;
+    text-shadow:none!important;
+    opacity:1!important;
+  }
+  .changelog-page .changelog-card:not([open]) .changelog-summary-meta,
+  .changelog-page .changelog-card:not([open])[data-track] .changelog-summary-meta {
+    color:#b8cbb2!important;
+    font-weight:700!important;
+  }
+  .changelog-page .changelog-card:not([open]) .changelog-summary-meta time { color:#b8cbb2!important; }
+  .changelog-page .changelog-card[open] > summary,
+  .changelog-page .changelog-card[open] > summary h2,
+  .changelog-page .changelog-card[open] > summary p,
+  .changelog-page .changelog-card[open] .changelog-summary-meta {
+    color:#f0f7eb!important;
+  }
+  .changelog-page .changelog-body,
+  .changelog-page .changelog-body :not(a):not(code):not(pre):not(th):not(td) {
+    color:#e8f0e4!important;
+  }
+  .changelog-page .changelog-body p,
+  .changelog-page .changelog-body li,
+  .changelog-page .changelog-body blockquote,
+  .changelog-page .changelog-body dd,
+  .changelog-page .changelog-body figcaption {
+    color:#d5e2d0!important;
+  }
+  .changelog-page .changelog-body a { color:#a9dc83!important; text-decoration:underline!important; }
+  .changelog-page .changelog-body strong,
+  .changelog-page .changelog-body b { color:#f7faef!important; }
+  .changelog-page .changelog-body code,
+  .changelog-page .changelog-body pre { color:#e9f3e4!important; background:#101b14!important; }
+  .changelog-page .changelog-body th {
+    color:#f4f8ef!important; background:#304a35!important;
+  }
+  .changelog-page .changelog-body td {
+    color:#e0ebdc!important; background:#1b2b21!important;
+  }
+}
