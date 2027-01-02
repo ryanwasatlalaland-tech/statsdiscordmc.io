@@ -826,3 +826,16 @@ html[data-theme="light"] .race-share-header h2{color:#203326}
 html[data-theme="light"] .race-share-header p{color:#536b50}
 html[data-theme="light"] .race-share-close,html[data-theme="light"] .race-share-actions button{background:#e4efdf;color:#203326;border-color:#a8c39b}
 html[data-theme="light"] .race-share-status{color:#376c34}
+
+
+/* Match the Discord embed guide to the newer framed race and dashboard dialogs. */
+.race-embed-dialog{
+  border:3px solid #b78b52;outline:2px solid #172719;border-radius:4px;
+  background:linear-gradient(145deg,#263b2b,#142219);
+  box-shadow:10px 12px 0 rgba(0,0,0,.42),0 0 70px rgba(105,181,77,.18);
+}
+.race-embed-close{border:1px solid #78936d;border-radius:4px;background:#203627}
+html[data-theme="light"] .race-embed-dialog{background:linear-gradient(145deg,#f8fff3,#e8f1e2);border-color:#9a7444;outline-color:#d5e4ce;color:#203326}
+html[data-theme="light"] .race-embed-dialog h2{color:#203326}
+html[data-theme="light"] .race-embed-dialog p,html[data-theme="light"] .race-embed-steps span{color:#536b50}
+html[data-theme="light"] .race-embed-close{background:#e4efdf;color:#203326;border-color:#a8c39b}
