@@ -19,6 +19,7 @@ assert.ok(read("history-modal.css").includes(".history-dialog"), "The history mo
 assert.ok(!index.includes('id="history"\n      <div class="panel-head"'), "Count history must not remain inline in the dashboard.");
 
 
+assert.ok(read("analytics-plus.js").includes('"#00e676"') && read("analytics-plus.js").includes('"#ff5252"') && read("analytics-plus.js").includes("borderWidth:1.5"), "Daily member gains and losses chart must use high-contrast colours and visible bar outlines.");
 for (const asset of ["analytics-plus.js", "share-card.js", "site-extras.js", "site-extras.css", "config.js", "rivalry-race.js", "rivalry-race.css"]) {
   assert.ok(index.includes(asset), `Missing dashboard asset: ${asset}`);
 }
