@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./minecraft-theme.css">
   <link rel="stylesheet" href="./unified-theme.css">
-  <link rel="stylesheet" href="./changelogs.css">
+  <link rel="stylesheet" href="./changelogs.css?v=20270102-modal-system1">
   <link rel="stylesheet" href="./site-extras.css">
   <link rel="stylesheet" href="./mobile-experience.css?v=20270102-mobile-redesign1">
   <link rel="stylesheet" href="./mobile-changelogs.css?v=20270102-contrast2">
@@ -37,7 +37,7 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/lib/common.min.js" defer></script>
   <script src="./config.js" defer></script>
-  <script src="./changelogs.js?v=20270102-reliability-speed1" defer></script>
+  <script src="./changelogs.js?v=20270102-modal-system1" defer></script>
   <script src="./site-extras.js?v=20270102-reliability-speed1" defer></script>
   <link rel="stylesheet" href="./light-mode-contrast.css?v=20270102-light-audit1">
 </head>
@@ -138,6 +138,29 @@
       <div class="reader-progress-track" aria-hidden="true"><span id="readerProgress"></span></div><article class="reader-content changelog-body" id="readerContent"></article>
       <footer class="reader-footer"><a id="readerOriginal" href="#" target="_blank" rel="noopener noreferrer">Original release notes ↗</a><div><button id="readerPrevious" type="button" class="secondary">← Previous</button><button id="readerNext" type="button" class="secondary">Next →</button></div></footer>
     </div></dialog>
+    <dialog class="changelog-action-dialog" id="versionCompareDialog" aria-labelledby="versionCompareTitle">
+      <div class="notify-shell action-shell">
+        <header><div><span class="reader-kicker">VERSION LAB</span><h2 id="versionCompareTitle">Compare Minecraft versions</h2></div><button class="reader-close" type="button" data-close-version-compare aria-label="Close version comparison">✕</button></header>
+        <p>Choose two collected updates to see which release-note sections were added or removed.</p>
+        <div class="compare-controls">
+          <label>Older version<select id="versionOlder"></select></label>
+          <label>Newer version<select id="versionNewer"></select></label>
+        </div>
+        <button id="versionCompareRun" class="notify-enable mc-button" type="button">Compare updates</button>
+        <div id="versionCompareResult" class="version-compare-result" aria-live="polite">Choose two versions to compare.</div>
+      </div>
+    </dialog>
+    <dialog class="changelog-action-dialog" id="shareChangelogDialog" aria-labelledby="shareChangelogTitle">
+      <div class="notify-shell action-shell">
+        <header><div><span class="reader-kicker">SHARE THE ARCHIVE</span><h2 id="shareChangelogTitle">Share Minecraft changelogs</h2></div><button class="reader-close" type="button" data-close-share-archive aria-label="Close archive sharing">✕</button></header>
+        <p>Send someone the full Java and Bedrock update library, including snapshots, betas and previews.</p>
+        <div class="archive-share-actions">
+          <button class="notify-enable mc-button" id="shareChangelogNative" type="button">↗ Share archive</button>
+          <button class="secondary mc-button" id="copyChangelogArchiveLink" type="button">▣ Copy archive link</button>
+        </div>
+        <p class="notify-status" id="shareChangelogStatus" role="status" aria-live="polite">The link opens the changelog archive.</p>
+      </div>
+    </dialog>
     <dialog class="changelog-notify-dialog" id="changelogNotifyDialog" aria-labelledby="notifyTitle"><form method="dialog" class="notify-shell" id="notifyForm">
       <header><div><span class="reader-kicker">OVERWORLD ALERTS</span><h2 id="notifyTitle">New update notifications</h2></div><button class="reader-close" value="cancel" aria-label="Close notifications">✕</button></header>
       <p>Choose which Minecraft updates you want alerts for. Notifications are checked while this archive is open.</p>
