@@ -114,6 +114,7 @@ function makeArticle(article,index){
           ${trackBadge}
           ${article.hotfix ? '<span class="hotfix-badge">Hotfix</span>' : ""}
           ${recentlyAdded ? '<span class="recent-badge">Recently added</span>' : ""}
+          <button class="read-article-link header-read-article" type="button" data-read-id="${escapeHtml(article.id)}">▣ Reading view</button>
           <button class="save-article" type="button" data-save-id="${escapeHtml(article.id)}" aria-pressed="${state.saved.has(String(article.id))}">${state.saved.has(String(article.id))?"★ Saved":"☆ Save"}</button>
         </div>
         <h2>${escapeHtml(article.title)}</h2>
@@ -129,7 +130,6 @@ function makeArticle(article,index){
       <div class="article-footer">
         <span>Automatically collected from Minecraft Feedback</span>
         ${safeArticleUrl(article.url) ? `<a href="${escapeHtml(safeArticleUrl(article.url))}" target="_blank" rel="noopener noreferrer">Open original article ↗</a>` : ""}
-        <button class="read-article-link" type="button" data-read-id="${escapeHtml(article.id)}">▣ Reading view</button>
         <button class="share-article-link" type="button" data-share-id="${escapeHtml(safeId)}">↗ Share this update</button>
       </div>
     </div>`;
