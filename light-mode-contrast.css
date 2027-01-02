@@ -67,11 +67,23 @@ html[data-theme="light"] :is(.analytics-page,.changelog-page) :is(button,input,s
 .minecraft-page .minecraft-world-card::before,
 .minecraft-page .minecraft-world-card .world-cloud {display:none!important;}
 .minecraft-page .minecraft-world-card .server-banner {
-  position:relative;height:auto!important;min-height:0!important;aspect-ratio:16 / 5;
+  position:relative;height:auto!important;min-height:0!important;aspect-ratio:16 / 5;overflow:hidden;isolation:isolate;
   background-color:#111719!important;
   background-image:url("./2026-12-25_14.51.06.png")!important;
   background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
   opacity:1!important;filter:none!important;
+}
+.minecraft-page .minecraft-world-card .server-banner::after {
+  content:"";position:absolute;inset:-45% -70%;z-index:1;pointer-events:none;
+  background:linear-gradient(112deg,transparent 34%,rgba(171,105,255,0) 41%,rgba(181,135,255,.13) 46%,rgba(96,231,255,.25) 49%,rgba(210,172,255,.14) 52%,rgba(90,229,255,0) 59%,transparent 66%);
+  mix-blend-mode:screen;transform:translateX(-72%) skewX(-12deg);
+  animation:banner-enchantment-shimmer 9s ease-in-out infinite;
+}
+@keyframes banner-enchantment-shimmer {
+  0%,12%{transform:translateX(-72%) skewX(-12deg);opacity:0}
+  20%{opacity:.9}
+  48%{transform:translateX(72%) skewX(-12deg);opacity:.72}
+  58%,100%{transform:translateX(72%) skewX(-12deg);opacity:0}
 }
 .minecraft-page .minecraft-world-card .server-banner-credit {
   position:absolute;right:clamp(8px,1.5vw,18px);bottom:8px;z-index:2;padding:4px 8px;
@@ -147,4 +159,4 @@ html[data-theme="light"] :is(.analytics-page,.changelog-page) :is(button,input,s
   .minecraft-page .minecraft-world-card .server-hero-content {margin-top:0!important;padding-top:16px!important;}
 }
 
-@media(prefers-reduced-motion:reduce){.green-pixel-screen-flare.pixel-flare-active{animation:none!important;opacity:.28!important;clip-path:none!important;}}
+@media(prefers-reduced-motion:reduce){.minecraft-page .minecraft-world-card .server-banner::after{animation:none!important;display:none!important}.green-pixel-screen-flare.pixel-flare-active{animation:none!important;opacity:.28!important;clip-path:none!important;}}
