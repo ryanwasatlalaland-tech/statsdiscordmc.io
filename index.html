@@ -40,8 +40,12 @@
   <script src="./site-extras.js?v=20270101-instant-snapshot1" defer></script>
 </head>
 <body class="minecraft-page analytics-page">
+<button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileSidebar">
+  <span class="mobile-menu-bars" aria-hidden="true"><i></i><i></i><i></i></span><span>MENU</span>
+</button>
+<button class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop" type="button" aria-label="Close navigation menu" tabindex="-1" hidden></button>
 <div class="shell">
-  <aside class="unified-sidebar">
+  <aside class="unified-sidebar" id="mobileSidebar">
     <div class="minecraft-brand" aria-label="BlockPulse">
       <span class="brand-cube" aria-hidden="true"><i></i></span>
       <div><strong>Minecraft Analytics</strong><small>Minecraft Discord community statistics</small></div>
@@ -313,6 +317,40 @@
       const id = decodeURIComponent(window.location.hash.slice(1));
       if (sections.some(section => section.id === id)) activate(id);
     });
+  })();
+</script>
+<script>
+  // Mobile hamburger navigation reuses the complete desktop sidebar.
+  (() => {
+    const sidebar = document.getElementById("mobileSidebar");
+    const toggle = document.getElementById("mobileMenuToggle");
+    const backdrop = document.getElementById("mobileSidebarBackdrop");
+    if (!sidebar || !toggle || !backdrop) return;
+    const close = () => {
+      sidebar.classList.remove("mobile-sidebar-open");
+      backdrop.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open navigation menu");
+      document.body.classList.remove("mobile-menu-active");
+    };
+    const open = () => {
+      sidebar.classList.add("mobile-sidebar-open");
+      backdrop.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Close navigation menu");
+      document.body.classList.add("mobile-menu-active");
+      sidebar.querySelector(".unified-nav a")?.focus({preventScroll:true});
+    };
+    toggle.addEventListener("click", () => sidebar.classList.contains("mobile-sidebar-open") ? close() : open());
+    backdrop.addEventListener("click", close);
+    sidebar.querySelectorAll(".unified-nav a, .rivalry-share-link").forEach(link => link.addEventListener("click", close));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && sidebar.classList.contains("mobile-sidebar-open")) {
+        close();
+        toggle.focus({preventScroll:true});
+      }
+    });
+    window.matchMedia("(min-width: 921px)").addEventListener?.("change", event => { if (event.matches) close(); });
   })();
 </script>
 
