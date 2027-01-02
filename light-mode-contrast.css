@@ -161,3 +161,60 @@ html[data-theme="light"] :is(.analytics-page,.changelog-page) :is(button,input,s
 }
 
 @media(prefers-reduced-motion:reduce){.minecraft-page .minecraft-world-card .server-banner::after{animation:none!important;display:none!important}.green-pixel-screen-flare.pixel-flare-active{animation:none!important;opacity:.28!important;clip-path:none!important;}}
+
+
+/* Enchanted glint: a quick, restrained item-style shimmer on interactive UI. */
+.analytics-page .stats article,
+.analytics-page .panel,
+.analytics-page .mc-button,
+.analytics-page .header-actions button,
+.analytics-page .range-buttons button,
+.analytics-page .minecraft-easter-encounter {
+  background-image:linear-gradient(112deg,transparent 0%,rgba(180,145,255,0) 36%,rgba(205,185,255,.19) 49%,rgba(120,210,255,.10) 53%,rgba(180,145,255,0) 66%,transparent 100%);
+  background-size:240% 100%;
+  background-position:130% 0;
+  transition:background-position .65s ease,border-color .25s ease,box-shadow .25s ease,filter .25s ease,transform .25s ease;
+}
+.analytics-page .stats article:hover,
+.analytics-page .stats article:focus-within,
+.analytics-page .panel:hover,
+.analytics-page .mc-button:hover,
+.analytics-page .mc-button:focus-visible,
+.analytics-page .header-actions button:hover,
+.analytics-page .range-buttons button:hover,
+.analytics-page .range-buttons button:focus-visible,
+.analytics-page .minecraft-easter-encounter:hover,
+.analytics-page .minecraft-easter-encounter:focus-visible {
+  background-position:-130% 0;
+  border-color:rgba(190,157,255,.72)!important;
+  box-shadow:0 0 0 1px rgba(180,145,255,.16),0 0 18px rgba(145,112,255,.16),inset 0 0 18px rgba(170,145,255,.07);
+}
+.analytics-page .stats article:hover,
+.analytics-page .panel:hover {filter:brightness(1.035);}
+.analytics-page .mc-button:hover,
+.analytics-page .header-actions button:hover,
+.analytics-page .range-buttons button:hover {filter:brightness(1.08);}
+
+/* The classic code briefly enchants the whole dashboard without changing data. */
+.analytics-page.konami-unlocked .stats article,
+.analytics-page.konami-unlocked .panel {
+  border-color:rgba(194,160,255,.8)!important;
+  box-shadow:0 0 0 1px rgba(178,145,255,.16),0 0 22px rgba(125,100,255,.2),inset 0 0 20px rgba(175,145,255,.08)!important;
+}
+.analytics-page.konami-unlocked .server-banner {
+  box-shadow:0 0 0 2px rgba(179,145,255,.55),0 0 26px rgba(145,112,255,.28);
+}
+@keyframes enchanted-hover-glint {
+  from{background-position:130% 0}
+  to{background-position:-130% 0}
+}
+@media(prefers-reduced-motion:reduce) {
+  .analytics-page .stats article,
+  .analytics-page .panel,
+  .analytics-page .mc-button,
+  .analytics-page .header-actions button,
+  .analytics-page .range-buttons button,
+  .analytics-page .minecraft-easter-encounter {transition:none!important;background-position:center!important;}
+  .analytics-page.konami-unlocked .stats article,
+  .analytics-page.konami-unlocked .panel {box-shadow:inset 0 0 0 1px rgba(194,160,255,.5)!important;}
+}
