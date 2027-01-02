@@ -27,6 +27,7 @@ The main dashboard presents statistics from the configured Minecraft Discord inv
 - Recent readings, history coverage, missing intervals, and API diagnostics.
 - Manual refresh and automatic polling of the live statistics API.
 - CSV and JSON data exports.
+- A live-updating, Minecraft-styled community stats card with PNG download and native file sharing.
 - Dark and light themes, responsive navigation, and Minecraft-inspired styling.
 
 The dashboard also includes a separate advanced analytics area:
@@ -141,6 +142,7 @@ Depending on the page and available data, the site supports:
 - **JSON** statistics export for scripts and data processing.
 - **PNG** exports from supported analytics charts.
 - **PNG** Minecraft-vs-Marvel-Rivals race card.
+- **PNG** shareable Minecraft community stats card.
   
 Exports contain only information available to the public-facing site; they do not expose private Discord messages or private account information.
 
@@ -164,6 +166,7 @@ The project is an independent community tool and is not affiliated with or endor
 | --- | --- |
 | `index.html` | Main Minecraft Analytics dashboard and sidebar navigation. |
 | `app.js` | Dashboard rendering, charts, statistics, API refresh, saved-snapshot fallback, and standard exports. |
+| `share-card.js` | Live dashboard stats card preview, PNG download, and native file sharing. |
 | `analytics-plus.js` | Daily gains/losses, growth acceleration, anomaly checks, date comparison, and chart PNG export. |
 | `styles.css` | Core dashboard styling. |
 | `minecraft-theme.css` | Minecraft visual theme. |
