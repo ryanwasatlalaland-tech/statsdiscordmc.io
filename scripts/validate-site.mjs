@@ -96,7 +96,8 @@ assert.ok(index.includes('id="refreshButton"') && index.indexOf('id="refreshButt
 assert.ok(index.includes('id="openHistoryFromHeader"') && index.includes('data-open-history'), "Count history must have a top-level header launcher.");
 assert.ok(!index.includes("page-history-launcher"), "Count history must not remain as a bottom-of-page launcher.");
 assert.ok(index.includes("statsShareCanvas") && index.includes('id="statsShareDialog"') && index.includes('id="openStatsShareDialog"'), "The share card must open from a top-level button into its own modal.");
-assert.ok(index.includes("share-card.js?v=20270102-glass-stats1"), "The redesigned banner-backed share card must bust cached JavaScript.");
+assert.ok(index.includes("share-card.js?v=20270102-site-fonts1"), "The site-font share card must bust cached JavaScript.");
+assert.ok(shareCard.includes('"Press Start 2P", monospace') && shareCard.includes('"Manrope", system-ui, sans-serif') && shareCard.includes('"DM Sans", system-ui, sans-serif'), "The share card must use the dashboard typography.");
 assert.ok(!shareCard.includes('ctx.fillStyle="#8a6237"') && !shareCard.includes('ctx.fillStyle="#b78b52"') && !shareCard.includes('rgba(22,42,29,.62)'), "The share card must not use opaque backing plates or heavy snapshot tiles.");
 assert.ok(!index.includes('id="shareCardSection"') && !index.includes('>Share stats card</a>'), "The share card must not remain as an inline panel or sidebar destination.");
 assert.ok(index.includes('id="mobileWidgetToggle"') && index.includes('id="mobileSidebarBackdrop"'), "The dashboard must provide a widget quick-toggle and backdrop, not a navigation hamburger.");
