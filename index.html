@@ -219,8 +219,8 @@
       <article class="panel map-panel heatmap-panel"><div class="panel-head"><div><h2>Activity heatmap</h2><p>Average online count by weekday and hour</p></div><span class="heat-key">Low ▰▰▰▰ High</span></div><div class="heatmap-scroll"><div class="heatmap" id="heatmap"></div></div></article>
     </section>
 
-    <section class="grid lower" id="diagnostics">
-      <article class="panel summary furnace-panel"><div class="panel-head"><div><h2>Worker diagnostics</h2><p>Current health of the collection service</p></div></div><dl>
+    <section class="worker-diagnostics-section" id="diagnostics">
+      <article class="panel summary furnace-panel worker-diagnostics-card"><div class="panel-head"><div><p class="eyebrow">SYSTEM STATUS</p><h2>Worker diagnostics</h2><p>Collection service health, freshness and next scheduled update.</p></div><span class="worker-diagnostics-mark" aria-hidden="true">⚙</span></div><dl class="worker-diagnostics-grid">
         <div><dt>API</dt><dd id="apiStatus">Checking…</dd></div>
         <div><dt>Last successful fetch</dt><dd id="lastSuccessfulFetch">—</dd></div>
         <div><dt>Data age</dt><dd id="dataAge">—</dd></div>
