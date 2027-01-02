@@ -62,6 +62,13 @@ for (const feature of ["rivalryRace", "rivalryMinecraftLogo", "rivalryMarvelLogo
 for (const feature of ["DISCORD_STATS_API", "./data/data.json", "discord-member-count-updated", "discord-rival-count-updated", "navigator.clipboard", "refreshRaceData", "raceHistoryChart", "raceAchievements", "raceActivityFeed", "raceForecast", "raceShareCardButton", "raceSoundButton", "raceVictoryBanner", "HISTORY_KEY", "RECORDS_KEY", "downloadShareCard", "updateDayNight", "setWeather", "triggerSecretInteraction", "raceWeatherLayer", "raceSecretToast", "race-weather-snow", "race-weather-snowflake", "SNOWFALL", "dataset.phase", "updateMoonPhase", "updateSnowCover", "showAmbientMob", "scheduleShootingStar", "raceShootingStarLayer", "raceMobLayer"]) {
   assert.ok(raceScript.includes(feature), `Missing standalone race behavior: ${feature}`);
 }
+assert.ok(racePage.includes("raceEmbedSetupButton") && racePage.includes("raceEmbedSetup"), "The standalone race page must offer a Discord embed setup guide.");
+for (const feature of ["openEmbedSetup", "closeEmbedSetup", "data-close-embed-setup"]) {
+  assert.ok(raceScript.includes(feature), `Missing Discord embed setup interaction: ${feature}`);
+}
+for (const feature of ["race-embed-dialog", "race-embed-steps", "race-embed-security"]) {
+  assert.ok(read("race-page.css").includes(feature), `Missing Discord embed setup styling: ${feature}`);
+}
 assert.ok(index.includes("Open shareable live race"), "The sidebar must link to the shareable race page.");
 assert.ok(racePage.includes("race-ambient-light") && racePage.includes("race-firefly-layer"), "The standalone race page must include ambient light and firefly layers.");
 assert.ok(read("race-page.css").includes("race-firefly-drift") && read("race-page.css").includes('data-phase="sunset"'), "The race atmosphere must style fireflies and golden-hour transitions.");
