@@ -755,3 +755,31 @@ html[data-theme="light"] .analytics-page .stats article{
   .analytics-page .status-milestone.milestone-celebrating::after,
   .analytics-page .milestone-celebration::before{animation:none!important;display:none}
 }
+
+/* Discord invite preview and export format dialogs. */
+.analytics-page .invite-preview-dialog{width:min(620px,calc(100vw - 30px))}
+.analytics-page .invite-preview-card{overflow:hidden;border:1px solid rgba(174,220,151,.3);border-radius:5px;background:rgba(7,18,11,.42)}
+.analytics-page .invite-preview-banner{height:130px;background-position:center;background-size:cover;border-bottom:1px solid rgba(174,220,151,.22)}
+.analytics-page .invite-preview-identity{display:flex;align-items:center;gap:15px;padding:18px}
+.analytics-page .invite-preview-icon{width:76px;height:76px;flex:0 0 76px;object-fit:cover;border:3px solid #263e2b;border-radius:18px;background:#17271b}
+.analytics-page .invite-preview-identity h3{margin:0 0 6px;color:#f4f8ed;font-size:20px;font-weight:900}
+.analytics-page .invite-preview-identity p{margin:0;color:#c2d1c1;font-size:12px;line-height:1.6;white-space:pre-wrap}
+.analytics-page .invite-preview-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px 14px}
+.analytics-page .invite-preview-stats>div{padding:12px;border:1px solid rgba(174,220,151,.2);background:rgba(89,139,67,.12)}
+.analytics-page .invite-preview-stats span,.analytics-page .invite-preview-stats strong{display:block}
+.analytics-page .invite-preview-stats span{color:#b9d3ae;font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.analytics-page .invite-preview-stats strong{margin-top:5px;color:#f4f8ed;font-size:22px;font-variant-numeric:tabular-nums}
+.analytics-page .invite-preview-status{margin:0;padding:0 18px 15px;color:#b9d3ae;font-size:11px}
+.analytics-page .invite-preview-actions{display:flex;justify-content:flex-end;margin-top:14px}
+.analytics-page .invite-preview-actions .invite-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;text-decoration:none}
+.analytics-page .export-dialog{width:min(540px,calc(100vw - 30px))}
+.analytics-page .export-option-list{display:grid;gap:10px}
+.analytics-page .export-option{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:12px;width:100%;padding:14px;text-align:left;color:#f4f8ed;border:1px solid rgba(174,220,151,.28);border-radius:4px;background:rgba(8,22,13,.48);cursor:pointer}
+.analytics-page .export-option:hover{border-color:#8fce60;background:rgba(89,139,67,.2)}
+.analytics-page .export-option-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid #648b50;background:rgba(104,166,74,.16);color:#c9ed9e;font-weight:900}
+.analytics-page .export-option strong,.analytics-page .export-option small{display:block}
+.analytics-page .export-option strong{font-size:13px}
+.analytics-page .export-option small{margin-top:4px;color:#c2d1c1;font-size:11px;line-height:1.45}
+.analytics-page .export-option-arrow{color:#b8df8b;font-size:19px}
+.analytics-page .export-dialog-note{margin:14px 0 0;color:#b9d3ae;font-size:11px}
+@media(max-width:520px){.analytics-page .invite-preview-identity{align-items:flex-start;padding:13px}.analytics-page .invite-preview-icon{width:58px;height:58px;flex-basis:58px}.analytics-page .invite-preview-identity h3{font-size:17px}.analytics-page .invite-preview-banner{height:100px}.analytics-page .invite-preview-actions{display:block}.analytics-page .invite-preview-actions .invite-button{width:100%}}
