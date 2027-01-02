@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="./rivalry-race.css?v=20270101-overworld-sky1">
   <link rel="stylesheet" href="./mobile-experience.css?v=20270102-mobile-redesign1">
   <link rel="stylesheet" href="./mobile-stats.css?v=20270102-native-dashboard1">
+  <link rel="stylesheet" href="./history-modal.css?v=20270102-history-modal1">
   <script>
     try {
       const saved = localStorage.getItem("discord-stats-theme");
@@ -233,10 +234,7 @@
       </dl></article>
     </section>
 
-    <section class="panel members book-panel" id="history">
-      <div class="panel-head"><div><h2>Count history</h2><p>The 50 most recent readings in the selected period</p></div><span id="historyCount">—</span></div>
-      <div class="table-wrap"><table><thead><tr><th>Checked</th><th>Total members</th><th>Online</th><th>Online share</th><th>Change</th></tr></thead><tbody id="recent"><tr><td class="empty" colspan="5">Loading snapshots…</td></tr></tbody></table></div>
-    </section>
+    
 
     <section class="stats-share-section" id="shareCardSection" aria-labelledby="statsShareTitle">
       <div class="stats-share-heading">
@@ -336,6 +334,20 @@
             <div class="race-embed-dialog-actions"><a href="https://github.com/ryanwasatlalaland-tech/statsdiscordmc.io" target="_blank" rel="noopener noreferrer">View project source ↗</a><button type="button" data-close-embed-setup>Got it</button></div>
           </div>
         </section>
+<dialog class="history-dialog" id="history" aria-labelledby="historyDialogTitle">
+  <div class="history-dialog-shell">
+    <header class="history-dialog-header">
+      <div><p class="eyebrow">SERVER ARCHIVE</p><h2 id="historyDialogTitle">Count history</h2><p>The 50 most recent readings in the selected period.</p></div>
+      <button class="history-dialog-close" type="button" data-close-history aria-label="Close history">×</button>
+    </header>
+    <div class="history-dialog-content">
+      <section class="panel members book-panel">
+        <div class="panel-head"><div><h3>Recorded snapshots</h3><p>Browse member counts and online activity over time.</p></div><span id="historyCount">—</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Checked</th><th>Total members</th><th>Online</th><th>Online share</th><th>Change</th></tr></thead><tbody id="recent"><tr><td class="empty" colspan="5">Loading snapshots…</td></tr></tbody></table></div>
+      </section>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>
 
