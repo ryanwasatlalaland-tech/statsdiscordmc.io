@@ -18,6 +18,7 @@
       status.textContent = message;
       return;
     }
+    cardDialog?.close();
     noticeTitle.textContent = title;
     noticeMessage.textContent = message;
     notice.hidden = false;
