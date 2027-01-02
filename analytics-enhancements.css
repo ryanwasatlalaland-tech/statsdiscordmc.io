@@ -687,3 +687,68 @@ html[data-theme="light"] .analytics-page .stats article{
 @media(prefers-reduced-motion:reduce){
  .analytics-page .minecraft-easter-encounter,.analytics-page .nether-portal-flash{animation:none!important;transition:none!important}
 }
+
+
+/* Bigger emerald-and-diamond celebration burst for newly reached member milestones. */
+.analytics-page .status-milestone.milestone-celebrating{
+  z-index:8;
+  border-color:#d5ff91;
+  background:linear-gradient(105deg,rgba(68,150,48,.42),rgba(20,54,35,.94) 52%,rgba(32,112,94,.34));
+  box-shadow:0 0 0 2px rgba(184,255,116,.38),0 0 18px rgba(100,255,91,.42),0 0 42px rgba(72,225,164,.28),inset 0 0 26px rgba(196,255,128,.18);
+}
+.analytics-page .status-milestone.milestone-celebrating::before,
+.analytics-page .status-milestone.milestone-celebrating::after{
+  content:"";position:absolute;inset:-9px;z-index:-1;pointer-events:none;border-radius:5px;
+}
+.analytics-page .status-milestone.milestone-celebrating::before{
+  background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(187,255,121,.72) 0deg 2deg,transparent 2deg 18deg);
+  opacity:0;animation:milestone-rays .95s ease-out both;
+}
+.analytics-page .status-milestone.milestone-celebrating::after{
+  inset:-4px;border:1px solid rgba(142,255,181,.8);
+  box-shadow:0 0 12px rgba(104,255,133,.55),inset 0 0 12px rgba(104,255,133,.18);
+  animation:milestone-frame-pulse 1.15s ease-out both;
+}
+.analytics-page .milestone-celebration{
+  z-index:7;min-width:min(92%,310px);padding:13px 22px;
+  border:2px solid #e7ffad;
+  background:linear-gradient(110deg,#214d2b 0%,#397e37 42%,#176c62 100%);
+  box-shadow:0 0 0 2px rgba(18,42,26,.8),4px 5px 0 rgba(0,0,0,.4),0 0 20px rgba(172,255,105,.8),0 0 42px rgba(80,245,178,.48);
+  font-size:clamp(12px,1.6vw,17px);letter-spacing:.11em;
+}
+.analytics-page .milestone-celebration::before,
+.analytics-page .milestone-celebration::after{
+  content:"";position:absolute;inset:-9px;pointer-events:none;
+}
+.analytics-page .milestone-celebration::before{
+  border:2px dashed rgba(206,255,157,.85);
+  box-shadow:0 0 12px rgba(153,255,128,.6);
+  animation:milestone-frame-spin 3s linear infinite;
+}
+.analytics-page .milestone-celebration::after{
+  inset:-22px;
+  background:radial-gradient(ellipse,rgba(190,255,135,.22),rgba(74,244,174,.12) 42%,transparent 72%);
+  z-index:-1;
+}
+.analytics-page .milestone-spark{
+  width:9px;height:9px;border-width:2px;
+  box-shadow:0 0 7px rgba(215,255,135,.95),0 0 16px rgba(96,255,169,.75);
+}
+.analytics-page .milestone-spark:nth-child(3n){background:#73f4d1;border-color:#d5fff4}
+.analytics-page .milestone-spark:nth-child(3n + 1){background:#fff09a;border-color:#fffbd4}
+@keyframes milestone-rays{
+  0%{opacity:0;transform:scale(.15) rotate(-12deg)}
+  25%{opacity:.8}
+  100%{opacity:0;transform:scale(1.25) rotate(12deg)}
+}
+@keyframes milestone-frame-pulse{
+  0%{opacity:0;transform:scale(.94)}
+  22%{opacity:1;transform:scale(1.015)}
+  100%{opacity:0;transform:scale(1.12)}
+}
+@keyframes milestone-frame-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+  .analytics-page .status-milestone.milestone-celebrating::before,
+  .analytics-page .status-milestone.milestone-celebrating::after,
+  .analytics-page .milestone-celebration::before{animation:none!important;display:none}
+}
