@@ -123,6 +123,8 @@ for (const feature of [".analytics-page .server-hero", ".analytics-page .stats",
 }
 
 assert.ok(archivePage.includes("changelogReader") && archivePage.includes("changelogNotifyDialog") && archivePage.includes("openChangelogNotifications"), "Changelog reader and notification dialogs must be present.");
+assert.ok(archivePage.includes('rel="canonical" href="https://ryanfol94.github.io/statsdiscordmc.io/changelogs.html"') && archivePage.includes('property="og:title"') && archivePage.includes('property="og:description"') && archivePage.includes('property="og:url"') && archivePage.includes('name="twitter:card"'), "The changelog archive must have dedicated share-preview metadata.");
+assert.ok(archivePage.includes('id="shareChangelogArchive"') && archive.includes("shareChangelogArchive"), "The changelog archive must provide a native share action.");
 assert.ok(read("changelog-sw.js").includes("notificationclick"), "Changelog notifications must open the relevant archive entry when tapped.");
 console.log("Website validation passed.");
 
